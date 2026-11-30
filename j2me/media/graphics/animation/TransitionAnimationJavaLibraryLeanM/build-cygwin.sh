@@ -113,6 +113,59 @@ perl -e '
     close($lines);
 ' "$project_joined" "$short_tree/project.map" $(find "$source_dir" -type f -name '*.lean' | sort)
 
+# Lean's do elaboration is superlinear in the length of a do block (a constructor that fills a 360 entry table such as
+# NoDecimalTrigTable's 1089 JR.aset lines took 155 s; in helper defs of 100 lines 12 s). For the check only (the shipped
+# sources are not changed), a run of at least 50 top level statements JR.aset/setField/setStatic that use no local
+# variable (no l_ name) is moved into helper defs <def>_jchunk_<n> with the parameters of its def, called in its place.
+# The line map follows the moved lines, so errors still name the converted file and line. LEAN_CHUNK=false disables it.
+if [ "${LEAN_CHUNK:-true}" != "false" ]; then
+    perl -e '
+        my ($joined, $map) = @ARGV;
+        my $min = 50; my $size = 100;
+        open(my $in, "<", $joined) or die; my @text = <$in>; close($in);
+        my %origin;
+        open(my $m, "<", $map) or die;
+        while (my $line = <$m>) { chomp $line; my ($at, $rest) = split(/\t/, $line, 2); $origin{$at} = $rest; }
+        close($m);
+        my @out; my @def; my @chunks; my @run; my ($name, $params, $args) = ("", "", ""); my $count = 0;
+        sub flushRun {
+            if (@run >= $min) {
+                while (@run) {
+                    my @part = splice(@run, 0, $size);
+                    $count++;
+                    my $chunk = "${name}_jchunk_$count";
+                    push @chunks, ["def $chunk$params : JM Unit := do\n", $part[0][1]], @part, ["    pure ()\n", $part[-1][1]], ["\n", ""];
+                    push @def, ["    $chunk$args\n", $part[0][1]];
+                }
+            } else {
+                push @def, @run;
+            }
+            @run = ();
+        }
+        sub flushDef { flushRun(); push @out, @chunks, @def; @chunks = (); @def = (); $name = ""; }
+        for my $i (0 .. $#text) {
+            my $line = $text[$i];
+            my $at = defined $origin{$i + 1} ? $origin{$i + 1} : "";
+            if ($line =~ /^def (\S+)((?: \([A-Za-z_][A-Za-z0-9_]* : [^()]*\))*) : JM JV := do\s*$/) {
+                flushDef();
+                ($name, $params) = ($1, $2);
+                $args = join("", map { " $_" } ($params =~ /\(([A-Za-z_][A-Za-z0-9_]*) :/g));
+                push @def, [$line, $at];
+                next;
+            }
+            if ($name ne "" && $line =~ /^\S/) { flushDef(); }
+            if ($name ne "" && $line =~ /^    JR\.(aset|setField|setStatic) / && $line !~ /\bl_\w/) { push @run, [$line, $at]; next; }
+            if ($name ne "") { flushRun(); push @def, [$line, $at]; } else { push @out, [$line, $at]; }
+        }
+        flushDef();
+        exit 0 if $count == 0;
+        open(my $o, ">", $joined) or die; open(my $n, ">", $map) or die;
+        my $number = 0;
+        for my $entry (@out) { $number++; print $o $entry->[0]; print $n "$number\t$entry->[1]\n" if $entry->[1] ne ""; }
+        close($o); close($n);
+    ' "$project_joined" "$short_tree/project.map"
+fi
+
 output="$(cd "$short_tree" && LEAN_PATH="$(cygpath -m "$runtime_cache")" "$compiler" "${compiler_flags[@]}" "$(cygpath -m "$project_joined")" 2>&1 | tr -d '\r')"
 cp "$project_joined" "$short_tree/project.map" "$object_dir/" 2>/dev/null
 error_count="$(echo "$output" | grep -c -E ':[0-9]+:[0-9]+: error')"
