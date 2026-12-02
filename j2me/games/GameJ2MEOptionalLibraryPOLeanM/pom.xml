@@ -63,7 +63,7 @@
         <module>../../../../worklean/j2me/media/graphics/FormJSEJavaLibraryLeanM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryLeanM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryLeanM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryLeanM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryLeanM</module>-->
 

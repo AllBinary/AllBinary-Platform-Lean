@@ -61,7 +61,7 @@ def m_main_1 (this : JV) (jargs : Array JV) : JM JV := do
         let mut l_index : JV := (JR.asI (JV.int 0))
         repeat
             if !(JR.truth (<- JR.lt l_index (JV.int 360))) then break
-            let _ := (<- JR.call (<- JR.call (<- JR.call (<- JR.call l_stringMaker "appendint_1" #[l_index]) "append_1" #[(<- JR.getField (<- JR.callStatic "CommonSeps" "getInstance_0" #[]) "FORWARD_SLASH")]) "appendshort_1" #[(<- JR.call (<- JR.call l_angleFactory "getClosestDirection_1" #[l_index]) "getValue_0" #[])]) "append_1" #[(<- JR.getField (<- JR.callStatic "CommonSeps" "getInstance_0" #[]) "NEW_LINE")])
+            let _ := (<- JR.call (<- JR.call (<- JR.call (<- JR.call l_stringMaker "appendint_1" #[l_index]) "append_1" #[(<- JR.getField (<- JR.callStatic "CommonSeps" "getInstance_0" #[]) "FORWARD_SLASH")]) "appendshort_1" #[(JR.toS (<- JR.call (<- JR.call l_angleFactory "getClosestDirection_1" #[l_index]) "getValue_0" #[]))]) "append_1" #[(<- JR.getField (<- JR.callStatic "CommonSeps" "getInstance_0" #[]) "NEW_LINE")])
             l_index := (JR.inc l_index)
             pure ()
         pure ()

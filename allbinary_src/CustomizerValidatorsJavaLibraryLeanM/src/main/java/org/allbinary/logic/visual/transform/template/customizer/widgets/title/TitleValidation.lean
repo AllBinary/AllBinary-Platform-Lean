@@ -1,0 +1,110 @@
+-- Generated Code Do Not Modify
+-- package org.allbinary.logic.visual.transform.template.customizer.widgets.title
+import AllBinaryJava
+set_option linter.unusedVariables false
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+
+
+namespace jclass_TitleValidation
+
+def jfields (this : JV) : JM JV := do
+    JR.setField this "logUtil_TitleValidation" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
+    pure JV.null
+
+def jclinit : JM JV := do
+    pure JV.null
+
+
+def m_isValid_0 (this : JV) (jargs : Array JV) : JM JV := do
+    try
+        if JR.truth (<- JR.call (<- JR.getStatic "LogConfigTypes" "LOGGING") "contains_1" #[(<- JR.getField (<- JR.callStatic "LogConfigTypeFactory" "getInstance_0" #[]) "VIEW")]) then
+            let _ := (<- JR.call (<- JR.getField this "logUtil_TitleValidation") "putF_3" #[(JV.str "TitleValidation"), this, (<- JR.getField (<- JR.getInherited this "TitleValidation" "commonStrings") "IS_VALID")])
+            pure ()
+        let mut l_valid : JV := (JV.bool true)
+        if JR.truth (JR.not (<- JR.call (<- JR.callStatic "StringValidationUtil" "getInstance_0" #[]) "isValidRequired_3" #[(<- JR.callInherited this "TitleValidation" "getTitle_0" #[]), (JV.int 1), (<- JR.getField (<- JR.callStatic "TitleData" "getInstance_0" #[]) "MAXLEN")])) then
+            l_valid := (JV.bool false)
+            pure ()
+        if JR.truth (<- JR.call (<- JR.getStatic "LogConfigTypes" "LOGGING") "contains_1" #[(<- JR.getField (<- JR.callStatic "LogConfigTypeFactory" "getInstance_0" #[]) "VIEW")]) then
+            let _ := (<- JR.call (<- JR.getField this "logUtil_TitleValidation") "putF_3" #[(<- JR.concat (JV.str "TitleValidation: ") l_valid), this, (<- JR.getField (<- JR.getInherited this "TitleValidation" "commonStrings") "IS_VALID")])
+            pure ()
+        return l_valid
+    catch jex0 =>
+        if (<- JR.isInstanceOfAny jex0 #["Exception"]) then
+            let mut l_e : JV := jex0
+            if JR.truth (<- JR.call (<- JR.getStatic "LogConfigTypes" "LOGGING") "contains_1" #[(<- JR.getField (<- JR.callStatic "LogConfigTypeFactory" "getInstance_0" #[]) "VIEWERROR")]) then
+                let _ := (<- JR.call (<- JR.getField this "logUtil_TitleValidation") "put_4" #[(JV.str "Failed to validate form"), this, (<- JR.getField (<- JR.getInherited this "TitleValidation" "commonStrings") "IS_VALID"), l_e])
+                pure ()
+            return (JV.bool false)
+        else
+            throw jex0
+    pure JV.null
+
+
+def m_validationInfo_0 (this : JV) (jargs : Array JV) : JM JV := do
+    try
+        let mut l_stringBuffer : JV := (<- JR.new "StringMaker" #[])
+        let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str "Title is not valid.")])
+        return (<- JR.call l_stringBuffer "toString_0" #[])
+    catch jex1 =>
+        if (<- JR.isInstanceOfAny jex1 #["Exception"]) then
+            let mut l_e : JV := jex1
+            if JR.truth (<- JR.call (<- JR.getStatic "LogConfigTypes" "LOGGING") "contains_1" #[(<- JR.getField (<- JR.callStatic "LogConfigTypeFactory" "getInstance_0" #[]) "VIEWERROR")]) then
+                let _ := (<- JR.call (<- JR.getField this "logUtil_TitleValidation") "put_4" #[(JV.str "Failed to generate validation error info"), this, (JV.str "validationInfo()"), l_e])
+                pure ()
+            return (JV.str "Error Validating Form")
+        else
+            throw jex1
+    pure JV.null
+
+
+def m_toValidationInfoDoc_0 (this : JV) (jargs : Array JV) : JM JV := do
+    return JV.null
+
+
+def m_toValidationInfoNode_1 (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_document : JV := (JR.arg jargs 0)
+    return JV.null
+
+
+def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
+    let _ <- JR.superInit "TitleView" this #[]
+    let _ <- jfields this
+    pure this
+
+
+def jinit_1_Node (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_node : JV := (JR.arg jargs 0)
+    let _ <- JR.superInit "TitleView" this #[l_node]
+    let _ <- jfields this
+    pure this
+
+
+def jinit_1_HashMap (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_hashMap : JV := (JR.arg jargs 0)
+    let _ <- JR.superInit "TitleView" this #[l_hashMap]
+    let _ <- jfields this
+    pure this
+
+initialize JR.registerClass {
+    name := "TitleValidation",
+    javaName := "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation",
+    super := "TitleView",
+    interfaces := #["ValidationInterface"],
+    isInterface := false,
+    fields := #[("logUtil_TitleValidation", JV.null)],
+    statics := #[],
+    methods := #[
+        ("isValid_0", #[], false, m_isValid_0), 
+        ("validationInfo_0", #[], false, m_validationInfo_0), 
+        ("toValidationInfoDoc_0", #[], false, m_toValidationInfoDoc_0), 
+        ("toValidationInfoNode_1", #["Document"], false, m_toValidationInfoNode_1), 
+        ("jinit_0", #[], false, jinit_0), 
+        ("jinit_1", #["Node"], false, jinit_1_Node), 
+        ("jinit_1", #["HashMap"], false, jinit_1_HashMap)],
+    fieldInit := jfields,
+    clinit := jclinit }
+
+end jclass_TitleValidation
+
+

@@ -1,0 +1,62 @@
+-- Generated Code Do Not Modify
+-- package org.allbinary.data.tables.log
+import AllBinaryJava
+set_option linter.unusedVariables false
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+
+
+namespace jclass_LogTableEntityFactory
+
+def jfields (this : JV) : JM JV := do
+    JR.setField this "logUtil" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
+    pure JV.null
+
+def jclinit : JM JV := do
+    JR.setStatic "LogTableEntityFactory" "instance" (<- JR.new "LogTableEntityFactory" #[])
+    pure JV.null
+
+
+def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
+    return (<- JR.getStatic "LogTableEntityFactory" "instance")
+
+
+def m_getLogTableEntityInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
+    try
+        return (<- JR.new "LogTableEntity" #[])
+    catch jex0 =>
+        if (<- JR.isInstanceOfAny jex0 #["Exception"]) then
+            let mut l_e : JV := jex0
+            if JR.truth (<- JR.call (<- JR.getStatic "LogConfigTypes" "LOGGING") "contains_1" #[(<- JR.getField (<- JR.callStatic "LogConfigTypeFactory" "getInstance_0" #[]) "ENTITYFACTORYERROR")]) then
+                let mut l_commonStrings : JV := (<- JR.callStatic "CommonStrings" "getInstance_0" #[])
+                let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField l_commonStrings "EXCEPTION"), this, (<- JR.getField l_commonStrings "GET_INSTANCE"), l_e])
+                pure ()
+            return JV.null
+        else
+            throw jex0
+    pure JV.null
+
+
+def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
+    let _ <- JR.superInit "Object" this #[]
+    let _ <- jfields this
+    pure this
+
+initialize JR.registerClass {
+    name := "LogTableEntityFactory",
+    javaName := "org.allbinary.data.tables.log.LogTableEntityFactory",
+    super := "Object",
+    interfaces := #[],
+    isInterface := false,
+    fields := #[("logUtil", JV.null)],
+    statics := #[("instance", JV.null)],
+    methods := #[
+        ("getInstance_0", #[], true, m_getInstance_0), 
+        ("getLogTableEntityInstance_0", #[], false, m_getLogTableEntityInstance_0), 
+        ("jinit_0", #[], false, jinit_0)],
+    fieldInit := jfields,
+    clinit := jclinit }
+
+end jclass_LogTableEntityFactory
+
+

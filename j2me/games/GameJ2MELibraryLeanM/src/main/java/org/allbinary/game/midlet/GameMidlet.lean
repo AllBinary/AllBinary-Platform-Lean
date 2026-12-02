@@ -613,12 +613,12 @@ def m_getLoadGameForm_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_setResized_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_resized : JV := (JR.arg jargs 0)
-    JR.setField this "resized" l_resized
+    JR.setField this "resized_GameMidlet" l_resized
     pure JV.null
 
 
 def m_isResized_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.getField this "resized")
+    return (<- JR.getField this "resized_GameMidlet")
 
 
 def m_isDemoLoading_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -653,7 +653,7 @@ initialize JR.registerClass {
     super := "ProgressMidlet",
     interfaces := #["CommandListener"],
     isInterface := false,
-    fields := #[("enumerationUtil", JV.null), ("basicColorFactory", JV.null), ("features", JV.null), ("midletStrings", JV.null), ("myCommandsFactory", JV.null), ("gameStrings", JV.null), ("gameAdStateFactory", JV.null), ("gameStateFactory", JV.null), ("tsUtil", JV.null), ("DISPLAYABLE", JV.null), ("COMMAND_NAME", JV.null), ("NO_COMMAND", JV.null), ("NO_DISPLAYABLE", JV.null), ("COMMAND_ACTION", JV.null), ("PAUSE_APP_BACKGROUND", JV.null), ("UN_PAUSE_APP_BACKGROUND", JV.null), ("aboutCommandProcessor", JV.null), ("webCommandProcessor", JV.null), ("gameMidletStateFactory", JV.null), ("gameStartTimeHelper", JV.null), ("fullScreenUtil", JV.null), ("debugInterface", JV.null), ("allbinaryGameCanvasRunnableInterface", JV.null), ("thread", JV.null), ("loadGameForm", JV.null), ("isFullScreen", (JV.bool false)), ("resized", (JV.bool false)), ("startedBefore", (JV.bool false))],
+    fields := #[("enumerationUtil", JV.null), ("basicColorFactory", JV.null), ("features", JV.null), ("midletStrings", JV.null), ("myCommandsFactory", JV.null), ("gameStrings", JV.null), ("gameAdStateFactory", JV.null), ("gameStateFactory", JV.null), ("tsUtil", JV.null), ("DISPLAYABLE", JV.null), ("COMMAND_NAME", JV.null), ("NO_COMMAND", JV.null), ("NO_DISPLAYABLE", JV.null), ("COMMAND_ACTION", JV.null), ("PAUSE_APP_BACKGROUND", JV.null), ("UN_PAUSE_APP_BACKGROUND", JV.null), ("aboutCommandProcessor", JV.null), ("webCommandProcessor", JV.null), ("gameMidletStateFactory", JV.null), ("gameStartTimeHelper", JV.null), ("fullScreenUtil", JV.null), ("debugInterface", JV.null), ("allbinaryGameCanvasRunnableInterface", JV.null), ("thread", JV.null), ("loadGameForm", JV.null), ("isFullScreen", (JV.bool false)), ("resized_GameMidlet", (JV.bool false)), ("startedBefore", (JV.bool false))],
     statics := #[],
     methods := #[
         ("init_0", #[], false, m_init_0), 

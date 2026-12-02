@@ -43,8 +43,8 @@ def m_setInitialScale_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_scaleProperties : JV := (JR.arg jargs 0)
     JR.setField this "scaleProperties" l_scaleProperties
     if JR.truth (<- JR.getField (<- JR.getField this "scaleProperties") "shouldScale") then
-        JR.setField (<- JR.getField this "scaleProperties") "scaleWidth" (JR.asI (JR.toI ((<- JR.mul (JR.toF (<- JR.getField (<- JR.getField this "animationFactoryInitializationVisitor") "width")) (<- JR.getField (<- JR.getField this "scaleProperties") "scaleX")))))
-        JR.setField (<- JR.getField this "scaleProperties") "scaleHeight" (JR.asI (JR.toI ((<- JR.mul (JR.toF (<- JR.getField (<- JR.getField this "animationFactoryInitializationVisitor") "height")) (<- JR.getField (<- JR.getField this "scaleProperties") "scaleY")))))
+        JR.setField (<- JR.getField this "scaleProperties") "scaleWidth" (JR.asI (JR.toI ((<- JR.mul (<- JR.getField (<- JR.getField this "animationFactoryInitializationVisitor") "width") (<- JR.getField (<- JR.getField this "scaleProperties") "scaleX")))))
+        JR.setField (<- JR.getField this "scaleProperties") "scaleHeight" (JR.asI (JR.toI ((<- JR.mul (<- JR.getField (<- JR.getField this "animationFactoryInitializationVisitor") "height") (<- JR.getField (<- JR.getField this "scaleProperties") "scaleY")))))
         pure ()
     else
         pure ()
@@ -83,8 +83,8 @@ def jinit_7 (this : JV) (jargs : Array JV) : JM JV := do
     let _ <- jfields this
     JR.setField this "animationFactoryInitializationVisitor" (<- JR.new "AnimationFactoryInitializationVisitor" #[])
     JR.setField this "image" l_image
-    JR.setField (<- JR.getField this "animationFactoryInitializationVisitor") "width" (JR.asI l_width)
-    JR.setField (<- JR.getField this "animationFactoryInitializationVisitor") "height" (JR.asI l_height)
+    JR.setField (<- JR.getField this "animationFactoryInitializationVisitor") "width" l_width
+    JR.setField (<- JR.getField this "animationFactoryInitializationVisitor") "height" l_height
     JR.setField this "animationBehaviorFactory" l_animationBehaviorFactory
     JR.setField this "sequenceArray" l_sequenceArray
     JR.setField (<- JR.getField this "animationFactoryInitializationVisitor") "dx" (JR.asI l_dx)

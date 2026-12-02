@@ -32,22 +32,22 @@ def m_getLabelStringComponent_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_getMinimumWidth_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (JR.asI (<- JR.callSuper "CustomCustomItem" this "getMinimumWidth_0" #[]))
+    return (JR.asI (<- JR.callSuper "AllBinaryCustomCustomItem" this "getMinimumWidth_0" #[]))
 
 
 def m_getMinimumHeight_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (JR.asI (<- JR.callSuper "CustomCustomItem" this "getMinimumHeight_0" #[]))
+    return (JR.asI (<- JR.callSuper "AllBinaryCustomCustomItem" this "getMinimumHeight_0" #[]))
 
 
 def m_getLabel_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.callSuper "CustomCustomItem" this "getLabel_0" #[])
+    return (<- JR.callSuper "AllBinaryCustomCustomItem" this "getLabel_0" #[])
 
 
 def m_paintXY_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_graphics : JV := (JR.arg jargs 0)
     let mut l_x : JV := (JR.asI (JR.arg jargs 1))
     let mut l_y : JV := (JR.asI (JR.arg jargs 2))
-    let _ := (<- JR.callSuper "CustomCustomItem" this "paintXY_3" #[l_graphics, l_x, l_y])
+    let _ := (<- JR.callSuper "AllBinaryCustomCustomItem" this "paintXY_3" #[l_graphics, l_x, l_y])
     pure JV.null
 
 
@@ -57,14 +57,14 @@ def jinit_5 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_altText : JV := (JR.arg jargs 2)
     let mut l_backgroundBasicColor : JV := (JR.arg jargs 3)
     let mut l_foregroundBasicColor : JV := (JR.arg jargs 4)
-    let _ <- JR.superInit "CustomCustomItem" this #[l_label, l_backgroundBasicColor, l_foregroundBasicColor]
+    let _ <- JR.superInit "AllBinaryCustomCustomItem" this #[l_label, l_backgroundBasicColor, l_foregroundBasicColor]
     let _ <- jfields this
     pure this
 
 initialize JR.registerClass {
     name := "ABTextItem",
     javaName := "org.allbinary.graphics.form.item.ABTextItem",
-    super := "CustomCustomItem",
+    super := "AllBinaryCustomCustomItem",
     interfaces := #["ABCustomItemInterface"],
     isInterface := false,
     fields := #[],

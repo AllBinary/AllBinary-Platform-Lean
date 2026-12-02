@@ -41,7 +41,7 @@ def m_getY2_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_getZ2_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (JR.asI (JR.toI ((<- JR.add (JR.toJ (<- JR.call this "getZ_0" #[])) (<- JR.call (<- JR.getField this "allbinaryLayer") "getDepth_0" #[])))))
+    return (JR.asI (JR.toI ((<- JR.add (<- JR.call this "getZ_0" #[]) (<- JR.call (<- JR.getField this "allbinaryLayer") "getDepth_0" #[])))))
 
 
 def m_setAllbinaryLayer_1 (this : JV) (jargs : Array JV) : JM JV := do

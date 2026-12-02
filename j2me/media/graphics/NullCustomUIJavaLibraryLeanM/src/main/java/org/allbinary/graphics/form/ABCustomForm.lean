@@ -83,14 +83,14 @@ def jinit_4 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_items : JV := (JR.arg jargs 1)
     let mut l_backgroundBasicColor : JV := (JR.arg jargs 2)
     let mut l_foregroundBasicColor : JV := (JR.arg jargs 3)
-    let _ <- JR.superInit "CustomScreen" this #[]
+    let _ <- JR.superInit "AllBinaryCustomScreen" this #[]
     let _ <- jfields this
     pure this
 
 initialize JR.registerClass {
     name := "ABCustomForm",
     javaName := "org.allbinary.graphics.form.ABCustomForm",
-    super := "CustomScreen",
+    super := "AllBinaryCustomScreen",
     interfaces := #[],
     isInterface := false,
     fields := #[("logUtil", JV.null), ("commonStrings", JV.null)],

@@ -3,7 +3,8 @@
 # Checks the Lean 4 files the Lean converter generated with lean (the Lean 4 compiler of the elan toolchain).
 # A converted file imports only the runtime module AllBinaryJava: classes, methods and fields are looked up by name at
 # run time, so the files of a project never import each other or the files of the dependencies. The project's files are
-# joined into one file (one import line) and elaborated with lean against the runtime oleans. The hand written runtime
+# joined in groups of at most LEAN_JOIN_LINES lines (one import line each, one lean process per group, so no lean process
+# grows past about 2 GB) and elaborated with lean against the runtime oleans. The hand written runtime
 # (JRCore and the java.* modules) is compiled to oleans once for each runtime content (cached by its md5 in /tmp).
 # This project's sources are written to <output>/src. An error line of the joined file is shown with the converted file
 # and line it came from.
@@ -88,8 +89,74 @@ if [ "$own_count" = "0" ]; then
     exit 0
 fi
 
-# The project's files joined into one file with one import line
-project_joined="$short_tree/$(echo "$artifact" | tr -c 'A-Za-z0-9_\n' '_').lean"
+# Memory: lean keeps the whole elaborated file, about 0.4 GB + 0.06 GB per 1000 joined lines (the 787 files / 242000
+# lines of swt joined needed 13 GB). The files never import each other, so the project's files (sorted, whole files) are
+# checked in groups of at most LEAN_JOIN_LINES lines (default 25000, about 2 GB), one lean process after the other. A
+# declaration two files share would fail one joined file ("already declared"), so that is checked over all files first.
+find "$source_dir" -type f -name '*.lean' | sort > "$short_tree/files.txt"
+group_count="$(perl -e '
+    my ($list, $limit, $prefix) = @ARGV;
+    open(my $in, "<", $list) or die;
+    my @files = map { chomp; $_ } <$in>;
+    close($in);
+    my ($group, $lines, $out) = (0, 0, undef);
+    for my $file (@files) {
+        open(my $f, "<", $file) or die "can not read $file\n";
+        my $count = 0; $count++ while <$f>;
+        close($f);
+        if (!defined $out || ($lines > 0 && $lines + $count > $limit)) {
+            close($out) if defined $out;
+            $group++; $lines = 0;
+            open($out, ">", "$prefix$group.txt") or die;
+        }
+        print $out "$file\n";
+        $lines += $count;
+    }
+    close($out) if defined $out;
+    print "$group\n";
+' "$short_tree/files.txt" "${LEAN_JOIN_LINES:-25000}" "$short_tree/group")"
+if [ -z "$group_count" ] || [ "$group_count" -lt 1 ]; then
+    echo "Lean file grouping failed: $artifact" >&2
+    exit 1
+fi
+duplicates="$(perl -e '
+    my %seen; my @namespaces;
+    for my $file (@ARGV) {
+        open(my $in, "<", $file) or next;
+        my $number = 0;
+        @namespaces = ();
+        while (my $text = <$in>) {
+            $number++;
+            $text =~ s/\r?\n$//;
+            if ($text =~ /^namespace\s+(\S+)/) { push @namespaces, $1; next; }
+            if ($text =~ /^end\s+(\S+)/ && @namespaces && $namespaces[-1] eq $1) { pop @namespaces; next; }
+            if ($text =~ /^(?:private\s+|protected\s+)?(?:noncomputable\s+)?(?:partial\s+|unsafe\s+)?(?:def|abbrev|theorem|opaque|structure|inductive|class)\s+([^\s(:]+)/) {
+                my $name = join(".", @namespaces, $1);
+                if (exists $seen{$name}) { print "$file:$number: error: $name already declared in $seen{$name}\n"; }
+                else { $seen{$name} = "$file:$number"; }
+            }
+        }
+        close($in);
+    }
+' $(cat "$short_tree/files.txt"))"
+if [ -n "$duplicates" ]; then
+    echo "$duplicates" | head -${LEAN_ERROR_LINES:-60}
+    echo "Lean errors: $(echo "$duplicates" | wc -l)"
+    echo "Lean build failed: $artifact" >&2
+    if [ "$fail_on_error" = "true" ]; then
+        exit 1
+    fi
+    exit 0
+fi
+echo "Lean check groups: $group_count (at most ${LEAN_JOIN_LINES:-25000} lines each)"
+
+# Checks one group: its files joined into one file with one import line. Returns 0 when lean checked it.
+check_group() {
+local group="$1"
+local suffix=""
+[ "$group_count" -gt 1 ] && suffix="_g$group"
+project_joined="$short_tree/$(echo "$artifact" | tr -c 'A-Za-z0-9_\n' '_')$suffix.lean"
+project_map="$short_tree/project$suffix.map"
 perl -e '
     my ($joined, $map, @files) = @ARGV;
     open(my $out, ">", $joined) or die;
@@ -111,7 +178,7 @@ perl -e '
     }
     close($out);
     close($lines);
-' "$project_joined" "$short_tree/project.map" $(find "$source_dir" -type f -name '*.lean' | sort)
+' "$project_joined" "$project_map" $(cat "$short_tree/group$group.txt")
 
 # Lean's do elaboration is superlinear in the length of a do block (a constructor that fills a 360 entry table such as
 # NoDecimalTrigTable's 1089 JR.aset lines took 155 s; in helper defs of 100 lines 12 s). For the check only (the shipped
@@ -163,15 +230,21 @@ if [ "${LEAN_CHUNK:-true}" != "false" ]; then
         my $number = 0;
         for my $entry (@out) { $number++; print $o $entry->[0]; print $n "$number\t$entry->[1]\n" if $entry->[1] ne ""; }
         close($o); close($n);
-    ' "$project_joined" "$short_tree/project.map"
+    ' "$project_joined" "$project_map"
 fi
 
+local status
 output="$(cd "$short_tree" && LEAN_PATH="$(cygpath -m "$runtime_cache")" "$compiler" "${compiler_flags[@]}" "$(cygpath -m "$project_joined")" 2>&1 | tr -d '\r')"
-cp "$project_joined" "$short_tree/project.map" "$object_dir/" 2>/dev/null
+status="$?"
+cp "$project_joined" "$project_map" "$object_dir/" 2>/dev/null
 error_count="$(echo "$output" | grep -c -E ':[0-9]+:[0-9]+: error')"
-if [ "$error_count" = "0" ] && ! echo "$output" | grep -q -E 'error: |PANIC|Stack overflow|out of memory'; then
-    echo "Lean checked: $artifact"
-    exit 0
+if [ "$status" = "0" ] && [ "$error_count" = "0" ] && ! echo "$output" | grep -q -E 'error: |PANIC|Stack overflow|out of memory'; then
+    return 0
+fi
+# lean ended without an error line (killed, crashed): still a failure
+if [ "$error_count" = "0" ]; then
+    echo "lean exit $status for group $group of $artifact"
+    error_count=1
 fi
 echo "$output" | grep -E 'error|PANIC|Stack overflow|out of memory' -A2 | head -${LEAN_ERROR_LINES:-60} | perl -e '
     my ($joined, $map) = @ARGV;
@@ -183,8 +256,21 @@ echo "$output" | grep -E 'error|PANIC|Stack overflow|out of memory' -A2 | head -
         if ($line =~ /\Q$name\E:(\d+):(\d+)/) { my $at = $where{$1}; $line = "[$at] $line" if $at; }
         print $line;
     }
-' "$project_joined" "$short_tree/project.map"
-echo "Lean errors: $error_count"
+' "$project_joined" "$project_map"
+total_errors=$((total_errors + error_count))
+return 1
+}
+
+total_errors=0
+failed_groups=0
+for group in $(seq 1 "$group_count"); do
+    check_group "$group" || failed_groups=$((failed_groups + 1))
+done
+if [ "$failed_groups" = "0" ]; then
+    echo "Lean checked: $artifact"
+    exit 0
+fi
+echo "Lean errors: $total_errors (in $failed_groups of $group_count groups)"
 echo "Lean build failed: $artifact" >&2
 if [ "$fail_on_error" = "true" ]; then
     exit 1

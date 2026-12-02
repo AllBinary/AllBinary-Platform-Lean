@@ -1,0 +1,68 @@
+-- Generated Code Do Not Modify
+-- package views.generic.address.billing
+import AllBinaryJava
+set_option linter.unusedVariables false
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+
+
+namespace jclass_AddValidationView
+
+def jfields (this : JV) : JM JV := do
+    pure JV.null
+
+def jclinit : JM JV := do
+    pure JV.null
+
+
+def m_isValid_0 (this : JV) (jargs : Array JV) : JM JV := do
+    JR.setInherited this "AddValidationView" "streetAddress" (<- JR.new "StreetAddress" #[(<- JR.callInherited this "AddValidationView" "getRequest_0" #[])])
+    if JR.truth (<- JR.eq (<- JR.call (<- JR.getInherited this "AddValidationView" "streetAddress") "isValid_0" #[]) (JV.bool false)) then
+        return (JV.bool false)
+    return (JV.bool true)
+
+
+def m_validationInfo_0 (this : JV) (jargs : Array JV) : JM JV := do
+    return (<- JR.call (<- JR.getInherited this "AddValidationView" "streetAddress") "validationInfo_0" #[])
+
+
+def m_toValidationInfoDoc_0 (this : JV) (jargs : Array JV) : JM JV := do
+    return JV.null
+
+
+def m_toValidationInfoNode_1 (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_document : JV := (JR.arg jargs 0)
+    return JV.null
+
+
+def m_getTransformInfoInterface_0 (this : JV) (jargs : Array JV) : JM JV := do
+    return (<- JR.callSuper "BillingAddressView" this "getTransformInfoInterface_0" #[])
+
+
+def jinit_1 (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_transformInfoInterface : JV := (JR.arg jargs 0)
+    let _ <- JR.superInit "BillingAddressView" this #[l_transformInfoInterface]
+    let _ <- jfields this
+    pure this
+
+initialize JR.registerClass {
+    name := "AddValidationView",
+    javaName := "views.generic.address.billing.AddValidationView",
+    super := "BillingAddressView",
+    interfaces := #["ValidationComponentInterface"],
+    isInterface := false,
+    fields := #[],
+    statics := #[],
+    methods := #[
+        ("isValid_0", #[], false, m_isValid_0), 
+        ("validationInfo_0", #[], false, m_validationInfo_0), 
+        ("toValidationInfoDoc_0", #[], false, m_toValidationInfoDoc_0), 
+        ("toValidationInfoNode_1", #["Document"], false, m_toValidationInfoNode_1), 
+        ("getTransformInfoInterface_0", #[], false, m_getTransformInfoInterface_0), 
+        ("jinit_1", #["TransformInfoInterface"], false, jinit_1)],
+    fieldInit := jfields,
+    clinit := jclinit }
+
+end jclass_AddValidationView
+
+

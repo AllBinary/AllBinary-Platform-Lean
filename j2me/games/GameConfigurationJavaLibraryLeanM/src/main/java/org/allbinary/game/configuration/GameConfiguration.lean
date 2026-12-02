@@ -27,7 +27,7 @@ def m_setValue_1 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (<- JR.ne (<- JR.getField this "value") l_value) then
         let mut l_oldValue : JV := (<- JR.getField this "value")
         JR.setField this "value" l_value
-        let _ := (<- JR.call (<- JR.callStatic "GameFeatureEventHandler" "getInstance_0" #[]) "fireEvent_1" #[(<- JR.new "GameFeatureEvent" #[this, (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField this "name")]) "append_1" #[(JV.str " value: from: ")]) "appendint_1" #[(JR.toI (<- JR.call l_oldValue "intValue_0" #[]))]) "append_1" #[(JV.str " to ")]) "appendint_1" #[(JR.toI (<- JR.call (<- JR.getField this "value") "intValue_0" #[]))]) "toString_0" #[])])])
+        let _ := (<- JR.call (<- JR.callStatic "GameFeatureEventHandler" "getInstance_0" #[]) "fireEvent_1" #[(<- JR.new "GameFeatureEvent" #[this, (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField this "name")]) "append_1" #[(JV.str " value: from: ")]) "appendint_1" #[(<- JR.call l_oldValue "intValue_0" #[])]) "append_1" #[(JV.str " to ")]) "appendint_1" #[(<- JR.call (<- JR.getField this "value") "intValue_0" #[])]) "toString_0" #[])])])
         pure ()
     pure JV.null
 
@@ -86,13 +86,13 @@ def m_toString_0 (this : JV) (jargs : Array JV) : JM JV := do
     let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str "Name: ")])
     let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.getField this "name")])
     let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str " Min: ")])
-    let _ := (<- JR.call l_stringBuffer "appendint_1" #[(JR.toI (<- JR.call (<- JR.call this "getMinValue_0" #[]) "intValue_0" #[]))])
+    let _ := (<- JR.call l_stringBuffer "appendint_1" #[(<- JR.call (<- JR.call this "getMinValue_0" #[]) "intValue_0" #[])])
     let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str " Max: ")])
-    let _ := (<- JR.call l_stringBuffer "appendint_1" #[(JR.toI (<- JR.call (<- JR.call this "getMaxValue_0" #[]) "intValue_0" #[]))])
+    let _ := (<- JR.call l_stringBuffer "appendint_1" #[(<- JR.call (<- JR.call this "getMaxValue_0" #[]) "intValue_0" #[])])
     let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str " Value: ")])
-    let _ := (<- JR.call l_stringBuffer "appendint_1" #[(JR.toI (<- JR.call (<- JR.call this "getValue_0" #[]) "intValue_0" #[]))])
+    let _ := (<- JR.call l_stringBuffer "appendint_1" #[(<- JR.call (<- JR.call this "getValue_0" #[]) "intValue_0" #[])])
     let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str " Default: ")])
-    let _ := (<- JR.call l_stringBuffer "appendint_1" #[(JR.toI (<- JR.call (<- JR.call this "getDefaultValue_0" #[]) "intValue_0" #[]))])
+    let _ := (<- JR.call l_stringBuffer "appendint_1" #[(<- JR.call (<- JR.call this "getDefaultValue_0" #[]) "intValue_0" #[])])
     let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str " Modifiable: ")])
     let _ := (<- JR.call l_stringBuffer "appendboolean_1" #[(<- JR.call (<- JR.call this "isModifiable_0" #[]) "booleanValue_0" #[])])
     return (<- JR.call l_stringBuffer "toString_0" #[])

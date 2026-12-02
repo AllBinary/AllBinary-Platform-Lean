@@ -32,16 +32,16 @@ def m_toString_0 (this : JV) (jargs : Array JV) : JM JV := do
 def m_getClosestGeneralDirection_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_angle : JV := (JR.asS (JR.arg jargs 0))
     let mut l_closestDirection : JV := (<- JR.call (<- JR.callStatic "SmallIntegerSingletonFactory" "getInstance_0" #[]) "getAt_1" #[(JV.int 360)])
-    if JR.truth (<- JR.lt (<- JR.sub (<- JR.call (<- JR.getField this "UP_FRAME") "intValue_0" #[]) l_angle) (<- JR.sub (<- JR.call l_closestDirection "intValue_0" #[]) l_angle)) then
+    if JR.truth (<- JR.lt (<- JR.sub (<- JR.call (<- JR.getField this "UP_FRAME") "intValue_0" #[]) (JR.toI l_angle)) (<- JR.sub (<- JR.call l_closestDirection "intValue_0" #[]) (JR.toI l_angle))) then
         l_closestDirection := (<- JR.getField this "UP_FRAME")
         pure ()
-    if JR.truth (<- JR.lt (<- JR.sub (<- JR.call (<- JR.getField this "DOWN_FRAME") "intValue_0" #[]) l_angle) (<- JR.sub (<- JR.call l_closestDirection "intValue_0" #[]) l_angle)) then
+    if JR.truth (<- JR.lt (<- JR.sub (<- JR.call (<- JR.getField this "DOWN_FRAME") "intValue_0" #[]) (JR.toI l_angle)) (<- JR.sub (<- JR.call l_closestDirection "intValue_0" #[]) (JR.toI l_angle))) then
         l_closestDirection := (<- JR.getField this "DOWN_FRAME")
         pure ()
-    if JR.truth (<- JR.lt (<- JR.sub (<- JR.call (<- JR.getField this "LEFT_FRAME") "intValue_0" #[]) l_angle) (<- JR.sub (<- JR.call l_closestDirection "intValue_0" #[]) l_angle)) then
+    if JR.truth (<- JR.lt (<- JR.sub (<- JR.call (<- JR.getField this "LEFT_FRAME") "intValue_0" #[]) (JR.toI l_angle)) (<- JR.sub (<- JR.call l_closestDirection "intValue_0" #[]) (JR.toI l_angle))) then
         l_closestDirection := (<- JR.getField this "LEFT_FRAME")
         pure ()
-    if JR.truth (<- JR.lt (<- JR.sub (<- JR.call (<- JR.getField this "RIGHT_FRAME") "intValue_0" #[]) l_angle) (<- JR.sub (<- JR.call l_closestDirection "intValue_0" #[]) l_angle)) then
+    if JR.truth (<- JR.lt (<- JR.sub (<- JR.call (<- JR.getField this "RIGHT_FRAME") "intValue_0" #[]) (JR.toI l_angle)) (<- JR.sub (<- JR.call l_closestDirection "intValue_0" #[]) (JR.toI l_angle))) then
         l_closestDirection := (<- JR.getField this "RIGHT_FRAME")
         pure ()
     return (JR.asI (<- JR.call l_closestDirection "intValue_0" #[]))
