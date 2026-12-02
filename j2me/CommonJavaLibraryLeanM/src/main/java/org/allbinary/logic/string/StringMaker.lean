@@ -17,6 +17,7 @@ def jclinit : JM JV := do
 
 def m_append_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_string : JV := (JR.arg jargs 0)
+    if let .null := JR.arg jargs 0 then return this
     let mut l_stringLength : JV := (JR.asI (<- JR.call l_string "length_0" #[]))
     let _ := (<- JR.call this "ensureCapacity_1" #[(<- JR.add (<- JR.getField this "currentLength") l_stringLength)])
     let _ := (<- JR.call l_string "getChars_4" #[(JV.int 0), l_stringLength, (<- JR.getField this "charArray"), (<- JR.getField this "currentLength")])
