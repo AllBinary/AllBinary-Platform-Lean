@@ -48,10 +48,13 @@ def m_getRecord_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_recordId : JV := (JR.asI (JR.arg jargs 1))
     let mut l_recordStore : JV := l_anyType
     let mut l_data : JV := JV.null
-    if true then
+    let jmonitor <- JR.enterMonitor this
+    try
         l_data := (<- JR.newArray "B" 1 #[(<- JR.call l_recordStore "getRecordSize_1" #[l_recordId])])
         let _ := (<- JR.call l_recordStore "getRecord_3" #[l_recordId, l_data, (JV.int 0)])
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     return (<- JR.cond (<- JR.lt (<- JR.alen l_data) (JV.int 1)) (do pure (<- JR.getField (<- JR.callStatic "NullUtil" "getInstance_0" #[]) "NULL_BYTE_ARRAY")) (do pure l_data))
 
 

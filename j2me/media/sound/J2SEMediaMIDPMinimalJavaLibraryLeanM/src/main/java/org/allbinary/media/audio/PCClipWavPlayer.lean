@@ -81,15 +81,15 @@ def m_setVolume_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_getVolume_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let mut l_masterGainFloatControl : JV := (<- JR.call (<- JR.getField this "clip") "getControl_1" #[(<- JR.getField (<- JR.getStatic "FloatControl" "Type") "MASTER_GAIN")])
-    return (JR.asF (JR.toF (<- JR.callStatic "Math" "pow_2" #[(JV.float 10.0), (<- JR.div (<- JR.call l_masterGainFloatControl "getValue_0" #[]) (JV.float 20.0))])))
+    let mut l_masterGainFloatControl : JV := (<- JR.call (<- JR.getField this "clip") "getControl_1" #[(<- JR.getStatic "FloatControl_Type" "MASTER_GAIN")])
+    return (JR.asF (JR.toF (<- JR.callStatic "Math" "pow_2" #[(JV.float 10.0), (<- JR.div (JR.toF (<- JR.call l_masterGainFloatControl "getValue_0" #[])) (JV.float 20.0))])))
 
 
 def m_setVolumeF_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_volume : JV := (JR.asF (JR.arg jargs 0))
     if JR.truth (<- JR.cor (<- JR.lt l_volume (JV.float 0.0)) (do pure (<- JR.gt l_volume (JV.float 1.0)))) then
         throw (<- JR.new "IllegalArgumentException" #[(<- JR.concat (JV.str "Volume: ") l_volume)])
-    let mut l_masterGainFloatControl : JV := (<- JR.call (<- JR.getField this "clip") "getControl_1" #[(<- JR.getField (<- JR.getStatic "FloatControl" "Type") "MASTER_GAIN")])
+    let mut l_masterGainFloatControl : JV := (<- JR.call (<- JR.getField this "clip") "getControl_1" #[(<- JR.getStatic "FloatControl_Type" "MASTER_GAIN")])
     let _ := (<- JR.call l_masterGainFloatControl "setValue_1" #[(<- JR.mul (JV.float 20.0) (JR.toF (<- JR.callStatic "Math" "log10_1" #[l_volume])))])
     pure JV.null
 
@@ -100,7 +100,7 @@ def m_getDuration_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_update_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_event : JV := (JR.arg jargs 0)
-    if JR.truth (<- JR.call (<- JR.call l_event "getType_0" #[]) "equals_1" #[(<- JR.getField (<- JR.getStatic "LineEvent" "Type") "STOP")]) then
+    if JR.truth (<- JR.call (<- JR.call l_event "getType_0" #[]) "equals_1" #[(<- JR.getStatic "LineEvent_Type" "STOP")]) then
         let mut l_size : JV := (JR.asI (<- JR.call (<- JR.getInherited this "PCClipWavPlayer" "listenersList") "size_0" #[]))
         if true then
             let mut l_index : JV := (JR.asI (JV.int 0))

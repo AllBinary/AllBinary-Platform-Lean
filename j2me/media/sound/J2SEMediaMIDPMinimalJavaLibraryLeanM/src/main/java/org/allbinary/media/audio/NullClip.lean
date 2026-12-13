@@ -12,7 +12,7 @@ def jfields (this : JV) : JM JV := do
     pure JV.null
 
 def jclinit : JM JV := do
-    JR.setStatic "NullClip" "NULL_CONTROL" (<- JR.new "NullJ2SEControl" #[(<- JR.getField (<- JR.getStatic "BooleanControl" "Type") "MUTE")])
+    JR.setStatic "NullClip" "NULL_CONTROL" (<- JR.new "NullJ2SEControl" #[(<- JR.getStatic "BooleanControl_Type" "MUTE")])
     pure JV.null
 
 
