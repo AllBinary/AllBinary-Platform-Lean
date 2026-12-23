@@ -26,3 +26,9 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/LeonardodeMoura_Lean4.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/LeonardodeMoura_Lean4.png" width="400" alt="Leonardo de Moura — Lean 4"></a>
+<!-- /polyglot-cards -->
