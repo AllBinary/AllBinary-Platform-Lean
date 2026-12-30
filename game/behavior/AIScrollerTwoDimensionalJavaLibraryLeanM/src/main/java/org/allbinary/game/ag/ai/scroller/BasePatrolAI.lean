@@ -9,8 +9,8 @@ set_option maxRecDepth 20000
 namespace jclass_BasePatrolAI
 
 def jfields (this : JV) : JM JV := do
-    JR.setField this "lastKeyDirection" (JR.asI (<- JR.getStatic "Canvas" "RIGHT"))
-    JR.setField this "keyDirection" (JR.asI (<- JR.getStatic "Canvas" "RIGHT"))
+    JR.setField this "lastKeyDirection" (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT"))
+    JR.setField this "keyDirection" (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT"))
     pure JV.null
 
 def jclinit : JM JV := do
@@ -44,14 +44,14 @@ def m_changeDirectionIfReachedPacingAreaMax_0 (this : JV) (jargs : Array JV) : J
 
 
 def m_nextDirection_0 (this : JV) (jargs : Array JV) : JM JV := do
-    if JR.truth (<- JR.eq (<- JR.getField this "lastKeyDirection") (<- JR.getStatic "Canvas" "LEFT")) then
-        JR.setField this "keyDirection" (JR.asI (<- JR.getStatic "Canvas" "RIGHT"))
+    if JR.truth (<- JR.eq (<- JR.getField this "lastKeyDirection") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")) then
+        JR.setField this "keyDirection" (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT"))
         JR.setField this "lastKeyDirection" (JR.asI (<- JR.getField this "keyDirection"))
         JR.setField this "xTotalDistance" (JR.asI (JV.int 0))
         pure ()
     else
-        if JR.truth (<- JR.eq (<- JR.getField this "lastKeyDirection") (<- JR.getStatic "Canvas" "RIGHT")) then
-            JR.setField this "keyDirection" (JR.asI (<- JR.getStatic "Canvas" "LEFT"))
+        if JR.truth (<- JR.eq (<- JR.getField this "lastKeyDirection") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")) then
+            JR.setField this "keyDirection" (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT"))
             JR.setField this "lastKeyDirection" (JR.asI (<- JR.getField this "keyDirection"))
             JR.setField this "xTotalDistance" (JR.asI (JV.int 0))
             pure ()

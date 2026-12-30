@@ -44,7 +44,7 @@ initialize JR.registerClass {
     statics := #[],
     methods := #[
         ("keyPressedByDevice_2", #["int", "int"], false, m_keyPressedByDevice_2), 
-        ("keyReleasedByDevice_3", #["Canvas", "int", "int"], false, m_keyReleasedByDevice_3), 
+        ("keyReleasedByDevice_3", #["J_javax_microedition_lcdui_Canvas", "int", "int"], false, m_keyReleasedByDevice_3), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

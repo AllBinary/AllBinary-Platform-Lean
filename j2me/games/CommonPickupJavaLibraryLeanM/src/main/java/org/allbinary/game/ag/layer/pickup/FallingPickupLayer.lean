@@ -27,7 +27,7 @@ def m_implmentsTickableInterface_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def jinit_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_remoteInfo : JV := (JR.arg jargs 0)
-    let _ <- JR.superInit "PickupLayer" this #[(<- JR.getStatic "FallingPickupLayer" "NAME"), l_remoteInfo, (JV.int 0), (<- JR.getStatic "CountedPickedUpLayerInterfaceFactory" "NULL_COUNTED_PICKUP_LAYER_FACTORY"), (<- JR.call (<- JR.callStatic "NullAnimationFactory" "getFactoryInstance_0" #[]) "getInstance_1" #[(JV.int 0)]), (<- JR.new "Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (JV.int 0), (JV.int 0)]), (<- JR.callStatic "ViewPosition" "getInstanceD_0" #[])]
+    let _ <- JR.superInit "PickupLayer" this #[(<- JR.getStatic "FallingPickupLayer" "NAME"), l_remoteInfo, (JV.int 0), (<- JR.getStatic "CountedPickedUpLayerInterfaceFactory" "NULL_COUNTED_PICKUP_LAYER_FACTORY"), (<- JR.call (<- JR.callStatic "NullAnimationFactory" "getFactoryInstance_0" #[]) "getInstance_1" #[(JV.int 0)]), (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (JV.int 0), (JV.int 0)]), (<- JR.callStatic "ViewPosition" "getInstanceD_0" #[])]
     let _ <- jfields this
     pure this
 

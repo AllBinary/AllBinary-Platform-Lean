@@ -57,7 +57,7 @@ initialize JR.registerClass {
         ("visit_1", #["BoundsVisitorInterface"], false, m_visit_1), 
         ("onEvent_1", #["AllBinaryEventObject"], false, m_onEvent_1), 
         ("onBoundsChangeEvent_1", #["BoundsChangeEvent"], false, m_onBoundsChangeEvent_1), 
-        ("jinit_1", #["Rectangle"], false, jinit_1)],
+        ("jinit_1", #["J_org_allbinary_graphics_Rectangle"], false, jinit_1)],
     fieldInit := jfields,
     clinit := jclinit }
 

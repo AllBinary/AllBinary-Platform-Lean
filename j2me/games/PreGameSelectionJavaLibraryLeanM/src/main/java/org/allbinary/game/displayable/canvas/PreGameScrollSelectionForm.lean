@@ -40,7 +40,7 @@ initialize JR.registerClass {
     fields := #[],
     statics := #[],
     methods := #[
-        ("init_1", #["Rectangle"], false, m_init_1), 
+        ("init_1", #["J_org_allbinary_graphics_Rectangle"], false, m_init_1), 
         ("jinit_5", #["String", "ABCustomItemArr", "ItemPaintableFactory", "BasicColor", "BasicColor"], false, jinit_5)],
     fieldInit := jfields,
     clinit := jclinit }

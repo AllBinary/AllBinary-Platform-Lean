@@ -36,7 +36,7 @@ def m_setScale_2 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (<- JR.ne l_scaleX l_scaleY) then
         throw (<- JR.new "RuntimeException" #[])
     JR.setField this "hasChanged" (JV.bool true)
-    JR.setField this "font" (<- JR.callStatic "Font" "getFont_3" #[(<- JR.getStatic "Font" "FACE_SYSTEM"), (<- JR.getStatic "Font" "STYLE_PLAIN"), (JR.toI ((<- JR.mul (JR.toF (<- JR.getField this "fontSize")) l_scaleX)))])
+    JR.setField this "font" (<- JR.callStatic "J_javax_microedition_lcdui_Font" "getFont_3" #[(<- JR.getStatic "J_javax_microedition_lcdui_Font" "FACE_SYSTEM"), (<- JR.getStatic "J_javax_microedition_lcdui_Font" "STYLE_PLAIN"), (JR.toI ((<- JR.mul (JR.toF (<- JR.getField this "fontSize")) l_scaleX)))])
     pure JV.null
 
 
@@ -80,7 +80,7 @@ def jinit_3 (this : JV) (jargs : Array JV) : JM JV := do
     let _ <- JR.superInit "TextAnimation" this #[l_text, l_animationBehavior]
     let _ <- jfields this
     JR.setField this "fontSize" (JR.asI l_fontSize)
-    JR.setField this "font" (<- JR.callStatic "Font" "getFont_3" #[(<- JR.getStatic "Font" "FACE_SYSTEM"), (<- JR.getStatic "Font" "STYLE_PLAIN"), l_fontSize])
+    JR.setField this "font" (<- JR.callStatic "J_javax_microedition_lcdui_Font" "getFont_3" #[(<- JR.getStatic "J_javax_microedition_lcdui_Font" "FACE_SYSTEM"), (<- JR.getStatic "J_javax_microedition_lcdui_Font" "STYLE_PLAIN"), l_fontSize])
     pure this
 
 initialize JR.registerClass {
@@ -94,7 +94,7 @@ initialize JR.registerClass {
     methods := #[
         ("paintXY_3", #["Graphics", "int", "int"], false, m_paintXY_3), 
         ("setScale_2", #["float", "float"], false, m_setScale_2), 
-        ("setTextWithOnMeasure_2", #["String", "TextChangeListener"], false, m_setTextWithOnMeasure_2), 
+        ("setTextWithOnMeasure_2", #["String", "J_org_allbinary_animation_text_TextChangeListener"], false, m_setTextWithOnMeasure_2), 
         ("setText_1", #["String"], false, m_setText_1), 
         ("getText_0", #[], false, m_getText_0), 
         ("getWidth_0", #[], false, m_getWidth_0), 

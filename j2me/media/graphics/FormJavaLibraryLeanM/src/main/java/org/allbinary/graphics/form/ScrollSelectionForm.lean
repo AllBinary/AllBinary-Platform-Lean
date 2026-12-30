@@ -244,21 +244,21 @@ def m_processInputKey_1 (this : JV) (jargs : Array JV) : JM JV := do
         return (JR.asI (JV.int (-1)))
     let mut l_index : JV := (JR.asI (<- JR.callInherited this "ScrollSelectionForm" "getSelectedIndex_0" #[]))
     if JR.truth (<- JR.cor (<- JR.eq (<- JR.getInherited this "ScrollSelectionForm" "formType") (<- JR.getField l_formTypeFactory "HORIZONTAL_FORM")) (do pure (<- JR.eq (<- JR.getInherited this "ScrollSelectionForm" "formType") (<- JR.getField l_formTypeFactory "TEMP_HORIZONTAL_FORM")))) then
-        if JR.truth (<- JR.eq l_gameKeyCode (<- JR.getStatic "Canvas" "RIGHT")) then
+        if JR.truth (<- JR.eq l_gameKeyCode (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")) then
             l_index := (JR.inc l_index)
             pure ()
         else
-            if JR.truth (<- JR.eq l_gameKeyCode (<- JR.getStatic "Canvas" "LEFT")) then
+            if JR.truth (<- JR.eq l_gameKeyCode (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")) then
                 l_index := (JR.dec l_index)
                 pure ()
         pure ()
     else
         if JR.truth (<- JR.eq (<- JR.getInherited this "ScrollSelectionForm" "formType") (<- JR.getField l_formTypeFactory "VERTICAL_CENTER_FORM")) then
-            if JR.truth (<- JR.eq l_gameKeyCode (<- JR.getStatic "Canvas" "DOWN")) then
+            if JR.truth (<- JR.eq l_gameKeyCode (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN")) then
                 l_index := (JR.inc l_index)
                 pure ()
             else
-                if JR.truth (<- JR.eq l_gameKeyCode (<- JR.getStatic "Canvas" "UP")) then
+                if JR.truth (<- JR.eq l_gameKeyCode (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP")) then
                     l_index := (JR.dec l_index)
                     pure ()
             pure ()
@@ -367,7 +367,7 @@ initialize JR.registerClass {
         ("createForm_6", #["String", "ABCustomItemArr", "ItemPaintableFactory", "int", "BasicColor", "BasicColor"], true, m_createForm_6), 
         ("getNullScrollSelectionForm_0", #[], true, m_getNullScrollSelectionForm_0), 
         ("getNullScrollSelectionFormHorizontal_0", #[], true, m_getNullScrollSelectionFormHorizontal_0), 
-        ("init_2", #["Rectangle", "FormType"], false, m_init_2), 
+        ("init_2", #["J_org_allbinary_graphics_Rectangle", "FormType"], false, m_init_2), 
         ("paintItemHorizontal_5", #["Graphics", "int", "ABCustomItem", "int", "int"], false, m_paintItemHorizontal_5), 
         ("paintItemVertical_5", #["Graphics", "int", "ABCustomItem", "int", "int"], false, m_paintItemVertical_5), 
         ("paintItemTempHorizontal_5", #["Graphics", "int", "ABCustomItem", "int", "int"], false, m_paintItemTempHorizontal_5), 

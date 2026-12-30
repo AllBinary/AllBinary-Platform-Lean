@@ -339,7 +339,7 @@ initialize JR.registerClass {
         ("getPartInterfaceArray_0", #[], false, m_getPartInterfaceArray_0), 
         ("toStringAppend_1", #["StringMaker"], false, m_toStringAppend_1), 
         ("toString_0", #[], false, m_toString_0), 
-        ("jinit_4", #["GroupArr", "String", "Rectangle", "ViewPositionBase"], false, jinit_4)],
+        ("jinit_4", #["GroupArr", "String", "J_org_allbinary_graphics_Rectangle", "ViewPositionBase"], false, jinit_4)],
     fieldInit := jfields,
     clinit := jclinit }
 

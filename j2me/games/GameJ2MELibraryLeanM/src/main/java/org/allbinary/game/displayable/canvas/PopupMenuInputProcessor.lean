@@ -26,7 +26,7 @@ def m_init_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_processInput_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_key : JV := (JR.asI (JR.arg jargs 0))
-    if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "KEY_STAR")) then
+    if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_STAR")) then
         let mut l_gameCanvas : JV := (<- JR.callInherited this "PopupMenuInputProcessor" "getCanvas_0" #[])
         let _ := (<- JR.call l_gameCanvas "toggleMenu_0" #[])
         return (JR.asI (JV.int 1))
@@ -118,12 +118,12 @@ initialize JR.registerClass {
     fields := #[("rectangleCollisionUtil", JV.null), ("CLICK_DELAY", (JV.int 0)), ("clickTimeHelper", JV.null), ("rectangle", JV.null)],
     statics := #[],
     methods := #[
-        ("init_1", #["Rectangle"], false, m_init_1), 
+        ("init_1", #["J_org_allbinary_graphics_Rectangle"], false, m_init_1), 
         ("processInput_1", #["int"], false, m_processInput_1), 
         ("processInputList_0", #[], false, m_processInputList_0), 
         ("processMotionInputs_0", #[], false, m_processMotionInputs_0), 
         ("processMotionInput_1", #["MotionGestureEvent"], false, m_processMotionInput_1), 
-        ("jinit_4", #["BasicArrayList", "int", "MyCanvas", "Rectangle"], false, jinit_4)],
+        ("jinit_4", #["BasicArrayList", "int", "MyCanvas", "J_org_allbinary_graphics_Rectangle"], false, jinit_4)],
     fieldInit := jfields,
     clinit := jclinit }
 

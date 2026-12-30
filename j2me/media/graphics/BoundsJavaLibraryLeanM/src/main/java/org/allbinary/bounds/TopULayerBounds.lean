@@ -45,7 +45,7 @@ initialize JR.registerClass {
     statics := #[],
     methods := #[
         ("visit_1", #["BoundsVisitorInterface"], false, m_visit_1), 
-        ("jinit_1", #["Rectangle"], false, jinit_1)],
+        ("jinit_1", #["J_org_allbinary_graphics_Rectangle"], false, jinit_1)],
     fieldInit := jfields,
     clinit := jclinit }
 

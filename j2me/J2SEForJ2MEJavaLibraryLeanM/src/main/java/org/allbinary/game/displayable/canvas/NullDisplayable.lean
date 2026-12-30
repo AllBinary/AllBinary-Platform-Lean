@@ -28,14 +28,14 @@ def m_paint_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ <- JR.superInit "Canvas" this #[]
+    let _ <- JR.superInit "J_javax_microedition_lcdui_Canvas" this #[]
     let _ <- jfields this
     pure this
 
 initialize JR.registerClass {
     name := "NullDisplayable",
     javaName := "org.allbinary.game.displayable.canvas.NullDisplayable",
-    super := "Canvas",
+    super := "J_javax_microedition_lcdui_Canvas",
     interfaces := #[],
     isInterface := false,
     fields := #[("baseGameStatistics", JV.null)],

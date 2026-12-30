@@ -6,18 +6,18 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 
-namespace jclass_TextChangeListener
+namespace jclass_J_org_allbinary_animation_text_TextChangeListener
 
 def jfields (this : JV) : JM JV := do
     pure JV.null
 
 def jclinit : JM JV := do
-    JR.setStatic "TextChangeListener" "instance" (<- JR.new "TextChangeListener" #[])
+    JR.setStatic "J_org_allbinary_animation_text_TextChangeListener" "instance" (<- JR.new "J_org_allbinary_animation_text_TextChangeListener" #[])
     pure JV.null
 
 
 def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.getStatic "TextChangeListener" "instance")
+    return (<- JR.getStatic "J_org_allbinary_animation_text_TextChangeListener" "instance")
 
 
 def m_onMeasure_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -30,7 +30,7 @@ def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
     pure this
 
 initialize JR.registerClass {
-    name := "TextChangeListener",
+    name := "J_org_allbinary_animation_text_TextChangeListener",
     javaName := "org.allbinary.animation.text.TextChangeListener",
     super := "Object",
     interfaces := #[],
@@ -44,6 +44,6 @@ initialize JR.registerClass {
     fieldInit := jfields,
     clinit := jclinit }
 
-end jclass_TextChangeListener
+end jclass_J_org_allbinary_animation_text_TextChangeListener
 
 

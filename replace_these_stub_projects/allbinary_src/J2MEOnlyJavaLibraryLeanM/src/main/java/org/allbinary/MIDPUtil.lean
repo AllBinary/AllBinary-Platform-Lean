@@ -23,19 +23,19 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 def m_createImageWH_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_width : JV := (JR.asI (JR.arg jargs 0))
     let mut l_height : JV := (JR.asI (JR.arg jargs 1))
-    return (<- JR.callStatic "Image" "createImage_2" #[l_width, l_height])
+    return (<- JR.callStatic "J_javax_microedition_lcdui_Image" "createImage_2" #[l_width, l_height])
 
 
 def m_createImageFromByteArray_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_imageData : JV := (JR.arg jargs 0)
     let mut l_imageOffset : JV := (JR.asI (JR.arg jargs 1))
     let mut l_imageLength : JV := (JR.asI (JR.arg jargs 2))
-    return (<- JR.callStatic "Image" "createImage_3" #[l_imageData, l_imageOffset, l_imageLength])
+    return (<- JR.callStatic "J_javax_microedition_lcdui_Image" "createImage_3" #[l_imageData, l_imageOffset, l_imageLength])
 
 
 def m_createImageFromInputStream_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_inputStream : JV := (JR.arg jargs 0)
-    return (<- JR.callStatic "Image" "createImage_1" #[l_inputStream])
+    return (<- JR.callStatic "J_javax_microedition_lcdui_Image" "createImage_1" #[l_inputStream])
 
 
 def m_createPlayerFromInputStream_2 (this : JV) (jargs : Array JV) : JM JV := do

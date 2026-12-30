@@ -6,19 +6,19 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 
-namespace jclass_PathData
+namespace jclass_J_org_allbinary_media_graphics_geography_map_PathData
 
 def jfields (this : JV) : JM JV := do
     JR.setField this "OFFSET" (JR.asI (JV.int 400))
     pure JV.null
 
 def jclinit : JM JV := do
-    JR.setStatic "PathData" "instance" (<- JR.new "PathData" #[])
+    JR.setStatic "J_org_allbinary_media_graphics_geography_map_PathData" "instance" (<- JR.new "J_org_allbinary_media_graphics_geography_map_PathData" #[])
     pure JV.null
 
 
 def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.getStatic "PathData" "instance")
+    return (<- JR.getStatic "J_org_allbinary_media_graphics_geography_map_PathData" "instance")
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -27,7 +27,7 @@ def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
     pure this
 
 initialize JR.registerClass {
-    name := "PathData",
+    name := "J_org_allbinary_media_graphics_geography_map_PathData",
     javaName := "org.allbinary.media.graphics.geography.map.PathData",
     super := "Object",
     interfaces := #[],
@@ -40,6 +40,6 @@ initialize JR.registerClass {
     fieldInit := jfields,
     clinit := jclinit }
 
-end jclass_PathData
+end jclass_J_org_allbinary_media_graphics_geography_map_PathData
 
 

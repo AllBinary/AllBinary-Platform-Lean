@@ -50,7 +50,7 @@ def m_setDestroyed_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def jinit_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_viewPosition : JV := (JR.arg jargs 0)
-    let _ <- JR.superInit "SimpleWeaponLayer" this #[(<- JR.getStatic "MineLayer" "NAME"), (<- JR.getStatic "RemoteInfo" "REMOTE_INFO"), (JV.int (-1)), (<- JR.call (<- JR.callStatic "NoMovementFactory" "getInstance_0" #[]) "getMovmentInstance_0" #[]), (<- JR.call (<- JR.call (<- JR.callStatic "FeaturedAnimationInterfaceFactoryInterfaceFactory" "getInstance_0" #[]) "get_1" #[(<- JR.getField (<- JR.callStatic "MineWeaponResources" "getInstance_0" #[]) "RESOURCE")]) "getInstance_1" #[(JV.int 0)]), (<- JR.callStatic "SimpleWeaponLayer" "createDestroyed_0" #[]), (<- JR.new "Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (JV.int 10), (JV.int 10)]), l_viewPosition]
+    let _ <- JR.superInit "SimpleWeaponLayer" this #[(<- JR.getStatic "MineLayer" "NAME"), (<- JR.getStatic "RemoteInfo" "REMOTE_INFO"), (JV.int (-1)), (<- JR.call (<- JR.callStatic "NoMovementFactory" "getInstance_0" #[]) "getMovmentInstance_0" #[]), (<- JR.call (<- JR.call (<- JR.callStatic "FeaturedAnimationInterfaceFactoryInterfaceFactory" "getInstance_0" #[]) "get_1" #[(<- JR.getField (<- JR.callStatic "MineWeaponResources" "getInstance_0" #[]) "RESOURCE")]) "getInstance_1" #[(JV.int 0)]), (<- JR.callStatic "SimpleWeaponLayer" "createDestroyed_0" #[]), (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (JV.int 10), (JV.int 10)]), l_viewPosition]
     let _ <- jfields this
     pure this
 

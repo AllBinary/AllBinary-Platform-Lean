@@ -6,7 +6,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 
-namespace jclass_MenuListener
+namespace jclass_J_org_allbinary_game_displayable_canvas_MenuListener
 
 def jfields (this : JV) : JM JV := do
     pure JV.null
@@ -15,7 +15,7 @@ def jclinit : JM JV := do
     pure JV.null
 
 initialize JR.registerClass {
-    name := "MenuListener",
+    name := "J_org_allbinary_game_displayable_canvas_MenuListener",
     javaName := "org.allbinary.game.displayable.canvas.MenuListener",
     super := "Object",
     interfaces := #["GameKeyEventSourceInterface"],
@@ -26,6 +26,6 @@ initialize JR.registerClass {
     fieldInit := jfields,
     clinit := jclinit }
 
-end jclass_MenuListener
+end jclass_J_org_allbinary_game_displayable_canvas_MenuListener
 
 

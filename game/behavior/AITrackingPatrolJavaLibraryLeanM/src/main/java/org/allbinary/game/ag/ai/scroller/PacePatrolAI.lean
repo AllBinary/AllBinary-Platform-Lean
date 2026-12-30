@@ -23,22 +23,22 @@ def m_processAI_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_directionFactory : JV := (<- JR.callStatic "DirectionFactory" "getInstance_0" #[])
     if JR.truth (<- JR.eq l_direction (<- JR.getField l_directionFactory "LEFT")) then
         if JR.truth (<- JR.cor (<- JR.ne (<- JR.getInherited this "PacePatrolAI" "lastKeyDirection") (<- JR.getInherited this "PacePatrolAI" "keyDirection")) (do pure (JR.not (<- JR.getField this "isFollowLimitedByTerrain")))) then
-            let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "LEFT")])
+            let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")])
             pure ()
-        JR.setInherited this "PacePatrolAI" "keyDirection" (<- JR.getStatic "Canvas" "LEFT")
+        JR.setInherited this "PacePatrolAI" "keyDirection" (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")
         JR.setInherited this "PacePatrolAI" "lastKeyDirection" (<- JR.getInherited this "PacePatrolAI" "keyDirection")
         JR.setInherited this "PacePatrolAI" "xTotalDistance" (JV.int 0)
-        let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "KEY_NUM1")])
+        let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1")])
         pure ()
     else
         if JR.truth (<- JR.eq l_direction (<- JR.getField l_directionFactory "RIGHT")) then
             if JR.truth (<- JR.cor (<- JR.ne (<- JR.getInherited this "PacePatrolAI" "lastKeyDirection") (<- JR.getInherited this "PacePatrolAI" "keyDirection")) (do pure (JR.not (<- JR.getField this "isFollowLimitedByTerrain")))) then
-                let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "RIGHT")])
+                let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")])
                 pure ()
-            JR.setInherited this "PacePatrolAI" "keyDirection" (<- JR.getStatic "Canvas" "RIGHT")
+            JR.setInherited this "PacePatrolAI" "keyDirection" (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")
             JR.setInherited this "PacePatrolAI" "lastKeyDirection" (<- JR.getInherited this "PacePatrolAI" "keyDirection")
             JR.setInherited this "PacePatrolAI" "xTotalDistance" (JV.int 0)
-            let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "KEY_NUM1")])
+            let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1")])
             pure ()
         else
             let _ := (<- JR.callSuper "BasePatrolAI" this "processKeyAI_1" #[(<- JR.getInherited this "PacePatrolAI" "keyDirection")])

@@ -42,7 +42,7 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("setFont_2", #["Font", "Graphics"], false, m_setFont_2), 
+        ("setFont_2", #["J_javax_microedition_lcdui_Font", "Graphics"], false, m_setFont_2), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

@@ -227,7 +227,7 @@ initialize JR.registerClass {
     fields := #[("moveForSmallScreen", (JV.bool false)), ("updateMyFontProcessor", JV.null), ("myFontProcessor", JV.null), ("processor", JV.null), ("preItemIndexDx", JV.null), ("dx", (JV.int 0)), ("dy", (JV.int 0)), ("maxWidth", (JV.int 0))],
     statics := #[],
     methods := #[
-        ("init_2", #["Rectangle", "FormType"], false, m_init_2), 
+        ("init_2", #["J_org_allbinary_graphics_Rectangle", "FormType"], false, m_init_2), 
         ("updateMeasurement_1", #["Graphics"], false, m_updateMeasurement_1), 
         ("processTempHorizontalForm_0", #[], false, m_processTempHorizontalForm_0), 
         ("processHorizontalForm_0", #[], false, m_processHorizontalForm_0), 

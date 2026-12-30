@@ -72,10 +72,10 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("initOnRun_2", #["Canvas", "CommandListener"], false, m_initOnRun_2), 
-        ("init_1", #["Canvas"], false, m_init_1), 
+        ("initOnRun_2", #["J_javax_microedition_lcdui_Canvas", "CommandListener"], false, m_initOnRun_2), 
+        ("init_1", #["J_javax_microedition_lcdui_Canvas"], false, m_init_1), 
         ("isScreenChange_1", #["boolean"], false, m_isScreenChange_1), 
-        ("isScreenChangeCanvas_1", #["Canvas"], false, m_isScreenChangeCanvas_1), 
+        ("isScreenChangeCanvas_1", #["J_javax_microedition_lcdui_Canvas"], false, m_isScreenChangeCanvas_1), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

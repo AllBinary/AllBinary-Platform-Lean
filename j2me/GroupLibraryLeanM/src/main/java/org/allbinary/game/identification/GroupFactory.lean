@@ -57,7 +57,7 @@ def m_init_2 (this : JV) (jargs : Array JV) : JM JV := do
             let _ := (<- JR.call l_stringMaker "delete_2" #[(JV.int 0), (<- JR.call l_stringMaker "length_0" #[])])
             l_name := (<- JR.call (<- JR.call (<- JR.call l_stringMaker "append_1" #[l_TEAM]) "appendint_1" #[l_size]) "toString_0" #[])
             pure ()
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.new "Group" #[l_name, (JR.toS ((<- JR.add l_size (JV.int 3))))])])
+        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.new "J_org_allbinary_game_identification_Group" #[l_name, (JR.toS ((<- JR.add l_size (JV.int 3))))])])
         l_size := (JR.inc l_size)
         pure ()
     pure JV.null

@@ -180,7 +180,7 @@ initialize JR.registerClass {
         ("createImageFromInputStream_2", #["Any", "InputStream"], false, m_createImageFromInputStream_2), 
         ("toString_0", #[], false, m_toString_0), 
         ("getHashtableP_0", #[], false, m_getHashtableP_0), 
-        ("init_1", #["Image"], false, m_init_1), 
+        ("init_1", #["J_javax_microedition_lcdui_Image"], false, m_init_1), 
         ("initProgress_0", #[], false, m_initProgress_0), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,

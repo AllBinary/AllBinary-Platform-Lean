@@ -153,7 +153,7 @@ initialize JR.registerClass {
         ("add_2", #["String", "BasicAnimationInterfaceFactoryInterface"], false, m_add_2), 
         ("getBasicAnimationInterfaceFactoryInstance_1", #["String"], false, m_getBasicAnimationInterfaceFactoryInstance_1), 
         ("getRectangle_1", #["String"], false, m_getRectangle_1), 
-        ("addRectangle_2", #["String", "Rectangle"], false, m_addRectangle_2), 
+        ("addRectangle_2", #["String", "J_org_allbinary_graphics_Rectangle"], false, m_addRectangle_2), 
         ("getRectangleArrayOfArrays_1", #["String"], false, m_getRectangleArrayOfArrays_1), 
         ("addRectangleArrayOfArrays_2", #["String", "RectangleArrArr"], false, m_addRectangleArrayOfArrays_2), 
         ("isFeature_0", #[], false, m_isFeature_0), 

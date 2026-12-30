@@ -46,27 +46,27 @@ def m_onDisplayChangeEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_left_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.call (<- JR.getField this "rtsPlayerLayerInterface") "getCurrentScrollSelectionForm_0" #[]) "processInputKey_1" #[(<- JR.getStatic "Canvas" "LEFT")])
+    let _ := (<- JR.call (<- JR.call (<- JR.getField this "rtsPlayerLayerInterface") "getCurrentScrollSelectionForm_0" #[]) "processInputKey_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")])
     pure JV.null
 
 
 def m_right_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.call (<- JR.getField this "rtsPlayerLayerInterface") "getCurrentScrollSelectionForm_0" #[]) "processInputKey_1" #[(<- JR.getStatic "Canvas" "RIGHT")])
+    let _ := (<- JR.call (<- JR.call (<- JR.getField this "rtsPlayerLayerInterface") "getCurrentScrollSelectionForm_0" #[]) "processInputKey_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")])
     pure JV.null
 
 
 def m_initInputProcessors_0 (this : JV) (jargs : Array JV) : JM JV := do
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "LEFT") (<- JR.new "RTSPlayerLeftGameInputProcessor" #[this])
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM0") (<- JR.aget (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "LEFT"))
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "RIGHT") (<- JR.new "RTSPlayerRightGameInputProcessor" #[this])
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "KEY_POUND") (<- JR.aget (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "RIGHT"))
-    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM1") (<- JR.new "RTSPlayerFireGameInputProcessor" #[this])
-    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM3") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM1"))
-    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM3") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM1"))
-    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "LEFT") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM1"))
-    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "RIGHT") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM1"))
-    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM0") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM1"))
-    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_POUND") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM1"))
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT") (<- JR.new "RTSPlayerLeftGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM0") (<- JR.aget (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT"))
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT") (<- JR.new "RTSPlayerRightGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_POUND") (<- JR.aget (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT"))
+    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1") (<- JR.new "RTSPlayerFireGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM3") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1"))
+    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM3") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1"))
+    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1"))
+    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1"))
+    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM0") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1"))
+    JR.aset (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_POUND") (<- JR.aget (<- JR.getField this "removeInputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1"))
     let _ := (<- JR.callStatic "GameInputProcessorUtil" "init_1" #[(<- JR.getField this "inputProcessorArray")])
     let _ := (<- JR.callStatic "GameInputProcessorUtil" "init_1" #[(<- JR.getField this "removeInputProcessorArray")])
     pure JV.null

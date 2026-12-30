@@ -29,7 +29,7 @@ def m_create_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_width : JV := (JR.asI (JR.arg jargs 0))
     let mut l_height : JV := (JR.asI (JR.arg jargs 1))
     let mut l_display : JV := (<- JR.call (<- JR.getStatic "BareMain" "shell") "getDisplay_0" #[])
-    return (<- JR.new "Image" #[l_display, l_width, l_height])
+    return (<- JR.new "J_org_eclipse_swt_graphics_Image" #[l_display, l_width, l_height])
 
 
 def m_createBufferedImage_3 (this : JV) (jargs : Array JV) : JM JV := do
@@ -138,7 +138,7 @@ def m_createBufferedImage6_5 (this : JV) (jargs : Array JV) : JM JV := do
         l_dy := (JR.asF (<- JR.div ((<- JR.sub (JR.toF l_newHeight) l_height)) (JV.float 2.0)))
         let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(JV.str "Translate dx: ")]) "appendfloat_1" #[l_dx]) "append_1" #[(JV.str " dy: ")]) "appendfloat_1" #[l_dy]) "toString_0" #[]), this, (<- JR.getField this "CREATE_BUFFERED_IMAGE")])
         pure ()
-    let mut l_newBufferedImage : JV := (<- JR.new "Image" #[(<- JR.call (<- JR.getStatic "BareMain" "shell") "getDisplay_0" #[]), l_newWidth, l_newHeight])
+    let mut l_newBufferedImage : JV := (<- JR.new "J_org_eclipse_swt_graphics_Image" #[(<- JR.call (<- JR.getStatic "BareMain" "shell") "getDisplay_0" #[]), l_newWidth, l_newHeight])
     let mut l_gc : JV := (<- JR.new "GC" #[l_newBufferedImage])
     let mut l_affineTransform : JV := (<- JR.new "Transform" #[(<- JR.call l_gc "getDevice_0" #[])])
     let _ := (<- JR.call l_affineTransform "scale_2" #[l_ratioX, l_ratioY])
@@ -158,7 +158,7 @@ def m_drawTransformedImage_6 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_dy : JV := (JR.asI (JR.arg jargs 3))
     let mut l_width : JV := (JR.asI (JR.arg jargs 4))
     let mut l_height : JV := (JR.asI (JR.arg jargs 5))
-    let mut l_imageCanvas : JV := (<- JR.new "Canvas" #[l_parent, (<- JR.getStatic "SWT" "NONE")])
+    let mut l_imageCanvas : JV := (<- JR.new "J_org_eclipse_swt_widgets_Canvas" #[l_parent, (<- JR.getStatic "SWT" "NONE")])
     let _ := (<- JR.call l_imageCanvas "addPaintListener_1" #[(<- JR.newWith "ImageUtil_jAnon1" this #[("jc_dx", l_dx), ("jc_dy", l_dy), ("jc_image", l_image), ("jc_width", l_width), ("jc_height", l_height)] #[])])
     return l_imageCanvas
 
@@ -207,11 +207,11 @@ initialize JR.registerClass {
         ("createBufferedImage_3", #["ImageArr", "int", "boolean"], false, m_createBufferedImage_3), 
         ("createBufferedImage2_3", #["ImageArr", "float", "boolean"], false, m_createBufferedImage2_3), 
         ("createBufferedImage3_4", #["ImageArr", "int", "int", "boolean"], false, m_createBufferedImage3_4), 
-        ("createBufferedImage4_3", #["Image", "int", "int"], false, m_createBufferedImage4_3), 
-        ("createBufferedImage5_4", #["Image", "int", "int", "boolean"], false, m_createBufferedImage5_4), 
-        ("createBufferedImage6_5", #["Image", "int", "int", "boolean", "boolean"], false, m_createBufferedImage6_5), 
-        ("drawTransformedImage_6", #["Image", "Composite", "int", "int", "int", "int"], false, m_drawTransformedImage_6), 
-        ("toString_1", #["Image"], false, m_toString_1), 
+        ("createBufferedImage4_3", #["J_org_eclipse_swt_graphics_Image", "int", "int"], false, m_createBufferedImage4_3), 
+        ("createBufferedImage5_4", #["J_org_eclipse_swt_graphics_Image", "int", "int", "boolean"], false, m_createBufferedImage5_4), 
+        ("createBufferedImage6_5", #["J_org_eclipse_swt_graphics_Image", "int", "int", "boolean", "boolean"], false, m_createBufferedImage6_5), 
+        ("drawTransformedImage_6", #["J_org_eclipse_swt_graphics_Image", "Composite", "int", "int", "int", "int"], false, m_drawTransformedImage_6), 
+        ("toString_1", #["J_org_eclipse_swt_graphics_Image"], false, m_toString_1), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }
@@ -253,7 +253,7 @@ initialize JR.registerClass {
     fields := #[("jouter", JV.null), ("jc_dx", JV.null), ("jc_dy", JV.null), ("jc_image", JV.null), ("jc_width", JV.null), ("jc_height", JV.null)],
     statics := #[],
     methods := #[
-        ("paintControl_1", #["PaintEvent"], false, m_paintControl_1), 
+        ("paintControl_1", #["J_org_eclipse_swt_events_PaintEvent"], false, m_paintControl_1), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

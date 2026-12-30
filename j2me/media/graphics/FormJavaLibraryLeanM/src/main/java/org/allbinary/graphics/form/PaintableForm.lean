@@ -61,7 +61,7 @@ initialize JR.registerClass {
     statics := #[("NULL_PAINTABLE_FORM", JV.null)],
     methods := #[
         ("getNullPaintableForm_0", #[], true, m_getNullPaintableForm_0), 
-        ("init_2", #["Rectangle", "FormType"], false, m_init_2), 
+        ("init_2", #["J_org_allbinary_graphics_Rectangle", "FormType"], false, m_init_2), 
         ("getWidth_0", #[], false, m_getWidth_0), 
         ("jinit_4", #["String", "ABCustomItemArr", "BasicColor", "BasicColor"], false, jinit_4)],
     fieldInit := jfields,

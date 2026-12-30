@@ -38,8 +38,8 @@ def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
         l_commonButtonSize := (JR.asI (<- JR.shr l_commonButtonSize (JV.int 1)))
         pure ()
     JR.setField this "STANDARD_BUTTON_SIZE" (JR.asI l_commonButtonSize)
-    JR.setField this "NORMAL_BUTTON" (<- JR.new "Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (<- JR.getField this "STANDARD_BUTTON_SIZE"), (<- JR.getField this "STANDARD_BUTTON_SIZE")])
-    JR.setField this "LARGE_BUTTON" (<- JR.new "Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (<- JR.shl (<- JR.getField this "STANDARD_BUTTON_SIZE") (JV.int 1)), (<- JR.shl (<- JR.getField this "STANDARD_BUTTON_SIZE") (JV.int 1))])
+    JR.setField this "NORMAL_BUTTON" (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (<- JR.getField this "STANDARD_BUTTON_SIZE"), (<- JR.getField this "STANDARD_BUTTON_SIZE")])
+    JR.setField this "LARGE_BUTTON" (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (<- JR.shl (<- JR.getField this "STANDARD_BUTTON_SIZE") (JV.int 1)), (<- JR.shl (<- JR.getField this "STANDARD_BUTTON_SIZE") (JV.int 1))])
     pure this
 
 initialize JR.registerClass {

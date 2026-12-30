@@ -24,7 +24,7 @@ initialize JR.registerClass {
     name := "NullControl",
     javaName := "org.allbinary.media.audio.NullControl",
     super := "Object",
-    interfaces := #["Control"],
+    interfaces := #["J_javax_microedition_media_Control"],
     isInterface := false,
     fields := #[],
     statics := #[],

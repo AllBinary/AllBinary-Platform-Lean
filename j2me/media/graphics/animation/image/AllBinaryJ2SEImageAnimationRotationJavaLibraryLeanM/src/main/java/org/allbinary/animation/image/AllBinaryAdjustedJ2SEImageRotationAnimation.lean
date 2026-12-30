@@ -79,7 +79,7 @@ initialize JR.registerClass {
         ("setDy_1", #["int"], false, m_setDy_1), 
         ("getDy_0", #[], false, m_getDy_0), 
         ("paintXY_3", #["Graphics", "int", "int"], false, m_paintXY_3), 
-        ("jinit_7", #["Image", "Image", "AngleInfo", "short", "int", "int", "AnimationBehavior"], false, jinit_7)],
+        ("jinit_7", #["J_javax_microedition_lcdui_Image", "J_javax_microedition_lcdui_Image", "AngleInfo", "short", "int", "int", "AnimationBehavior"], false, jinit_7)],
     fieldInit := jfields,
     clinit := jclinit }
 

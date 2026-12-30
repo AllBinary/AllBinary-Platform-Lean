@@ -80,7 +80,7 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("createImage_5", #["Image", "int", "int", "int", "int"], false, m_createImage_5), 
+        ("createImage_5", #["J_javax_microedition_lcdui_Image", "int", "int", "int", "int"], false, m_createImage_5), 
         ("processAdjust_1", #["BaseImageAnimationFactory"], false, m_processAdjust_1), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,

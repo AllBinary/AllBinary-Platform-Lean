@@ -39,7 +39,7 @@ initialize JR.registerClass {
     statics := #[],
     methods := #[
         ("getInstance_1", #["int"], false, m_getInstance_1), 
-        ("jinit_3", #["Image", "intArr", "AnimationBehaviorFactory"], false, jinit_3)],
+        ("jinit_3", #["J_javax_microedition_lcdui_Image", "intArr", "AnimationBehaviorFactory"], false, jinit_3)],
     fieldInit := jfields,
     clinit := jclinit }
 

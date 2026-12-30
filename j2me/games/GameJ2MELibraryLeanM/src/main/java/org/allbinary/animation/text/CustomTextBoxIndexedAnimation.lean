@@ -11,7 +11,7 @@ namespace jclass_CustomTextBoxIndexedAnimation
 def jfields (this : JV) : JM JV := do
     JR.setField this "lastText" (<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "INIT_STRING")
     JR.setField this "hasChanged" (JV.bool true)
-    JR.setField this "textChangeListener" (<- JR.callStatic "TextChangeListener" "getInstance_0" #[])
+    JR.setField this "textChangeListener" (<- JR.callStatic "J_org_allbinary_animation_text_TextChangeListener" "getInstance_0" #[])
     pure JV.null
 
 def jclinit : JM JV := do
@@ -42,7 +42,7 @@ def m_updateMeasurement_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_graphics : JV := (JR.arg jargs 0)
     let mut l_font : JV := (<- JR.call l_graphics "getFont_0" #[])
     let _ := (<- JR.call (<- JR.getField this "textChangeListener") "onMeasure_0" #[])
-    JR.setField this "textChangeListener" (<- JR.callStatic "TextChangeListener" "getInstance_0" #[])
+    JR.setField this "textChangeListener" (<- JR.callStatic "J_org_allbinary_animation_text_TextChangeListener" "getInstance_0" #[])
     pure JV.null
 
 
@@ -110,7 +110,7 @@ initialize JR.registerClass {
     methods := #[
         ("setBasicColorP_1", #["BasicColor"], false, m_setBasicColorP_1), 
         ("setBackgroundBasicColorP_1", #["BasicColor"], false, m_setBackgroundBasicColorP_1), 
-        ("setTextWithOnMeasure_2", #["String", "TextChangeListener"], false, m_setTextWithOnMeasure_2), 
+        ("setTextWithOnMeasure_2", #["String", "J_org_allbinary_animation_text_TextChangeListener"], false, m_setTextWithOnMeasure_2), 
         ("updateMeasurement_1", #["Graphics"], false, m_updateMeasurement_1), 
         ("setText_1", #["String"], false, m_setText_1), 
         ("getText_0", #[], false, m_getText_0), 

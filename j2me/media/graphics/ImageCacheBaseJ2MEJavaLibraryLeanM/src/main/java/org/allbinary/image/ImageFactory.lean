@@ -22,7 +22,7 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_createImageUrl_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_url : JV := (JR.arg jargs 0)
-    return (<- JR.callStatic "Image" "createImage_1" #[l_url])
+    return (<- JR.callStatic "J_javax_microedition_lcdui_Image" "createImage_1" #[l_url])
 
 
 def m_createImage_3 (this : JV) (jargs : Array JV) : JM JV := do

@@ -334,7 +334,7 @@ def m_createImageLater_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_key : JV := (JR.arg jargs 0)
     let mut l_width : JV := (JR.asI (JR.arg jargs 1))
     let mut l_height : JV := (JR.asI (JR.arg jargs 2))
-    return (<- JR.callStatic "Image" "createImageLater_3" #[l_key, l_width, l_height])
+    return (<- JR.callStatic "J_javax_microedition_lcdui_Image" "createImageLater_3" #[l_key, l_width, l_height])
 
 
 def m_getAssociated_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -433,8 +433,8 @@ initialize JR.registerClass {
         ("loadRemainingAnimations_0", #[], false, m_loadRemainingAnimations_0), 
         ("loadImageForLazyAnimation_1", #["LazyImageRotationAnimation"], false, m_loadImageForLazyAnimation_1), 
         ("loadNextImage_0", #[], false, m_loadNextImage_0), 
-        ("loadImage_1", #["Image"], false, m_loadImage_1), 
-        ("init_2", #["Image", "Image"], false, m_init_2), 
+        ("loadImage_1", #["J_javax_microedition_lcdui_Image"], false, m_loadImage_1), 
+        ("init_2", #["J_javax_microedition_lcdui_Image", "J_javax_microedition_lcdui_Image"], false, m_init_2), 
         ("creatImage_1", #["String"], false, m_creatImage_1), 
         ("get_3", #["String", "int", "int"], false, m_get_3), 
         ("getWithKey_1", #["Any"], false, m_getWithKey_1), 

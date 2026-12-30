@@ -38,7 +38,7 @@ initialize JR.registerClass {
     fields := #[],
     statics := #[],
     methods := #[
-        ("jinit_8", #["CommandListener", "String", "String", "int", "int", "Font", "BasicColor", "BasicColor"], false, jinit_8)],
+        ("jinit_8", #["CommandListener", "String", "String", "int", "int", "J_javax_microedition_lcdui_Font", "BasicColor", "BasicColor"], false, jinit_8)],
     fieldInit := jfields,
     clinit := jclinit }
 

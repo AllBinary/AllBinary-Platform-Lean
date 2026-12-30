@@ -94,13 +94,13 @@ initialize JR.registerClass {
     fields := #[("animationFactorySpriteScaleUtil", JV.null), ("basicColorArray", JV.null)],
     statics := #[],
     methods := #[
-        ("createCWHDXY_7", #["Image", "BasicColorArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], true, m_createCWHDXY_7), 
-        ("createCWH_5", #["Image", "BasicColorArr", "int", "int", "AnimationBehaviorFactory"], true, m_createCWH_5), 
-        ("createWH_4", #["Image", "int", "int", "AnimationBehaviorFactory"], true, m_createWH_4), 
+        ("createCWHDXY_7", #["J_javax_microedition_lcdui_Image", "BasicColorArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], true, m_createCWHDXY_7), 
+        ("createCWH_5", #["J_javax_microedition_lcdui_Image", "BasicColorArr", "int", "int", "AnimationBehaviorFactory"], true, m_createCWH_5), 
+        ("createWH_4", #["J_javax_microedition_lcdui_Image", "int", "int", "AnimationBehaviorFactory"], true, m_createWH_4), 
         ("initHWH_0", #[], false, m_initHWH_0), 
         ("getInstance_1", #["int"], false, m_getInstance_1), 
         ("getInstanceAnimation_1", #["Animation"], false, m_getInstanceAnimation_1), 
-        ("jinit_8", #["Image", "BasicColorArr", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], false, jinit_8)],
+        ("jinit_8", #["J_javax_microedition_lcdui_Image", "BasicColorArr", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], false, jinit_8)],
     fieldInit := jfields,
     clinit := jclinit }
 

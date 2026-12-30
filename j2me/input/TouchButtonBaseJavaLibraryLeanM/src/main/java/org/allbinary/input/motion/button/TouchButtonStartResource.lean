@@ -6,18 +6,18 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 
-namespace jclass_TouchButtonStartResource
+namespace jclass_J_org_allbinary_input_motion_button_TouchButtonStartResource
 
 def jfields (this : JV) : JM JV := do
     pure JV.null
 
 def jclinit : JM JV := do
-    JR.setStatic "TouchButtonStartResource" "instance" (<- JR.new "TouchButtonStartResource" #[])
+    JR.setStatic "J_org_allbinary_input_motion_button_TouchButtonStartResource" "instance" (<- JR.new "J_org_allbinary_input_motion_button_TouchButtonStartResource" #[])
     pure JV.null
 
 
 def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.getStatic "TouchButtonStartResource" "instance")
+    return (<- JR.getStatic "J_org_allbinary_input_motion_button_TouchButtonStartResource" "instance")
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -26,7 +26,7 @@ def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
     pure this
 
 initialize JR.registerClass {
-    name := "TouchButtonStartResource",
+    name := "J_org_allbinary_input_motion_button_TouchButtonStartResource",
     javaName := "org.allbinary.input.motion.button.TouchButtonStartResource",
     super := "TouchButtonResource",
     interfaces := #[],
@@ -39,6 +39,6 @@ initialize JR.registerClass {
     fieldInit := jfields,
     clinit := jclinit }
 
-end jclass_TouchButtonStartResource
+end jclass_J_org_allbinary_input_motion_button_TouchButtonStartResource
 
 

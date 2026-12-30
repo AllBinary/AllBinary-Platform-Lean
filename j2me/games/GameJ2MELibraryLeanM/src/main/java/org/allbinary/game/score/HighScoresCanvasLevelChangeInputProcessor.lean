@@ -47,11 +47,11 @@ def m_update_0 (this : JV) (jargs : Array JV) : JM JV := do
             if !(JR.truth (<- JR.lt l_index l_size)) then break
             let mut l_anyType : JV := (<- JR.aget (<- JR.getField l_list "objectArray") l_index)
             let mut l_key : JV := (JR.asI (<- JR.callStatic "GameKeyEventUtil" "getKey_1" #[l_anyType]))
-            if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "RIGHT")) then
+            if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")) then
                 let _ := (<- JR.call (<- JR.call (<- JR.callInherited this "HighScoresCanvasLevelChangeInputProcessor" "getHighScoresCanvas_0" #[]) "getGameInfo_0" #[]) "nextGameLevel_0" #[])
                 pure ()
             else
-                if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "LEFT")) then
+                if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")) then
                     let _ := (<- JR.call (<- JR.call (<- JR.callInherited this "HighScoresCanvasLevelChangeInputProcessor" "getHighScoresCanvas_0" #[]) "getGameInfo_0" #[]) "previousGameLevel_0" #[])
                     pure ()
             let _ := (<- JR.call (<- JR.callInherited this "HighScoresCanvasLevelChangeInputProcessor" "getHighScoresCanvas_0" #[]) "executeUpdate_0" #[])

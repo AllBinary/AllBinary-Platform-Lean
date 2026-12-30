@@ -9,7 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_AllBinaryJ2METiledLayer
 
 def jfields (this : JV) : JM JV := do
-    JR.setField this "font2" (<- JR.callStatic "Font" "getFont_3" #[(<- JR.getStatic "Font" "FACE_SYSTEM"), (<- JR.getStatic "Font" "STYLE_PLAIN"), (JV.int 4)])
+    JR.setField this "font2" (<- JR.callStatic "J_javax_microedition_lcdui_Font" "getFont_3" #[(<- JR.getStatic "J_javax_microedition_lcdui_Font" "FACE_SYSTEM"), (<- JR.getStatic "J_javax_microedition_lcdui_Font" "STYLE_PLAIN"), (JV.int 4)])
     pure JV.null
 
 def jclinit : JM JV := do

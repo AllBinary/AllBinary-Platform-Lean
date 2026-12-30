@@ -131,7 +131,7 @@ initialize JR.registerClass {
         ("paintDebug_1", #["Graphics"], false, m_paintDebug_1), 
         ("setWidth_1", #["int"], false, m_setWidth_1), 
         ("setHeight_1", #["int"], false, m_setHeight_1), 
-        ("jinit_3", #["String", "Rectangle", "ViewPositionBase"], false, jinit_3)],
+        ("jinit_3", #["String", "J_org_allbinary_graphics_Rectangle", "ViewPositionBase"], false, jinit_3)],
     fieldInit := jfields,
     clinit := jclinit }
 

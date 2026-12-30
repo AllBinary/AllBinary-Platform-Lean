@@ -14,7 +14,7 @@ def jfields (this : JV) : JM JV := do
     JR.setField this "gameTickTimeDelayHelper" (<- JR.callStatic "GameTickTimeDelayHelperFactory" "getInstance_0" #[])
     JR.setField this "timeDelayHelper" (<- JR.new "TimeDelayHelper" #[(JV.int 500)])
     JR.setField this "list" (<- JR.new "BasicArrayListD" #[])
-    JR.setField this "directionToKeyMap" (<- JR.arrayOf "I" #[(<- JR.getStatic "Canvas" "LEFT"), (<- JR.getStatic "Canvas" "DOWN"), (<- JR.getStatic "Canvas" "UP"), (<- JR.getStatic "Canvas" "RIGHT")])
+    JR.setField this "directionToKeyMap" (<- JR.arrayOf "I" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")])
     JR.setField this "directionOfTarget" (<- JR.callStatic "Direction" "getInstance_1" #[(JV.int 0)])
     JR.setField this "MIN_DISTANCE" (JR.asI (JV.int 40))
     JR.setField this "lastTrackingLayerInterface" (<- JR.getStatic "AllBinaryLayer" "NULL_ALLBINARY_LAYER")
@@ -174,7 +174,7 @@ def m_dive_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_attack_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "KEY_NUM1")])
+    let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1")])
     pure JV.null
 
 
@@ -253,19 +253,19 @@ def m_setLastDirection_1 (this : JV) (jargs : Array JV) : JM JV := do
 def m_setLastKey_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_lastKey : JV := (JR.asI (JR.arg jargs 0))
     let _ := (<- JR.callSuper "BasicAI" this "setLastKey_1" #[l_lastKey])
-    if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getLastKey_0" #[]) (<- JR.getStatic "Canvas" "LEFT")) then
+    if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getLastKey_0" #[]) (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")) then
         JR.setField this "lastDirection" (<- JR.getField (<- JR.callStatic "DirectionFactory" "getInstance_0" #[]) "LEFT")
         pure ()
     else
-        if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getLastKey_0" #[]) (<- JR.getStatic "Canvas" "DOWN")) then
+        if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getLastKey_0" #[]) (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN")) then
             JR.setField this "lastDirection" (<- JR.getField (<- JR.callStatic "DirectionFactory" "getInstance_0" #[]) "DOWN")
             pure ()
         else
-            if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getLastKey_0" #[]) (<- JR.getStatic "Canvas" "UP")) then
+            if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getLastKey_0" #[]) (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP")) then
                 JR.setField this "lastDirection" (<- JR.getField (<- JR.callStatic "DirectionFactory" "getInstance_0" #[]) "UP")
                 pure ()
             else
-                if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getLastKey_0" #[]) (<- JR.getStatic "Canvas" "RIGHT")) then
+                if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getLastKey_0" #[]) (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")) then
                     JR.setField this "lastDirection" (<- JR.getField (<- JR.callStatic "DirectionFactory" "getInstance_0" #[]) "RIGHT")
                     pure ()
     pure JV.null

@@ -18,19 +18,19 @@ def jclinit : JM JV := do
 def m_getKeyName_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_key : JV := (JR.asI (JR.arg jargs 0))
     let mut l_commonPhoneStrings : JV := (<- JR.callStatic "CommonPhoneStrings" "getInstance_0" #[])
-    if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "UP")) then
+    if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP")) then
         return (<- JR.getField l_commonPhoneStrings "UP")
     else
-        if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "DOWN")) then
+        if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN")) then
             return (<- JR.getField l_commonPhoneStrings "DOWN")
         else
-            if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "RIGHT")) then
+            if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")) then
                 return (<- JR.getField l_commonPhoneStrings "RIGHT")
             else
-                if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "LEFT")) then
+                if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")) then
                     return (<- JR.getField l_commonPhoneStrings "LEFT")
                 else
-                    if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "FIRE")) then
+                    if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "FIRE")) then
                         return (<- JR.getField l_commonPhoneStrings "FIRE")
     return (JV.str "UNKNOWN KEY")
 

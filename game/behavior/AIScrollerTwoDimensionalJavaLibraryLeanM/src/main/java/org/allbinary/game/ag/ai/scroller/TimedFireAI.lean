@@ -21,7 +21,7 @@ def m_processAI_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_allBinaryLayerManager : JV := (JR.arg jargs 0)
     let mut l_timeFiredInterface : JV := (<- JR.callInherited this "TimedFireAI" "getOwnerLayerInterface_0" #[])
     if JR.truth (<- JR.cand (<- JR.call (<- JR.getField this "maxFireDelayTimeHelper") "isTime_1" #[(<- JR.getField (<- JR.callStatic "GameTickTimeDelayHelperFactory" "getInstance_0" #[]) "startTime")]) (do pure (<- JR.lt (<- JR.add (<- JR.call l_timeFiredInterface "getLastFireTime_0" #[]) (<- JR.getField (<- JR.getField this "maxFireDelayTimeHelper") "delay")) (<- JR.call (<- JR.getField this "maxFireDelayTimeHelper") "getStartTime_0" #[])))) then
-        let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "KEY_NUM1")])
+        let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1")])
         JR.setField (<- JR.getField this "maxFireDelayTimeHelper") "delay" (<- JR.getField this "delay")
         pure ()
     pure JV.null

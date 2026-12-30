@@ -60,7 +60,7 @@ def jinit_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_image : JV := (JR.arg jargs 0)
     let mut l_bitmapFactory : JV := (JR.arg jargs 1)
     let mut l_textureFactory : JV := (JR.arg jargs 2)
-    let _ <- JR.superInit "Image" this #[]
+    let _ <- JR.superInit "J_javax_microedition_lcdui_Image" this #[]
     let _ <- jfields this
     JR.setField this "openGLBitmap" (<- JR.call l_bitmapFactory "createBitmap_1" #[l_image])
     JR.setField this "textureFactory" l_textureFactory
@@ -69,7 +69,7 @@ def jinit_3 (this : JV) (jargs : Array JV) : JM JV := do
 initialize JR.registerClass {
     name := "OpenGLESImage",
     javaName := "org.allbinary.image.opengles.OpenGLESImage",
-    super := "Image",
+    super := "J_javax_microedition_lcdui_Image",
     interfaces := #["OpenGLSurfaceChangedInterface"],
     isInterface := false,
     fields := #[("commonStrings", JV.null), ("textureFactory", JV.null), ("openGLBitmap", JV.null), ("openGLESImageProperties", JV.null), ("imageProcessor", JV.null), ("openGLESImageTranslate", JV.null)],
@@ -80,7 +80,7 @@ initialize JR.registerClass {
         ("drawRegion_9", #["GL10", "int", "float", "float", "float", "float", "int", "int", "int"], false, m_drawRegion_9), 
         ("draw_4", #["GL10", "int", "int", "int"], false, m_draw_4), 
         ("getType_0", #[], false, m_getType_0), 
-        ("jinit_3", #["Image", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], false, jinit_3)],
+        ("jinit_3", #["J_javax_microedition_lcdui_Image", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], false, jinit_3)],
     fieldInit := jfields,
     clinit := jclinit }
 

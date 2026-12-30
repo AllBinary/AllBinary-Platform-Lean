@@ -62,7 +62,7 @@ initialize JR.registerClass {
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
         ("scaleArray_3", #["ImageArr", "int", "int"], false, m_scaleArray_3), 
-        ("scale_3", #["Image", "int", "int"], false, m_scale_3), 
+        ("scale_3", #["J_javax_microedition_lcdui_Image", "int", "int"], false, m_scale_3), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

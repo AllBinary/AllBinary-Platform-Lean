@@ -254,7 +254,7 @@ initialize JR.registerClass {
         ("getMultiPlayerType_0", #[], false, m_getMultiPlayerType_0), 
         ("toStringAppend_1", #["StringMaker"], false, m_toStringAppend_1), 
         ("toString_0", #[], false, m_toString_0), 
-        ("jinit_3", #["String", "Rectangle", "ViewPositionBase"], false, jinit_3)],
+        ("jinit_3", #["String", "J_org_allbinary_graphics_Rectangle", "ViewPositionBase"], false, jinit_3)],
     fieldInit := jfields,
     clinit := jclinit }
 

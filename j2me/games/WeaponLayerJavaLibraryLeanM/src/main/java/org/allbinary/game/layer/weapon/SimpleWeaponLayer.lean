@@ -43,7 +43,7 @@ initialize JR.registerClass {
     statics := #[],
     methods := #[
         ("createDestroyed_0", #[], true, m_createDestroyed_0), 
-        ("jinit_8", #["String", "RemoteInfo", "int", "Movement", "Animation", "Animation", "Rectangle", "ViewPositionBase"], false, jinit_8)],
+        ("jinit_8", #["String", "RemoteInfo", "int", "Movement", "Animation", "Animation", "J_org_allbinary_graphics_Rectangle", "ViewPositionBase"], false, jinit_8)],
     fieldInit := jfields,
     clinit := jclinit }
 

@@ -135,7 +135,7 @@ initialize JR.registerClass {
         ("setDrawWidth_1", #["int"], false, m_setDrawWidth_1), 
         ("getDrawHeight_0", #[], false, m_getDrawHeight_0), 
         ("setDrawHeight_1", #["int"], false, m_setDrawHeight_1), 
-        ("jinit_3", #["Image", "intArr", "AnimationBehavior"], false, jinit_3)],
+        ("jinit_3", #["J_javax_microedition_lcdui_Image", "intArr", "AnimationBehavior"], false, jinit_3)],
     fieldInit := jfields,
     clinit := jclinit }
 

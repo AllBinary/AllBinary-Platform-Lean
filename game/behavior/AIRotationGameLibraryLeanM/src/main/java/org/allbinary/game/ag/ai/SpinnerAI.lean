@@ -22,7 +22,7 @@ def m_processAI_1 (this : JV) (jargs : Array JV) : JM JV := do
         JR.setField this "isEven" (JV.bool false)
         pure ()
     else
-        let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "KEY_NUM1")])
+        let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1")])
         JR.setField this "isEven" (JV.bool true)
         pure ()
     pure JV.null

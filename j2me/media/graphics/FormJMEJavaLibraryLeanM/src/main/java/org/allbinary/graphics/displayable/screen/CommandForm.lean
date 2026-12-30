@@ -94,7 +94,7 @@ initialize JR.registerClass {
     name := "CommandForm",
     javaName := "org.allbinary.graphics.displayable.screen.CommandForm",
     super := "Form",
-    interfaces := #["MyCommandInterface", "MenuListener"],
+    interfaces := #["MyCommandInterface", "J_org_allbinary_game_displayable_canvas_MenuListener"],
     isInterface := false,
     fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("repaintProcessor", JV.null), ("commandStack", JV.null)],
     statics := #[("NULL_COMMAND_FORM", JV.null)],

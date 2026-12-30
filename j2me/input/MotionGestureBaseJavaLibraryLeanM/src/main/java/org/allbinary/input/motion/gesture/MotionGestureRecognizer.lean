@@ -14,7 +14,7 @@ def jfields (this : JV) : JM JV := do
     JR.setField this "origin" (<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO")
     JR.setField this "previous" (<- JR.getField this "origin")
     JR.setField this "intermediate" (<- JR.getField this "origin")
-    JR.setField this "line" (<- JR.new "Line" #[(<- JR.getField this "origin"), (<- JR.getField this "origin")])
+    JR.setField this "line" (<- JR.new "J_org_allbinary_graphics_Line" #[(<- JR.getField this "origin"), (<- JR.getField this "origin")])
     pure JV.null
 
 def jclinit : JM JV := do

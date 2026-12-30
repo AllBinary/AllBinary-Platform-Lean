@@ -491,7 +491,7 @@ def m_updateFullScreen_0 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_mainFeatureFactory : JV := (<- JR.callStatic "MainFeatureFactory" "getInstance_0" #[])
     let mut l_isFullScreen : JV := (<- JR.call (<- JR.getField this "features") "isFeature_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
     let mut l_displayable : JV := (<- JR.call (<- JR.callInherited this "GameMidlet" "getDisplay_0" #[]) "getCurrent_0" #[])
-    if JR.truth (<- JR.instanceOf l_displayable "Canvas") then
+    if JR.truth (<- JR.instanceOf l_displayable "J_javax_microedition_lcdui_Canvas") then
         let mut l_canvas : JV := l_displayable
         let _ := (<- JR.call l_canvas "setFullScreenMode_1" #[l_isFullScreen])
         pure ()

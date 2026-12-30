@@ -100,7 +100,7 @@ initialize JR.registerClass {
     fields := #[("animationFactoryImageScaleUtil", JV.null), ("image", JV.null), ("animationBehaviorFactory", JV.null), ("sequenceArray", JV.null), ("animationFactoryInitializationVisitor", JV.null), ("scaleProperties", JV.null)],
     statics := #[],
     methods := #[
-        ("createFactoryBase_5", #["Image", "intArr", "int", "int", "AnimationBehaviorFactory"], true, m_createFactoryBase_5), 
+        ("createFactoryBase_5", #["J_javax_microedition_lcdui_Image", "intArr", "int", "int", "AnimationBehaviorFactory"], true, m_createFactoryBase_5), 
         ("getInstance_1", #["int"], false, m_getInstance_1), 
         ("getImage_0", #[], false, m_getImage_0), 
         ("getSequenceArray_0", #[], false, m_getSequenceArray_0), 
@@ -108,7 +108,7 @@ initialize JR.registerClass {
         ("getAnimationFactoryInitializationVisitorP_0", #[], false, m_getAnimationFactoryInitializationVisitorP_0), 
         ("getScalePropertiesP_0", #[], false, m_getScalePropertiesP_0), 
         ("toString_0", #[], false, m_toString_0), 
-        ("jinit_7", #["Image", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], false, jinit_7)],
+        ("jinit_7", #["J_javax_microedition_lcdui_Image", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], false, jinit_7)],
     fieldInit := jfields,
     clinit := jclinit }
 

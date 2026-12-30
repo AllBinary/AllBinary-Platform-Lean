@@ -26,12 +26,12 @@ def jclinit : JM JV := do
 
 def m_processInput_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_key : JV := (JR.asI (JR.arg jargs 0))
-    if JR.truth (<- JR.cor (<- JR.cor (<- JR.cor (<- JR.eq l_key (<- JR.getStatic "Canvas" "LEFT")) (do pure (<- JR.eq l_key (<- JR.getStatic "Canvas" "RIGHT")))) (do pure (<- JR.eq l_key (<- JR.getStatic "Canvas" "UP")))) (do pure (<- JR.eq l_key (<- JR.getStatic "Canvas" "DOWN")))) then
+    if JR.truth (<- JR.cor (<- JR.cor (<- JR.cor (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")) (do pure (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")))) (do pure (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP")))) (do pure (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN")))) then
         let _ := (<- JR.call (<- JR.callStatic "PrimaryPlayerQueueFactory" "getInstance_0" #[]) "add_1" #[(<- JR.callStatic "SelectSound" "getInstance_0" #[])])
         let _ := (<- JR.call (<- JR.getField this "form") "processInputKey_1" #[l_key])
         return (JR.asI (JV.int 1))
     else
-        if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "FIRE")) then
+        if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "FIRE")) then
             let _ := (<- JR.call (<- JR.callStatic "PrimaryPlayerQueueFactory" "getInstance_0" #[]) "add_1" #[(<- JR.callStatic "SelectSound" "getInstance_0" #[])])
             return (JR.asI (<- JR.call this "processCommand_0" #[]))
     return (JR.asI (JV.int 0))

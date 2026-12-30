@@ -65,7 +65,7 @@ initialize JR.registerClass {
         ("setCanvas_1", #["MyCanvas"], false, m_setCanvas_1), 
         ("getCanvas_0", #[], false, m_getCanvas_0), 
         ("processInputList_0", #[], false, m_processInputList_0), 
-        ("jinit_3", #["BasicArrayList", "int", "Canvas"], false, jinit_3)],
+        ("jinit_3", #["BasicArrayList", "int", "J_javax_microedition_lcdui_Canvas"], false, jinit_3)],
     fieldInit := jfields,
     clinit := jclinit }
 

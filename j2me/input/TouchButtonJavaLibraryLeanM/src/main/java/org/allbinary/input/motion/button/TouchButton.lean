@@ -45,7 +45,7 @@ def m_updateRectangle_0 (this : JV) (jargs : Array JV) : JM JV := do
         let mut l_pointFactory : JV := (<- JR.callStatic "PointFactory" "getInstance_0" #[])
         let mut l_x : JV := (JR.asI (<- JR.mul (<- JR.call (<- JR.getField this "rawRectangle") "getWidth_0" #[]) (<- JR.call (<- JR.getField this "cellPositionP") "getColumn_0" #[])))
         let mut l_y : JV := (JR.asI (<- JR.mul (<- JR.call (<- JR.getField this "rawRectangle") "getHeight_0" #[]) (<- JR.call (<- JR.getField this "cellPositionP") "getRow_0" #[])))
-        JR.setField this "rectangleP" (<- JR.new "Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(<- JR.add l_x (<- JR.getField this "xBorder")), (<- JR.add l_y (<- JR.getField this "yBorder"))]), (<- JR.call (<- JR.getField this "rawRectangle") "getWidth_0" #[]), (<- JR.call (<- JR.getField this "rawRectangle") "getHeight_0" #[])])
+        JR.setField this "rectangleP" (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(<- JR.add l_x (<- JR.getField this "xBorder")), (<- JR.add l_y (<- JR.getField this "yBorder"))]), (<- JR.call (<- JR.getField this "rawRectangle") "getWidth_0" #[]), (<- JR.call (<- JR.getField this "rawRectangle") "getHeight_0" #[])])
         let mut l_point : JV := (<- JR.call (<- JR.getField this "rectangleP") "getPoint_0" #[])
         JR.setField this "animationX" (JR.asI (<- JR.call l_point "getX_0" #[]))
         JR.setField this "animationY" (JR.asI (<- JR.call l_point "getY_0" #[]))
@@ -117,7 +117,7 @@ initialize JR.registerClass {
     fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("touchButtonInput", JV.null), ("animationInterface", JV.null), ("hintAnimationInterface", JV.null), ("rawRectangle", JV.null), ("xBorder", (JV.int 0)), ("yBorder", (JV.int 0)), ("rectangleP", JV.null), ("cellPositionP", JV.null), ("animationX", (JV.int 0)), ("animationY", (JV.int 0)), ("hintAnimationY", (JV.int 0))],
     statics := #[],
     methods := #[
-        ("createButton_6", #["TouchButtonInput", "TouchButtonResource", "Rectangle", "CellPosition", "int", "int"], true, m_createButton_6), 
+        ("createButton_6", #["TouchButtonInput", "TouchButtonResource", "J_org_allbinary_graphics_Rectangle", "CellPosition", "int", "int"], true, m_createButton_6), 
         ("paintHint_1", #["Graphics"], false, m_paintHint_1), 
         ("paint_1", #["Graphics"], false, m_paint_1), 
         ("updateRectangle_0", #[], false, m_updateRectangle_0), 
@@ -125,7 +125,7 @@ initialize JR.registerClass {
         ("getRectangle_0", #[], false, m_getRectangle_0), 
         ("getTouchButtonInput_0", #[], false, m_getTouchButtonInput_0), 
         ("toString_0", #[], false, m_toString_0), 
-        ("jinit_7", #["TouchButtonInput", "Animation", "Animation", "Rectangle", "CellPosition", "int", "int"], false, jinit_7)],
+        ("jinit_7", #["TouchButtonInput", "Animation", "Animation", "J_org_allbinary_graphics_Rectangle", "CellPosition", "int", "int"], false, jinit_7)],
     fieldInit := jfields,
     clinit := jclinit }
 

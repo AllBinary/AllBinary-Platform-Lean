@@ -30,7 +30,7 @@ def m_updateRectangle_0 (this : JV) (jargs : Array JV) : JM JV := do
         let mut l_pointFactory : JV := (<- JR.callStatic "PointFactory" "getInstance_0" #[])
         let mut l_x : JV := (JR.asI (<- JR.mul (<- JR.call (<- JR.getInherited this "FullTouchButton" "rawRectangle") "getWidth_0" #[]) (<- JR.call (<- JR.getInherited this "FullTouchButton" "cellPositionP") "getColumn_0" #[])))
         let mut l_y : JV := (JR.asI (<- JR.mul (<- JR.call (<- JR.getInherited this "FullTouchButton" "rawRectangle") "getHeight_0" #[]) (<- JR.call (<- JR.getInherited this "FullTouchButton" "cellPositionP") "getRow_0" #[])))
-        JR.setInherited this "FullTouchButton" "rectangleP" (<- JR.new "Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[l_x, l_y]), (<- JR.add (<- JR.call (<- JR.getInherited this "FullTouchButton" "rawRectangle") "getWidth_0" #[]) ((<- JR.mul (JV.int 2) (<- JR.getInherited this "FullTouchButton" "xBorder")))), (<- JR.add (<- JR.call (<- JR.getInherited this "FullTouchButton" "rawRectangle") "getHeight_0" #[]) ((<- JR.mul (JV.int 2) (<- JR.getInherited this "FullTouchButton" "yBorder"))))])
+        JR.setInherited this "FullTouchButton" "rectangleP" (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[l_x, l_y]), (<- JR.add (<- JR.call (<- JR.getInherited this "FullTouchButton" "rawRectangle") "getWidth_0" #[]) ((<- JR.mul (JV.int 2) (<- JR.getInherited this "FullTouchButton" "xBorder")))), (<- JR.add (<- JR.call (<- JR.getInherited this "FullTouchButton" "rawRectangle") "getHeight_0" #[]) ((<- JR.mul (JV.int 2) (<- JR.getInherited this "FullTouchButton" "yBorder"))))])
         let mut l_point : JV := (<- JR.call (<- JR.getInherited this "FullTouchButton" "rectangleP") "getPoint_0" #[])
         JR.setInherited this "FullTouchButton" "animationX" (<- JR.add (<- JR.call l_point "getX_0" #[]) (<- JR.getInherited this "FullTouchButton" "xBorder"))
         JR.setInherited this "FullTouchButton" "animationY" (<- JR.add (<- JR.call l_point "getY_0" #[]) (<- JR.getInherited this "FullTouchButton" "yBorder"))
@@ -67,9 +67,9 @@ initialize JR.registerClass {
     fields := #[],
     statics := #[],
     methods := #[
-        ("createButton_6", #["TouchButtonInput", "TouchButtonResource", "Rectangle", "CellPosition", "int", "int"], true, m_createButton_6), 
+        ("createButton_6", #["TouchButtonInput", "TouchButtonResource", "J_org_allbinary_graphics_Rectangle", "CellPosition", "int", "int"], true, m_createButton_6), 
         ("updateRectangle_0", #[], false, m_updateRectangle_0), 
-        ("jinit_7", #["TouchButtonInput", "Animation", "Animation", "Rectangle", "CellPosition", "int", "int"], false, jinit_7)],
+        ("jinit_7", #["TouchButtonInput", "Animation", "Animation", "J_org_allbinary_graphics_Rectangle", "CellPosition", "int", "int"], false, jinit_7)],
     fieldInit := jfields,
     clinit := jclinit }
 

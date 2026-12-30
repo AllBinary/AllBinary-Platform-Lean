@@ -33,10 +33,10 @@ def m_updateMeasurement_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_width : JV := (JR.asI (<- JR.callStatic "MyFontProcessor" "defaultStringWidth_2" #[l_font, l_TOTAL_CHAR_WIDTH]))
     let mut l_pointFactory : JV := (<- JR.callStatic "PointFactory" "getInstance_0" #[])
     if JR.truth (<- JR.lt (<- JR.call l_displayInfo "getLastHeight_0" #[]) (JV.int 320)) then
-        JR.setField this "popupMenuRectangle" (<- JR.new "Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(JV.int 0), (JV.int 25)]), l_width, (<- JR.add ((<- JR.mul (<- JR.call l_font "getHeight_0" #[]) (JV.int 4))) (JV.int 2))])
+        JR.setField this "popupMenuRectangle" (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(JV.int 0), (JV.int 25)]), l_width, (<- JR.add ((<- JR.mul (<- JR.call l_font "getHeight_0" #[]) (JV.int 4))) (JV.int 2))])
         pure ()
     else
-        JR.setField this "popupMenuRectangle" (<- JR.new "Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(JV.int 0), (<- JR.sub (<- JR.call l_displayInfo "getLastHalfHeight_0" #[]) (JV.int 70))]), l_width, ((<- JR.mul (<- JR.call l_font "getHeight_0" #[]) (JV.int 5)))])
+        JR.setField this "popupMenuRectangle" (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(JV.int 0), (<- JR.sub (<- JR.call l_displayInfo "getLastHalfHeight_0" #[]) (JV.int 70))]), l_width, ((<- JR.mul (<- JR.call l_font "getHeight_0" #[]) (JV.int 5)))])
         pure ()
     pure JV.null
 

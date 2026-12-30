@@ -56,8 +56,8 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("repaint_1", #["Canvas"], false, m_repaint_1), 
-        ("onChangeRepaint_1", #["Canvas"], false, m_onChangeRepaint_1), 
+        ("repaint_1", #["J_javax_microedition_lcdui_Canvas"], false, m_repaint_1), 
+        ("onChangeRepaint_1", #["J_javax_microedition_lcdui_Canvas"], false, m_onChangeRepaint_1), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

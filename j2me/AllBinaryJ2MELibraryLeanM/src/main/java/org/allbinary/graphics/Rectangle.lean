@@ -6,7 +6,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 
-namespace jclass_Rectangle
+namespace jclass_J_org_allbinary_graphics_Rectangle
 
 def jfields (this : JV) : JM JV := do
     pure JV.null
@@ -81,7 +81,7 @@ def jinit_3 (this : JV) (jargs : Array JV) : JM JV := do
     pure this
 
 initialize JR.registerClass {
-    name := "Rectangle",
+    name := "J_org_allbinary_graphics_Rectangle",
     javaName := "org.allbinary.graphics.Rectangle",
     super := "Object",
     interfaces := #[],
@@ -102,6 +102,6 @@ initialize JR.registerClass {
     fieldInit := jfields,
     clinit := jclinit }
 
-end jclass_Rectangle
+end jclass_J_org_allbinary_graphics_Rectangle
 
 

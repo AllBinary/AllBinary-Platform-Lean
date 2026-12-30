@@ -77,7 +77,7 @@ initialize JR.registerClass {
     methods := #[
         ("getInstance_1", #["int"], false, m_getInstance_1), 
         ("setInitialScale_1", #["ScaleProperties"], false, m_setInitialScale_1), 
-        ("jinit_11", #["Image", "Image", "Sound", "int", "int", "int", "int", "int", "int", "int", "AnimationBehaviorFactory"], false, jinit_11)],
+        ("jinit_11", #["J_javax_microedition_lcdui_Image", "J_javax_microedition_lcdui_Image", "Sound", "int", "int", "int", "int", "int", "int", "int", "AnimationBehaviorFactory"], false, jinit_11)],
     fieldInit := jfields,
     clinit := jclinit }
 

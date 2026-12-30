@@ -102,10 +102,10 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("createImage2_7", #["ImageCache", "Image", "float", "float", "float", "float", "boolean"], false, m_createImage2_7), 
-        ("createImage3_8", #["ImageCache", "Image", "float", "float", "float", "float", "boolean", "boolean"], false, m_createImage3_8), 
-        ("scale2_8", #["Image", "ImageArr", "ImageArr", "int", "float", "float", "float", "float"], false, m_scale2_8), 
-        ("scale_9", #["Image", "ImageArr", "ImageArr", "int", "float", "float", "float", "float", "boolean"], false, m_scale_9), 
+        ("createImage2_7", #["ImageCache", "J_javax_microedition_lcdui_Image", "float", "float", "float", "float", "boolean"], false, m_createImage2_7), 
+        ("createImage3_8", #["ImageCache", "J_javax_microedition_lcdui_Image", "float", "float", "float", "float", "boolean", "boolean"], false, m_createImage3_8), 
+        ("scale2_8", #["J_javax_microedition_lcdui_Image", "ImageArr", "ImageArr", "int", "float", "float", "float", "float"], false, m_scale2_8), 
+        ("scale_9", #["J_javax_microedition_lcdui_Image", "ImageArr", "ImageArr", "int", "float", "float", "float", "float", "boolean"], false, m_scale_9), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

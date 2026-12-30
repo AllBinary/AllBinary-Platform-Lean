@@ -45,16 +45,16 @@ def m_processAI_1 (this : JV) (jargs : Array JV) : JM JV := do
         pure ()
     let mut l_index : JV := (JR.asI (<- JR.call (<- JR.getField this "circularIndexUtil") "getIndex_0" #[]))
     if JR.truth (<- JR.cand (<- JR.eq (<- JR.rem l_index (<- JR.getField this "currentSpeedDivisor")) (JV.int 0)) (do pure (<- JR.eq (<- JR.rem l_index (JV.int 2)) (JV.int 0)))) then
-        let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "UP")])
+        let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP")])
         let _ := (<- JR.call (<- JR.getField this "velocityInterface") "limitMaxXYVelocity_1" #[(<- JR.div (<- JR.call (<- JR.getField this "velocityInterface") "getMaxForwardVelocity_0" #[]) (<- JR.getField this "currentSpeedDivisor"))])
         pure ()
     let _ := (<- JR.call (<- JR.getField this "circularIndexUtil") "next_0" #[])
     if JR.truth (<- JR.eq l_frame (<- JR.call (<- JR.getField l_angleIncrementInfo "LEFT_FRAME") "intValue_0" #[])) then
-        let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "KEY_NUM0")])
+        let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM0")])
         pure ()
     else
         if JR.truth (<- JR.eq l_frame (<- JR.call (<- JR.getField l_angleIncrementInfo "RIGHT_FRAME") "intValue_0" #[])) then
-            let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "Canvas" "KEY_POUND")])
+            let _ := (<- JR.callSuper "BasicAI" this "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_POUND")])
             pure ()
     pure JV.null
 

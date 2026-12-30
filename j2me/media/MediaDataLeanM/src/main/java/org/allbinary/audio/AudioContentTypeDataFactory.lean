@@ -9,12 +9,12 @@ set_option maxRecDepth 20000
 namespace jclass_AudioContentTypeDataFactory
 
 def jfields (this : JV) : JM JV := do
-    JR.setField this "MIME_AUDIO_TONE" (<- JR.new "AudioContentTypeData" #[(JV.str "audio/x-tone-seq")])
-    JR.setField this "MIME_AUDIO_AMR" (<- JR.new "AudioContentTypeData" #[(JV.str "audio/amr")])
-    JR.setField this "MIME_AUDIO_AMR_WB" (<- JR.new "AudioContentTypeData" #[(JV.str "audio/amr-wb")])
-    JR.setField this "MIME_AUDIO_WAV" (<- JR.new "AudioContentTypeData" #[(JV.str "audio/x-wav")])
-    JR.setField this "MIME_AUDIO_MIDI" (<- JR.new "AudioContentTypeData" #[(JV.str "audio/midi")])
-    JR.setField this "MIME_AUDIO_SP_MIDI" (<- JR.new "AudioContentTypeData" #[(JV.str "audio/sp-midi")])
+    JR.setField this "MIME_AUDIO_TONE" (<- JR.new "J_org_allbinary_audio_AudioContentTypeData" #[(JV.str "audio/x-tone-seq")])
+    JR.setField this "MIME_AUDIO_AMR" (<- JR.new "J_org_allbinary_audio_AudioContentTypeData" #[(JV.str "audio/amr")])
+    JR.setField this "MIME_AUDIO_AMR_WB" (<- JR.new "J_org_allbinary_audio_AudioContentTypeData" #[(JV.str "audio/amr-wb")])
+    JR.setField this "MIME_AUDIO_WAV" (<- JR.new "J_org_allbinary_audio_AudioContentTypeData" #[(JV.str "audio/x-wav")])
+    JR.setField this "MIME_AUDIO_MIDI" (<- JR.new "J_org_allbinary_audio_AudioContentTypeData" #[(JV.str "audio/midi")])
+    JR.setField this "MIME_AUDIO_SP_MIDI" (<- JR.new "J_org_allbinary_audio_AudioContentTypeData" #[(JV.str "audio/sp-midi")])
     pure JV.null
 
 def jclinit : JM JV := do

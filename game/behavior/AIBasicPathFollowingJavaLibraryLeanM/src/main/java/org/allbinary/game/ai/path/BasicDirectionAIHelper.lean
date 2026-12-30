@@ -23,20 +23,20 @@ def m_turnAI_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_degrees : JV := (JR.asI (<- JR.callStatic "Math" "abs_1" #[(<- JR.sub l_directionAngle (JR.toI l_angle))]))
     if JR.truth (<- JR.lt l_degrees (JV.int 180)) then
         if JR.truth (<- JR.gt (JR.toI l_angle) l_directionAngle) then
-            l_keyDirection := (JR.asI (<- JR.getStatic "Canvas" "LEFT"))
+            l_keyDirection := (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT"))
             pure ()
         else
             if JR.truth (<- JR.lt (JR.toI l_angle) l_directionAngle) then
-                l_keyDirection := (JR.asI (<- JR.getStatic "Canvas" "RIGHT"))
+                l_keyDirection := (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT"))
                 pure ()
         pure ()
     else
         if JR.truth (<- JR.gt (JR.toI l_angle) l_directionAngle) then
-            l_keyDirection := (JR.asI (<- JR.getStatic "Canvas" "RIGHT"))
+            l_keyDirection := (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT"))
             pure ()
         else
             if JR.truth (<- JR.lt (JR.toI l_angle) l_directionAngle) then
-                l_keyDirection := (JR.asI (<- JR.getStatic "Canvas" "LEFT"))
+                l_keyDirection := (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT"))
                 pure ()
         pure ()
     return (JR.asI l_keyDirection)
@@ -48,7 +48,7 @@ def m_getAIKeyPressed_1 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (<- JR.ne (<- JR.call (<- JR.getField this "angleInfo") "getAngle_0" #[]) l_angle) then
         return (JR.asI (<- JR.call this "turnAI_1" #[(<- JR.call l_frame "intValue_0" #[])]))
     else
-        return (JR.asI (<- JR.getStatic "Canvas" "UP"))
+        return (JR.asI (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP"))
     pure JV.null
 
 

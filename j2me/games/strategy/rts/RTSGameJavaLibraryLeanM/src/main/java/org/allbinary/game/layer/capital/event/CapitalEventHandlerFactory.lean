@@ -60,7 +60,7 @@ initialize JR.registerClass {
     fields := #[],
     statics := #[("capitalEventHandlerArray", JV.null)],
     methods := #[
-        ("getInstance_1", #["Group"], true, m_getInstance_1), 
+        ("getInstance_1", #["J_org_allbinary_game_identification_Group"], true, m_getInstance_1), 
         ("removeAll_0", #[], true, m_removeAll_0), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,

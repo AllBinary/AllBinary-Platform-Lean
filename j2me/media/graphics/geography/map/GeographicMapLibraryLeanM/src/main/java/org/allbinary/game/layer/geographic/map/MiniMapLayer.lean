@@ -104,7 +104,7 @@ def m_paint_1 (this : JV) (jargs : Array JV) : JM JV := do
 def jinit_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_geographicMapInterface : JV := (JR.arg jargs 0)
     let mut l_viewPosition : JV := (JR.arg jargs 1)
-    let _ <- JR.superInit "AllBinaryLayer" this #[(<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING"), (<- JR.new "Rectangle" #[(<- JR.call (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "createXY_2" #[(JV.int 0), (<- JR.call l_viewPosition "getY_0" #[])]), (<- JR.call (<- JR.call l_geographicMapInterface "getAllBinaryTiledLayer_0" #[]) "getWidth_0" #[]), (<- JR.call (<- JR.call l_geographicMapInterface "getAllBinaryTiledLayer_0" #[]) "getHeight_0" #[])]), l_viewPosition]
+    let _ <- JR.superInit "AllBinaryLayer" this #[(<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING"), (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.call (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "createXY_2" #[(JV.int 0), (<- JR.call l_viewPosition "getY_0" #[])]), (<- JR.call (<- JR.call l_geographicMapInterface "getAllBinaryTiledLayer_0" #[]) "getWidth_0" #[]), (<- JR.call (<- JR.call l_geographicMapInterface "getAllBinaryTiledLayer_0" #[]) "getHeight_0" #[])]), l_viewPosition]
     let _ <- jfields this
     JR.setField this "allBinaryTiledLayer" (<- JR.call l_geographicMapInterface "getAllBinaryTiledLayer_0" #[])
     JR.setField this "geographicMapCellPositionFactory" (<- JR.call l_geographicMapInterface "getGeographicMapCellPositionFactory_0" #[])

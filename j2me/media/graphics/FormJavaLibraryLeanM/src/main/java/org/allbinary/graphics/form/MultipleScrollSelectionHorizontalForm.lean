@@ -160,9 +160,9 @@ initialize JR.registerClass {
     fields := #[("rectPaintable", JV.null), ("multipleScrollSelectionHorizontalFormTypeItemIndexPaintable", JV.null), ("backgroundColor", (JV.int 0)), ("myFontProcessor", JV.null), ("logged", (JV.bool false)), ("fontHeight", (JV.int 0))],
     statics := #[],
     methods := #[
-        ("createForm_7", #["String", "ABCustomItemArr", "Rectangle", "FormType", "int", "BasicColor", "BasicColor"], true, m_createForm_7), 
+        ("createForm_7", #["String", "ABCustomItemArr", "J_org_allbinary_graphics_Rectangle", "FormType", "int", "BasicColor", "BasicColor"], true, m_createForm_7), 
         ("fillRect_1", #["Graphics"], false, m_fillRect_1), 
-        ("init_2", #["Rectangle", "FormType"], false, m_init_2), 
+        ("init_2", #["J_org_allbinary_graphics_Rectangle", "FormType"], false, m_init_2), 
         ("updateMeasurement_1", #["Graphics"], false, m_updateMeasurement_1), 
         ("paintHorizontal_5", #["Graphics", "int", "ABCustomItem", "int", "int"], false, m_paintHorizontal_5), 
         ("paintVertical_5", #["Graphics", "int", "ABCustomItem", "int", "int"], false, m_paintVertical_5), 

@@ -37,7 +37,7 @@ initialize JR.registerClass {
     fields := #[],
     statics := #[("NULL_OPENGL_IMAGE_FACTORY", JV.null)],
     methods := #[
-        ("getInstance_3", #["Image", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], false, m_getInstance_3), 
+        ("getInstance_3", #["J_javax_microedition_lcdui_Image", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], false, m_getInstance_3), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

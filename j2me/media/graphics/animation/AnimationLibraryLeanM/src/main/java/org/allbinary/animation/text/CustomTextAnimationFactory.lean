@@ -68,7 +68,7 @@ def jinit_3 (this : JV) (jargs : Array JV) : JM JV := do
     JR.setField (<- JR.getField this "scaleProperties") "scaleHeight" (JR.asI (<- JR.sub l_fontSize ((<- JR.div l_fontSize (JV.int 4)))))
     JR.setField this "initScaleHeight" (JR.asI (<- JR.getField (<- JR.getField this "scaleProperties") "scaleHeight"))
     JR.setField this "animationBehaviorFactory" l_animationBehaviorFactory
-    JR.setField this "font" (<- JR.callStatic "Font" "getFont_3" #[(<- JR.getStatic "Font" "FACE_SYSTEM"), (<- JR.getStatic "Font" "STYLE_PLAIN"), (<- JR.getField this "initScaleHeight")])
+    JR.setField this "font" (<- JR.callStatic "J_javax_microedition_lcdui_Font" "getFont_3" #[(<- JR.getStatic "J_javax_microedition_lcdui_Font" "FACE_SYSTEM"), (<- JR.getStatic "J_javax_microedition_lcdui_Font" "STYLE_PLAIN"), (<- JR.getField this "initScaleHeight")])
     pure this
 
 initialize JR.registerClass {

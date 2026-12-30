@@ -49,7 +49,7 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("addImage_1", #["Image"], false, m_addImage_1), 
+        ("addImage_1", #["J_javax_microedition_lcdui_Image"], false, m_addImage_1), 
         ("clear_0", #[], false, m_clear_0), 
         ("addRunnable_1", #["Runnable"], false, m_addRunnable_1), 
         ("jinit_0", #[], false, jinit_0)],

@@ -32,14 +32,14 @@ def m_onInput_1 (this : JV) (jargs : Array JV) : JM JV := do
             if !(JR.truth (<- JR.lt l_index l_size)) then break
             let mut l_anyType : JV := (<- JR.call l_list "get_1" #[l_index])
             let mut l_key : JV := (JR.asI (<- JR.callStatic "GameKeyEventUtil" "getKey_1" #[l_anyType]))
-            if JR.truth (<- JR.cor (<- JR.cor (<- JR.cor (<- JR.eq l_key (<- JR.getStatic "Canvas" "LEFT")) (do pure (<- JR.eq l_key (<- JR.getStatic "Canvas" "RIGHT")))) (do pure (<- JR.eq l_key (<- JR.getStatic "Canvas" "UP")))) (do pure (<- JR.eq l_key (<- JR.getStatic "Canvas" "DOWN")))) then
+            if JR.truth (<- JR.cor (<- JR.cor (<- JR.cor (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")) (do pure (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT")))) (do pure (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP")))) (do pure (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN")))) then
                 if JR.truth (<- JR.call (<- JR.getField this "inputTimeHelper") "isTimeTNT_0" #[]) then
                     let _ := (<- JR.call (<- JR.callStatic "SecondaryPlayerQueueFactory" "getInstance_0" #[]) "add_1" #[(<- JR.callStatic "SelectSound" "getInstance_0" #[])])
                     let _ := (<- JR.call (<- JR.call (<- JR.getField this "preGameSelectorPaintable") "getPreGameSelectionForm_0" #[]) "processInputKey_1" #[l_key])
                     break
                 pure ()
             else
-                if JR.truth (<- JR.eq l_key (<- JR.getStatic "Canvas" "KEY_NUM0")) then
+                if JR.truth (<- JR.eq l_key (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM0")) then
                     let mut l_selectedIndex : JV := (JR.asI (<- JR.call (<- JR.call (<- JR.getField this "preGameSelectorPaintable") "getPreGameSelectionForm_0" #[]) "getSelectedIndex_0" #[]))
                     if JR.truth (<- JR.cor (<- JR.lt l_selectedIndex (<- JR.getField this "lockedIndex")) (do pure (JR.not (<- JR.call (<- JR.callStatic "LockedUtil" "getInstance_0" #[]) "isLocked_0" #[])))) then
                         if JR.truth (JR.not (<- JR.call (<- JR.getField this "abRunnable") "isRunning_0" #[])) then

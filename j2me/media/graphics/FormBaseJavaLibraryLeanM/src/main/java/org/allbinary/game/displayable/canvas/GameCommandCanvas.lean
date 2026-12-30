@@ -93,7 +93,7 @@ def m_createRectangle_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_height : JV := (JR.asI (<- JR.mul l_size (<- JR.getField this "fontHeight")))
     let mut l_startY : JV := (JR.asI (<- JR.sub ((<- JR.div (<- JR.mul (<- JR.call (<- JR.getInherited this "GameCommandCanvas" "displayInfo") "getLastHeight_0" #[]) (JV.int 2)) (JV.int 3))) l_height))
     let mut l_pointFactory : JV := (<- JR.callStatic "PointFactory" "getInstance_0" #[])
-    let mut l_rectangle : JV := (<- JR.new "Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(JV.int 30), l_startY]), (<- JR.sub (<- JR.call (<- JR.getInherited this "GameCommandCanvas" "displayInfo") "getLastWidth_0" #[]) (JV.int 30)), l_startY])
+    let mut l_rectangle : JV := (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(JV.int 30), l_startY]), (<- JR.sub (<- JR.call (<- JR.getInherited this "GameCommandCanvas" "displayInfo") "getLastWidth_0" #[]) (JV.int 30)), l_startY])
     return l_rectangle
 
 
@@ -263,7 +263,7 @@ initialize JR.registerClass {
     name := "GameCommandCanvas",
     javaName := "org.allbinary.game.displayable.canvas.GameCommandCanvas",
     super := "MyCanvas",
-    interfaces := #["MenuListener", "DisplayChangeEventListener", "UpdateMyFontInterface"],
+    interfaces := #["J_org_allbinary_game_displayable_canvas_MenuListener", "DisplayChangeEventListener", "UpdateMyFontInterface"],
     isInterface := false,
     fields := #[("repaintProcessor", JV.null), ("gameInputStrings", JV.null), ("foregroundBasicColor", JV.null), ("backgroundBasicColor", JV.null), ("inputToGameKeyMapping", JV.null), ("gameKeyFactory", JV.null), ("gameKeyEventFactory", JV.null), ("downGameKeyEventHandler", JV.null), ("upGameKeyEventHandler", JV.null), ("repaintBehavior", JV.null), ("updateMyFontProcessor", JV.null), ("myFontProcessor", JV.null), ("foregroundColor", (JV.int 0)), ("backgroundColor", (JV.int 0)), ("menuInputProcessor", JV.null), ("menuPaintable", JV.null), ("menuForm", JV.null), ("isSingleKeyRepeatableProcessing", (JV.bool false)), ("fontHeight", (JV.int 0))],
     statics := #[("id", (JR.asI (JV.int 0)))],

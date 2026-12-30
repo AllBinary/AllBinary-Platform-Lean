@@ -139,7 +139,7 @@ initialize JR.registerClass {
         ("paint_1", #["Graphics"], false, m_paint_1), 
         ("paintXY_3", #["Graphics", "int", "int"], false, m_paintXY_3), 
         ("getTextFieldItem_0", #[], false, m_getTextFieldItem_0), 
-        ("jinit_8", #["CommandListener", "String", "String", "int", "int", "Font", "BasicColor", "BasicColor"], false, jinit_8)],
+        ("jinit_8", #["CommandListener", "String", "String", "int", "int", "J_javax_microedition_lcdui_Font", "BasicColor", "BasicColor"], false, jinit_8)],
     fieldInit := jfields,
     clinit := jclinit }
 

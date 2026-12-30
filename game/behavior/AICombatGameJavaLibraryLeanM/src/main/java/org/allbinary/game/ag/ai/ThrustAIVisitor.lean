@@ -21,7 +21,7 @@ def m_visit_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_anyType : JV := (JR.arg jargs 0)
     try
         let mut l_basicAI : JV := l_anyType
-        let _ := (<- JR.call l_basicAI "processKeyAI_1" #[(<- JR.getStatic "Canvas" "UP")])
+        let _ := (<- JR.call l_basicAI "processKeyAI_1" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP")])
         pure ()
     catch jex0 =>
         if (<- JR.isInstanceOfAny jex0 #["Exception"]) then

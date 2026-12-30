@@ -10,7 +10,7 @@ namespace jclass_BasicRandomAI
 
 def jfields (this : JV) : JM JV := do
     JR.setField this "i_random" (JR.asI (JV.int 0))
-    JR.setField this "keyArray" (<- JR.arrayOf "I" #[(<- JR.getStatic "Canvas" "UP"), (<- JR.getStatic "Canvas" "DOWN"), (<- JR.getStatic "Canvas" "LEFT"), (<- JR.getStatic "Canvas" "RIGHT"), (<- JR.getStatic "Canvas" "KEY_NUM1"), (<- JR.getStatic "Canvas" "KEY_NUM7"), (<- JR.getStatic "Canvas" "KEY_NUM9")])
+    JR.setField this "keyArray" (<- JR.arrayOf "I" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM7"), (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM9")])
     JR.setField this "myRandomFactory" (<- JR.callStatic "MyRandomFactory" "getInstance_0" #[])
     pure JV.null
 

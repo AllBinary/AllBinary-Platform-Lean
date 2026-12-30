@@ -108,7 +108,7 @@ initialize JR.registerClass {
         ("getFrame_0", #[], false, m_getFrame_0), 
         ("setSequence_1", #["intArr"], false, m_setSequence_1), 
         ("getSequence_0", #[], false, m_getSequence_0), 
-        ("jinit_4", #["Sprite", "Image", "AngleInfo", "AnimationBehavior"], false, jinit_4)],
+        ("jinit_4", #["Sprite", "J_javax_microedition_lcdui_Image", "AngleInfo", "AnimationBehavior"], false, jinit_4)],
     fieldInit := jfields,
     clinit := jclinit }
 

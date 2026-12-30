@@ -603,7 +603,7 @@ initialize JR.registerClass {
         ("getRotationAnimationInterface_0", #[], false, m_getRotationAnimationInterface_0), 
         ("setFrame_1", #["int"], false, m_setFrame_1), 
         ("setRotationAnimationInterface_1", #["RotationAnimation"], false, m_setRotationAnimationInterface_1), 
-        ("jinit_16", #["RemoteInfo", "GroupArr", "String", "String", "Health", "RTSFormInput", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "ProceduralAnimationInterfaceFactoryInterface", "Rectangle", "int", "int", "ViewPositionBase"], false, jinit_16)],
+        ("jinit_16", #["RemoteInfo", "GroupArr", "String", "String", "Health", "RTSFormInput", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "ProceduralAnimationInterfaceFactoryInterface", "J_org_allbinary_graphics_Rectangle", "int", "int", "ViewPositionBase"], false, jinit_16)],
     fieldInit := jfields,
     clinit := jclinit }
 

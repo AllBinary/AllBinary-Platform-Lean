@@ -13,7 +13,7 @@ def jfields (this : JV) : JM JV := do
 
 def jclinit : JM JV := do
     JR.setStatic "NullImage" "NULL_IMAGE_ARRAY" (<- JR.newArray "L" 1 #[(JV.int 0)])
-    JR.setStatic "NullImage" "NULL_IMAGE" (<- JR.new "Image" #[])
+    JR.setStatic "NullImage" "NULL_IMAGE" (<- JR.new "J_javax_microedition_lcdui_Image" #[])
     pure JV.null
 
 

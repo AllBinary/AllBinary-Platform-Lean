@@ -36,7 +36,7 @@ def jinit_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_animationInterface : JV := (JR.arg jargs 0)
     let mut l_width : JV := (JR.asI (JR.arg jargs 1))
     let mut l_height : JV := (JR.asI (JR.arg jargs 2))
-    let _ <- JR.superInit "AllBinaryLayer" this #[(<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING"), (<- JR.new "Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), l_width, l_height]), (<- JR.callStatic "ViewPosition" "getInstanceD_0" #[])]
+    let _ <- JR.superInit "AllBinaryLayer" this #[(<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING"), (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), l_width, l_height]), (<- JR.callStatic "ViewPosition" "getInstanceD_0" #[])]
     let _ <- jfields this
     JR.setField this "animationInterface" l_animationInterface
     pure this

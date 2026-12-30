@@ -12,7 +12,7 @@ def jfields (this : JV) : JM JV := do
     pure JV.null
 
 def jclinit : JM JV := do
-    JR.setStatic "RectangleFactory" "SINGLETON" (<- JR.new "Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (JV.int 0), (JV.int 0)])
+    JR.setStatic "RectangleFactory" "SINGLETON" (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (JV.int 0), (JV.int 0)])
     JR.setStatic "RectangleFactory" "ARRAY_OF_ARRAYS" (<- JR.newArray "L" 2 #[(JV.int 0), (JV.int 0)])
     pure JV.null
 

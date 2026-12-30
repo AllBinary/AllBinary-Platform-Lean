@@ -106,8 +106,8 @@ def m_downgrade_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_initInputProcessors_0 (this : JV) (jargs : Array JV) : JM JV := do
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM1") (<- JR.new "SelectedRTSLayersPlayerUpgradeGameInputProcessor" #[this])
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM3") (<- JR.new "SelectedRTSLayersPlayerDowngradeGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM1") (<- JR.new "SelectedRTSLayersPlayerUpgradeGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM3") (<- JR.new "SelectedRTSLayersPlayerDowngradeGameInputProcessor" #[this])
     let _ := (<- JR.callStatic "GameInputProcessorUtil" "init_1" #[(<- JR.getField this "inputProcessorArray")])
     pure JV.null
 

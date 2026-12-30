@@ -20,7 +20,7 @@ def m_getInstance_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_instanceId : JV := (JR.asI (JR.arg jargs 0))
     let mut l_abToGBUtil : JV := (<- JR.callStatic "ABToGBUtil" "getInstance_0" #[])
     let mut l_abCanvas : JV := (<- JR.getField l_abToGBUtil "abCanvas")
-    let mut l_font : JV := (<- JR.callStatic "Font" "getFont_3" #[(<- JR.getStatic "Font" "FACE_SYSTEM"), (<- JR.getStatic "Font" "STYLE_PLAIN"), (<- JR.getField (<- JR.getField this "scaleProperties") "scaleHeight")])
+    let mut l_font : JV := (<- JR.callStatic "J_javax_microedition_lcdui_Font" "getFont_3" #[(<- JR.getStatic "J_javax_microedition_lcdui_Font" "FACE_SYSTEM"), (<- JR.getStatic "J_javax_microedition_lcdui_Font" "STYLE_PLAIN"), (<- JR.getField (<- JR.getField this "scaleProperties") "scaleHeight")])
     let mut l_customTextBox : JV := (<- JR.new "CustomTextBox2" #[(<- JR.call l_abCanvas "getCustomCommandListener_0" #[]), (<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING"), (<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING"), (<- JR.getField this "maxLength"), (<- JR.getStatic "TextField" "ANY"), l_font, (<- JR.call (<- JR.call l_abCanvas "getLayerManager_0" #[]) "getBackgroundBasicColor_0" #[]), (<- JR.call (<- JR.call l_abCanvas "getLayerManager_0" #[]) "getForegroundBasicColor_0" #[])])
     return (<- JR.new "CustomTextBoxIndexedAnimation" #[l_customTextBox])
 

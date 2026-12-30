@@ -23,7 +23,7 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 def m_createFormRectangle_0 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_displayInfo : JV := (<- JR.callStatic "DisplayInfoSingleton" "getInstance_0" #[])
     let mut l_pointFactory : JV := (<- JR.callStatic "PointFactory" "getInstance_0" #[])
-    let mut l_rectangle : JV := (<- JR.new "Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(JV.int 30), (JV.int 10)]), (<- JR.sub (<- JR.call l_displayInfo "getLastWidth_0" #[]) (JV.int 30)), (<- JR.sub (<- JR.call l_displayInfo "getLastHeight_0" #[]) (JV.int 35))])
+    let mut l_rectangle : JV := (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[(JV.int 30), (JV.int 10)]), (<- JR.sub (<- JR.call l_displayInfo "getLastWidth_0" #[]) (JV.int 30)), (<- JR.sub (<- JR.call l_displayInfo "getLastHeight_0" #[]) (JV.int 35))])
     return l_rectangle
 
 

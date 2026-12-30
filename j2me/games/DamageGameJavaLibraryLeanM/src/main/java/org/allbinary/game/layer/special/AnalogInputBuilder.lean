@@ -23,24 +23,24 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 def m_disable_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_inputProcessorArray : JV := (JR.arg jargs 0)
     let mut l_collidableDestroyableDamageableLayer : JV := (JR.arg jargs 1)
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "UP") (<- JR.new "SpecialUpGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "DOWN") (<- JR.new "SpecialDownGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "RIGHT") (<- JR.new "SpecialRightGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "LEFT") (<- JR.new "SpecialLeftGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "KEY_NUM0") (<- JR.new "Special1GameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "KEY_NUM5") (<- JR.new "Special3GameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP") (<- JR.new "SpecialUpGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN") (<- JR.new "SpecialDownGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT") (<- JR.new "SpecialRightGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT") (<- JR.new "SpecialLeftGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM0") (<- JR.new "Special1GameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM5") (<- JR.new "Special3GameInputProcessor" #[l_collidableDestroyableDamageableLayer])
     pure JV.null
 
 
 def m_enable_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_inputProcessorArray : JV := (JR.arg jargs 0)
     let mut l_collidableDestroyableDamageableLayer : JV := (JR.arg jargs 1)
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "UP") (<- JR.new "SpecialAnalogUpGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "DOWN") (<- JR.new "SpecialAnalogDownGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "RIGHT") (<- JR.new "SpecialAnalogRightGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "LEFT") (<- JR.new "SpecialAnalogLeftGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "KEY_NUM0") (<- JR.new "SpecialAnalogLeftTriggerGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
-    JR.aset l_inputProcessorArray (<- JR.getStatic "Canvas" "KEY_NUM5") (<- JR.new "SpecialAnalogRightTriggerGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP") (<- JR.new "SpecialAnalogUpGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN") (<- JR.new "SpecialAnalogDownGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "RIGHT") (<- JR.new "SpecialAnalogRightGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT") (<- JR.new "SpecialAnalogLeftGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM0") (<- JR.new "SpecialAnalogLeftTriggerGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
+    JR.aset l_inputProcessorArray (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM5") (<- JR.new "SpecialAnalogRightTriggerGameInputProcessor" #[l_collidableDestroyableDamageableLayer])
     pure JV.null
 
 

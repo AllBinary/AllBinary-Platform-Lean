@@ -56,9 +56,9 @@ initialize JR.registerClass {
     fields := #[],
     statics := #[],
     methods := #[
-        ("addImage_2", #["OpenGLUtil", "Image"], true, m_addImage_2), 
-        ("isCustomScaling_2", #["OpenGLESImageExclusionUtil", "Image"], true, m_isCustomScaling_2), 
-        ("getOpenGLESImage_1", #["Image"], true, m_getOpenGLESImage_1), 
+        ("addImage_2", #["OpenGLUtil", "J_javax_microedition_lcdui_Image"], true, m_addImage_2), 
+        ("isCustomScaling_2", #["OpenGLESImageExclusionUtil", "J_javax_microedition_lcdui_Image"], true, m_isCustomScaling_2), 
+        ("getOpenGLESImage_1", #["J_javax_microedition_lcdui_Image"], true, m_getOpenGLESImage_1), 
         ("getBitmapImage_1", #["OpenGLESImage"], true, m_getBitmapImage_1), 
         ("asImage_1", #["OpenGLESImage"], true, m_asImage_1), 
         ("jinit_0", #[], false, jinit_0)],

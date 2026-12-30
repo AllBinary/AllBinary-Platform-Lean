@@ -296,7 +296,7 @@ initialize JR.registerClass {
         ("getWeaponPropertiesP_0", #[], false, m_getWeaponPropertiesP_0), 
         ("implmentsTickableInterface_0", #[], false, m_implmentsTickableInterface_0), 
         ("set_1", #["GL"], false, m_set_1), 
-        ("jinit_8", #["String", "RemoteInfo", "int", "Movement", "Animation", "Animation", "Rectangle", "ViewPositionBase"], false, jinit_8)],
+        ("jinit_8", #["String", "RemoteInfo", "int", "Movement", "Animation", "Animation", "J_org_allbinary_graphics_Rectangle", "ViewPositionBase"], false, jinit_8)],
     fieldInit := jfields,
     clinit := jclinit }
 

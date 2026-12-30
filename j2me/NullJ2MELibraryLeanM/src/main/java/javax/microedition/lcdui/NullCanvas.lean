@@ -112,14 +112,14 @@ def m_pointerReleased_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ <- JR.superInit "Canvas" this #[]
+    let _ <- JR.superInit "J_javax_microedition_lcdui_Canvas" this #[]
     let _ <- jfields this
     pure this
 
 initialize JR.registerClass {
     name := "NullCanvas",
     javaName := "javax.microedition.lcdui.NullCanvas",
-    super := "Canvas",
+    super := "J_javax_microedition_lcdui_Canvas",
     interfaces := #[],
     isInterface := false,
     fields := #[],

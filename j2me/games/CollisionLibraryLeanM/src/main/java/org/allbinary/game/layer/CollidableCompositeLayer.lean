@@ -86,7 +86,7 @@ initialize JR.registerClass {
         ("implmentsCollidableInterface_0", #[], false, m_implmentsCollidableInterface_0), 
         ("toStringAppend_1", #["StringMaker"], false, m_toStringAppend_1), 
         ("toString_0", #[], false, m_toString_0), 
-        ("jinit_4", #["String", "Rectangle", "ViewPositionBase", "CollidableBaseBehaviorFactory"], false, jinit_4)],
+        ("jinit_4", #["String", "J_org_allbinary_graphics_Rectangle", "ViewPositionBase", "CollidableBaseBehaviorFactory"], false, jinit_4)],
     fieldInit := jfields,
     clinit := jclinit }
 

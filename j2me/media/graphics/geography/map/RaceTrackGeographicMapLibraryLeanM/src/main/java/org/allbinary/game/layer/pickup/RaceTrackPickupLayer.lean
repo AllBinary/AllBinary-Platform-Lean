@@ -34,7 +34,7 @@ def m_setDestroyed_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ <- JR.superInit "PickupLayer" this #[(<- JR.getStatic "RaceTrackPickupLayer" "NAME"), (<- JR.getStatic "RemoteInfo" "REMOTE_INFO"), (JV.int 0), (<- JR.getStatic "CountedPickedUpLayerInterfaceFactory" "NULL_COUNTED_PICKUP_LAYER_FACTORY"), (<- JR.call (<- JR.callStatic "NullAnimationFactory" "getFactoryInstance_0" #[]) "getInstance_1" #[(JV.int 0)]), (<- JR.new "Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (JV.int 0), (JV.int 0)]), (<- JR.new "TileLayerPositionIntoViewPosition" #[])]
+    let _ <- JR.superInit "PickupLayer" this #[(<- JR.getStatic "RaceTrackPickupLayer" "NAME"), (<- JR.getStatic "RemoteInfo" "REMOTE_INFO"), (JV.int 0), (<- JR.getStatic "CountedPickedUpLayerInterfaceFactory" "NULL_COUNTED_PICKUP_LAYER_FACTORY"), (<- JR.call (<- JR.callStatic "NullAnimationFactory" "getFactoryInstance_0" #[]) "getInstance_1" #[(JV.int 0)]), (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.getField (<- JR.callStatic "PointFactory" "getInstance_0" #[]) "ZERO_ZERO"), (JV.int 0), (JV.int 0)]), (<- JR.new "TileLayerPositionIntoViewPosition" #[])]
     let _ <- jfields this
     pure this
 

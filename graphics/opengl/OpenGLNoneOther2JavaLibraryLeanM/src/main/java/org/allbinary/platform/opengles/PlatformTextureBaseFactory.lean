@@ -41,7 +41,7 @@ initialize JR.registerClass {
     fields := #[("commonStrings", JV.null)],
     statics := #[("NULL_PLATFORM_TEXTURE_BASE_FACTORY", JV.null)],
     methods := #[
-        ("load_6", #["GL10", "int", "int", "Image", "int", "boolean"], false, m_load_6), 
+        ("load_6", #["GL10", "int", "int", "J_javax_microedition_lcdui_Image", "int", "boolean"], false, m_load_6), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

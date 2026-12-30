@@ -96,7 +96,7 @@ initialize JR.registerClass {
         ("onTechEvent_1", #["AllBinaryEventObject"], false, m_onTechEvent_1), 
         ("update_0", #[], false, m_update_0), 
         ("paintXY_3", #["Graphics", "int", "int"], false, m_paintXY_3), 
-        ("jinit_2", #["Image", "CostLayerInterfaceFactoryInterface"], false, jinit_2)],
+        ("jinit_2", #["J_javax_microedition_lcdui_Image", "CostLayerInterfaceFactoryInterface"], false, jinit_2)],
     fieldInit := jfields,
     clinit := jclinit }
 

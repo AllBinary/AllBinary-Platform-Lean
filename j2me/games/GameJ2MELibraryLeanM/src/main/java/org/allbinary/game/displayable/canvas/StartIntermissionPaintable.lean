@@ -112,7 +112,7 @@ initialize JR.registerClass {
         ("update_0", #[], false, m_update_0), 
         ("setBasicColorP_1", #["BasicColor"], false, m_setBasicColorP_1), 
         ("getBasicColorP_0", #[], false, m_getBasicColorP_0), 
-        ("jinit_4", #["AllBinaryGameCanvas", "StringArr", "BasicColor", "Font"], false, jinit_4)],
+        ("jinit_4", #["AllBinaryGameCanvas", "StringArr", "BasicColor", "J_javax_microedition_lcdui_Font"], false, jinit_4)],
     fieldInit := jfields,
     clinit := jclinit }
 

@@ -50,8 +50,8 @@ initialize JR.registerClass {
     fields := #[],
     statics := #[("instance", JV.null)],
     methods := #[
-        ("defaultCharWidth_1", #["Font"], true, m_defaultCharWidth_1), 
-        ("defaultStringWidth_2", #["Font", "int"], true, m_defaultStringWidth_2), 
+        ("defaultCharWidth_1", #["J_javax_microedition_lcdui_Font"], true, m_defaultCharWidth_1), 
+        ("defaultStringWidth_2", #["J_javax_microedition_lcdui_Font", "int"], true, m_defaultStringWidth_2), 
         ("getInstance_0", #[], true, m_getInstance_0), 
         ("process_1", #["Graphics"], false, m_process_1), 
         ("jinit_0", #[], false, jinit_0)],

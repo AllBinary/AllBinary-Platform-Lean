@@ -107,10 +107,10 @@ def m_left_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_initInputProcessors_0 (this : JV) (jargs : Array JV) : JM JV := do
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "UP") (<- JR.new "ScrollMapUpGameInputProcessor" #[this])
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "DOWN") (<- JR.new "ScrollMapDownGameInputProcessor" #[this])
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM9") (<- JR.new "ScrollMapRightGameInputProcessor" #[this])
-    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "Canvas" "KEY_NUM7") (<- JR.new "ScrollMapLeftGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "UP") (<- JR.new "ScrollMapUpGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "DOWN") (<- JR.new "ScrollMapDownGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM9") (<- JR.new "ScrollMapRightGameInputProcessor" #[this])
+    JR.aset (<- JR.getField this "inputProcessorArray") (<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "KEY_NUM7") (<- JR.new "ScrollMapLeftGameInputProcessor" #[this])
     let _ := (<- JR.callStatic "GameInputProcessorUtil" "init_1" #[(<- JR.getField this "inputProcessorArray")])
     pure JV.null
 

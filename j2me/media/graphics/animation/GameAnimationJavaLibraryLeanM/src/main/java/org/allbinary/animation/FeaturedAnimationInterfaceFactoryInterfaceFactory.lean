@@ -41,7 +41,7 @@ def m_getRectangleXY_3 (this : JV) (jargs : Array JV) : JM JV := do
             if JR.truth (<- JR.call l_featureInterface "isFeature_0" #[]) then
                 let mut l_rectangle : JV := (<- JR.call l_featureInterface "getRectangle_1" #[l_resource])
                 if JR.truth (<- JR.ne l_rectangle (<- JR.getStatic "RectangleFactory" "SINGLETON")) then
-                    return (<- JR.new "Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[l_x, l_y]), ((<- JR.shr ((<- JR.mul (<- JR.call l_rectangle "getWidth_0" #[]) l_scale)) (JV.int 1))), ((<- JR.shr ((<- JR.mul (<- JR.call l_rectangle "getHeight_0" #[]) l_scale)) (JV.int 1)))])
+                    return (<- JR.new "J_org_allbinary_graphics_Rectangle" #[(<- JR.call l_pointFactory "createXY_2" #[l_x, l_y]), ((<- JR.shr ((<- JR.mul (<- JR.call l_rectangle "getWidth_0" #[]) l_scale)) (JV.int 1))), ((<- JR.shr ((<- JR.mul (<- JR.call l_rectangle "getHeight_0" #[]) l_scale)) (JV.int 1)))])
                 pure ()
             l_index := (JR.inc l_index)
             pure ()

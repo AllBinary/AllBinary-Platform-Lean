@@ -83,11 +83,11 @@ initialize JR.registerClass {
     fields := #[("angleIncrementP", (JV.short 0)), ("resizeCanvasForRotation", (JV.bool false))],
     statics := #[],
     methods := #[
-        ("createDXY_8", #["Image", "int", "int", "int", "int", "short", "AnimationBehaviorFactory", "boolean"], true, m_createDXY_8), 
+        ("createDXY_8", #["J_javax_microedition_lcdui_Image", "int", "int", "int", "int", "short", "AnimationBehaviorFactory", "boolean"], true, m_createDXY_8), 
         ("getCanvasImage_0", #[], false, m_getCanvasImage_0), 
         ("getInstance_1", #["int"], false, m_getInstance_1), 
         ("getAngleIncrement_0", #[], false, m_getAngleIncrement_0), 
-        ("jinit_6", #["Image", "int", "int", "short", "AnimationBehaviorFactory", "boolean"], false, jinit_6)],
+        ("jinit_6", #["J_javax_microedition_lcdui_Image", "int", "int", "short", "AnimationBehaviorFactory", "boolean"], false, jinit_6)],
     fieldInit := jfields,
     clinit := jclinit }
 

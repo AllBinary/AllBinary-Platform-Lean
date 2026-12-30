@@ -19,7 +19,7 @@ def m_getInstance_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_hashtable : JV := (JR.arg jargs 0)
     let mut l_ownerLayerInterface : JV := (JR.arg jargs 1)
     let mut l_gameInput : JV := (JR.arg jargs 2)
-    let mut l_direction : JV := (<- JR.arrayOf "I" #[(<- JR.getStatic "Canvas" "LEFT")])
+    let mut l_direction : JV := (<- JR.arrayOf "I" #[(<- JR.getStatic "J_javax_microedition_lcdui_Canvas" "LEFT")])
     return (<- JR.new "SpinnerAI" #[l_direction, l_ownerLayerInterface, l_gameInput])
 
 

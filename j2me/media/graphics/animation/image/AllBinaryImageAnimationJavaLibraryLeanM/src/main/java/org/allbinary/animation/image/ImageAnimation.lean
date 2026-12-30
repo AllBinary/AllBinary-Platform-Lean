@@ -101,7 +101,7 @@ initialize JR.registerClass {
         ("getImage_0", #[], false, m_getImage_0), 
         ("close_0", #[], false, m_close_0), 
         ("finalize_0", #[], false, m_finalize_0), 
-        ("jinit_2", #["Image", "AnimationBehavior"], false, jinit_2)],
+        ("jinit_2", #["J_javax_microedition_lcdui_Image", "AnimationBehavior"], false, jinit_2)],
     fieldInit := jfields,
     clinit := jclinit }
 

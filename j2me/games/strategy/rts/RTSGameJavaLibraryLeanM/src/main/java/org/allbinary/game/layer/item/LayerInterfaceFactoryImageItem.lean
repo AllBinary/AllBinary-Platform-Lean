@@ -62,7 +62,7 @@ initialize JR.registerClass {
     methods := #[
         ("getLayerInterfaceFactoryInterface_0", #[], false, m_getLayerInterfaceFactoryInterface_0), 
         ("paintXY_3", #["Graphics", "int", "int"], false, m_paintXY_3), 
-        ("jinit_7", #["String", "Image", "int", "String", "BasicColor", "AnimationArr", "LayerInterfaceFactoryInterface"], false, jinit_7)],
+        ("jinit_7", #["String", "J_javax_microedition_lcdui_Image", "int", "String", "BasicColor", "AnimationArr", "LayerInterfaceFactoryInterface"], false, jinit_7)],
     fieldInit := jfields,
     clinit := jclinit }
 

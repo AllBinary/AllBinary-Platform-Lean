@@ -128,7 +128,7 @@ initialize JR.registerClass {
         ("damage_2", #["int", "int"], false, m_damage_2), 
         ("getDamage_1", #["int"], false, m_getDamage_1), 
         ("set_1", #["GL"], false, m_set_1), 
-        ("jinit_7", #["String", "RemoteInfo", "int", "PickedUpLayerInterfaceFactoryInterface", "Animation", "Rectangle", "ViewPositionBase"], false, jinit_7)],
+        ("jinit_7", #["String", "RemoteInfo", "int", "PickedUpLayerInterfaceFactoryInterface", "Animation", "J_org_allbinary_graphics_Rectangle", "ViewPositionBase"], false, jinit_7)],
     fieldInit := jfields,
     clinit := jclinit }
 

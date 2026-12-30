@@ -95,14 +95,14 @@ initialize JR.registerClass {
     fields := #[("animationFactorySpriteScaleUtil", JV.null)],
     statics := #[],
     methods := #[
-        ("createFactoryDX_3", #["Image", "int", "AnimationBehaviorFactory"], true, m_createFactoryDX_3), 
-        ("createFactoryDXY_4", #["Image", "int", "int", "AnimationBehaviorFactory"], true, m_createFactoryDXY_4), 
-        ("createFactoryWH_4", #["Image", "int", "int", "AnimationBehaviorFactory"], true, m_createFactoryWH_4), 
-        ("createFactory_2", #["Image", "AnimationBehaviorFactory"], true, m_createFactory_2), 
+        ("createFactoryDX_3", #["J_javax_microedition_lcdui_Image", "int", "AnimationBehaviorFactory"], true, m_createFactoryDX_3), 
+        ("createFactoryDXY_4", #["J_javax_microedition_lcdui_Image", "int", "int", "AnimationBehaviorFactory"], true, m_createFactoryDXY_4), 
+        ("createFactoryWH_4", #["J_javax_microedition_lcdui_Image", "int", "int", "AnimationBehaviorFactory"], true, m_createFactoryWH_4), 
+        ("createFactory_2", #["J_javax_microedition_lcdui_Image", "AnimationBehaviorFactory"], true, m_createFactory_2), 
         ("init_2", #["int", "int"], false, m_init_2), 
         ("initW_1", #["int"], false, m_initW_1), 
         ("getInstance_1", #["int"], false, m_getInstance_1), 
-        ("jinit_7", #["Image", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], false, jinit_7)],
+        ("jinit_7", #["J_javax_microedition_lcdui_Image", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], false, jinit_7)],
     fieldInit := jfields,
     clinit := jclinit }
 

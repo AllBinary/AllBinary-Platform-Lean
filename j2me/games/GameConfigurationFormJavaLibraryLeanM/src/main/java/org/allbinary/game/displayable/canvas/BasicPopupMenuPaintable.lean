@@ -109,9 +109,9 @@ initialize JR.registerClass {
     statics := #[("NAME", (JV.str "MENU"))],
     methods := #[
         ("updateMeasurement_1", #["Graphics"], false, m_updateMeasurement_1), 
-        ("init_1", #["Rectangle"], false, m_init_1), 
+        ("init_1", #["J_org_allbinary_graphics_Rectangle"], false, m_init_1), 
         ("paint_1", #["Graphics"], false, m_paint_1), 
-        ("jinit_3", #["Rectangle", "BasicColor", "BasicColor"], false, jinit_3)],
+        ("jinit_3", #["J_org_allbinary_graphics_Rectangle", "BasicColor", "BasicColor"], false, jinit_3)],
     fieldInit := jfields,
     clinit := jclinit }
 

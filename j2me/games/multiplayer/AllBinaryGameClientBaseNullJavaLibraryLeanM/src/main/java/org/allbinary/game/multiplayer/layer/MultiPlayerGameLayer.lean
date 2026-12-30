@@ -56,7 +56,7 @@ initialize JR.registerClass {
         ("setPingInfo_1", #["boolean"], false, m_setPingInfo_1), 
         ("setFiring_1", #["short"], false, m_setFiring_1), 
         ("getFiring_0", #[], false, m_getFiring_0), 
-        ("jinit_5", #["RemoteInfo", "GroupArr", "String", "Rectangle", "ViewPositionBase"], false, jinit_5)],
+        ("jinit_5", #["RemoteInfo", "GroupArr", "String", "J_org_allbinary_graphics_Rectangle", "ViewPositionBase"], false, jinit_5)],
     fieldInit := jfields,
     clinit := jclinit }
 

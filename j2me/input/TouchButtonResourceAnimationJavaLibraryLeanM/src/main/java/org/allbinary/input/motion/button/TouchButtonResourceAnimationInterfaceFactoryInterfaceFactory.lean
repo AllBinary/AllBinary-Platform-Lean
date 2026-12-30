@@ -39,7 +39,7 @@ def m_initImageCache_2 (this : JV) (jargs : Array JV) : JM JV := do
     let _ := (<- JR.call l_progressCanvas "addPortion_3" #[l_portion, l_loadingString, jtemp7])
     let mut l_touchButtonBlankResource : JV := (<- JR.callStatic "TouchButtonBlankResource" "getInstance_0" #[])
     let mut l_touchButtonGenericActionResource : JV := (<- JR.callStatic "TouchButtonGenericActionResource" "getInstance_0" #[])
-    let mut l_touchButtonStartResource : JV := (<- JR.callStatic "TouchButtonStartResource" "getInstance_0" #[])
+    let mut l_touchButtonStartResource : JV := (<- JR.callStatic "J_org_allbinary_input_motion_button_TouchButtonStartResource" "getInstance_0" #[])
     let mut l_touchButtonUpResource : JV := (<- JR.callStatic "TouchButtonUpResource" "getInstance_0" #[])
     let mut l_touchButtonDownResource : JV := (<- JR.callStatic "TouchButtonDownResource" "getInstance_0" #[])
     let mut l_touchButtonTurnLeftResource : JV := (<- JR.callStatic "TouchButtonTurnLeftResource" "getInstance_0" #[])
@@ -57,7 +57,7 @@ def m_initImageCache_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_touchButtonStrafeRightResourceImage : JV := (<- JR.call l_imageCache "getWithKey_1" #[(<- JR.getField l_touchButtonStrafeRightResource "RESOURCE")])
     let mut l_nullAnimationFactory : JV := (<- JR.callStatic "NullAnimationFactory" "getFactoryInstance_0" #[])
     if JR.truth (<- JR.call (<- JR.call (<- JR.callStatic "OperatingSystemFactory" "getInstance_0" #[]) "getOperatingSystemInstance_0" #[]) "isOverScan_0" #[]) then
-        let _ := (<- JR.call l_imageCache "getWithKey_1" #[(<- JR.getField (<- JR.callStatic "TouchButtonStartResource" "getInstance_0" #[]) "HINT")])
+        let _ := (<- JR.call l_imageCache "getWithKey_1" #[(<- JR.getField (<- JR.callStatic "J_org_allbinary_input_motion_button_TouchButtonStartResource" "getInstance_0" #[]) "HINT")])
         pure ()
     let jtemp11 : JV := l_index
     l_index := (JR.inc jtemp11)
@@ -117,7 +117,7 @@ def m_initImageCache_2 (this : JV) (jargs : Array JV) : JM JV := do
     let _ := (<- JR.callInherited this "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" "add_2" #[(<- JR.getField l_touchButtonStrafeRightResource "RESOURCE"), (<- JR.callStatic "OneRowSpriteIndexedAnimationFactory" "createFactory_2" #[l_touchButtonStrafeRightResourceImage, (<- JR.callStatic "AnimationBehaviorFactory" "getInstance_0" #[])])])
     let _ := (<- JR.callInherited this "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" "add_2" #[(<- JR.getField l_touchButtonStrafeRightResource "HINT"), l_nullAnimationFactory])
     if JR.truth (<- JR.call (<- JR.call (<- JR.callStatic "OperatingSystemFactory" "getInstance_0" #[]) "getOperatingSystemInstance_0" #[]) "isOverScan_0" #[]) then
-        let mut l_touchButtonStartHintResource : JV := (<- JR.call l_imageCache "getWithKey_1" #[(<- JR.getField (<- JR.callStatic "TouchButtonStartResource" "getInstance_0" #[]) "HINT")])
+        let mut l_touchButtonStartHintResource : JV := (<- JR.call l_imageCache "getWithKey_1" #[(<- JR.getField (<- JR.callStatic "J_org_allbinary_input_motion_button_TouchButtonStartResource" "getInstance_0" #[]) "HINT")])
         let _ := (<- JR.callInherited this "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" "add_2" #[(<- JR.getField l_touchButtonStartResource "HINT"), (<- JR.callStatic "OneRowSpriteIndexedAnimationFactory" "createFactory_2" #[l_touchButtonStartHintResource, (<- JR.callStatic "AnimationBehaviorFactory" "getInstance_0" #[])])])
         pure ()
     else

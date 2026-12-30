@@ -35,7 +35,7 @@ initialize JR.registerClass {
     fields := #[],
     statics := #[("NULL_PLATFORM_BITMAP_BASE_FACTORY", JV.null)],
     methods := #[
-        ("createBitmap_1", #["Image"], false, m_createBitmap_1), 
+        ("createBitmap_1", #["J_javax_microedition_lcdui_Image"], false, m_createBitmap_1), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

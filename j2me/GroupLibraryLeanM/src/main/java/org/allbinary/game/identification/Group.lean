@@ -6,7 +6,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 
-namespace jclass_Group
+namespace jclass_J_org_allbinary_game_identification_Group
 
 def jfields (this : JV) : JM JV := do
     JR.setField this "name" (<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING")
@@ -52,7 +52,7 @@ def jinit_2 (this : JV) (jargs : Array JV) : JM JV := do
     pure this
 
 initialize JR.registerClass {
-    name := "Group",
+    name := "J_org_allbinary_game_identification_Group",
     javaName := "org.allbinary.game.identification.Group",
     super := "Object",
     interfaces := #["GroupInterface"],
@@ -68,6 +68,6 @@ initialize JR.registerClass {
     fieldInit := jfields,
     clinit := jclinit }
 
-end jclass_Group
+end jclass_J_org_allbinary_game_identification_Group
 
 

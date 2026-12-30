@@ -41,7 +41,7 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("waitForImage_2", #["Image", "String"], false, m_waitForImage_2), 
+        ("waitForImage_2", #["J_javax_microedition_lcdui_Image", "String"], false, m_waitForImage_2), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

@@ -58,7 +58,7 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("process_3", #["CommandListener", "Command", "Canvas"], false, m_process_3), 
+        ("process_3", #["CommandListener", "Command", "J_javax_microedition_lcdui_Canvas"], false, m_process_3), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

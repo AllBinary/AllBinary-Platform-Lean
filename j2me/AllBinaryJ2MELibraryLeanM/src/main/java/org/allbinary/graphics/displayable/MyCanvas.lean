@@ -23,16 +23,16 @@ def jclinit : JM JV := do
 
 
 def m_getWidth_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (JR.asI (<- JR.callSuper "Canvas" this "getWidth_0" #[]))
+    return (JR.asI (<- JR.callSuper "J_javax_microedition_lcdui_Canvas" this "getWidth_0" #[]))
 
 
 def m_getHeight_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (JR.asI (<- JR.callSuper "Canvas" this "getHeight_0" #[]))
+    return (JR.asI (<- JR.callSuper "J_javax_microedition_lcdui_Canvas" this "getHeight_0" #[]))
 
 
 def m_setFullScreenMode_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_mode : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callSuper "Canvas" this "setFullScreenMode_1" #[l_mode])
+    let _ := (<- JR.callSuper "J_javax_microedition_lcdui_Canvas" this "setFullScreenMode_1" #[l_mode])
     let _ := (<- JR.call (<- JR.getField this "displayInfo") "update_2" #[this, (<- JR.getField (<- JR.getField this "canvasStrings") "SET_FULL_SCREEN_MODE")])
     pure JV.null
 
@@ -57,7 +57,7 @@ def m_addCommand_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_command : JV := (JR.arg jargs 0)
     if JR.truth (JR.not (<- JR.call (<- JR.getField this "commandStack") "contains_1" #[l_command])) then
         let _ := (<- JR.call (<- JR.getField this "commandStack") "push_1" #[l_command])
-        let _ := (<- JR.callSuper "Canvas" this "addCommand_1" #[l_command])
+        let _ := (<- JR.callSuper "J_javax_microedition_lcdui_Canvas" this "addCommand_1" #[l_command])
         pure ()
     pure JV.null
 
@@ -65,7 +65,7 @@ def m_addCommand_1 (this : JV) (jargs : Array JV) : JM JV := do
 def m_removeCommand_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_command : JV := (JR.arg jargs 0)
     let _ := (<- JR.call (<- JR.getField this "commandStack") "removeElement_1" #[l_command])
-    let _ := (<- JR.callSuper "Canvas" this "removeCommand_1" #[l_command])
+    let _ := (<- JR.callSuper "J_javax_microedition_lcdui_Canvas" this "removeCommand_1" #[l_command])
     pure JV.null
 
 
@@ -75,7 +75,7 @@ def m_removeAllCommands_0 (this : JV) (jargs : Array JV) : JM JV := do
         let mut l_index : JV := (JR.asI (JV.int 0))
         repeat
             if !(JR.truth (<- JR.lt l_index l_size)) then break
-            let _ := (<- JR.callSuper "Canvas" this "removeCommand_1" #[(<- JR.call (<- JR.getField this "commandStack") "pop_0" #[])])
+            let _ := (<- JR.callSuper "J_javax_microedition_lcdui_Canvas" this "removeCommand_1" #[(<- JR.call (<- JR.getField this "commandStack") "pop_0" #[])])
             l_index := (JR.inc l_index)
             pure ()
         pure ()
@@ -84,7 +84,7 @@ def m_removeAllCommands_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_setCommandListener_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_l : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callSuper "Canvas" this "setCommandListener_1" #[l_l])
+    let _ := (<- JR.callSuper "J_javax_microedition_lcdui_Canvas" this "setCommandListener_1" #[l_l])
     JR.setField this "commandListener" l_l
     pure JV.null
 
@@ -198,7 +198,7 @@ def m_nextSong_3 (this : JV) (jargs : Array JV) : JM JV := do
 def jinit_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_name : JV := (JR.arg jargs 0)
     let mut l_childNameList : JV := (JR.arg jargs 1)
-    let _ <- JR.superInit "Canvas" this #[]
+    let _ <- JR.superInit "J_javax_microedition_lcdui_Canvas" this #[]
     let _ <- jfields this
     let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(<- JR.getField (<- JR.getField this "commonStrings") "CONSTRUCTOR"), this, (<- JR.getField (<- JR.getField this "commonStrings") "CONSTRUCTOR")])
     let _ := (<- JR.call (<- JR.getField this "displayInfo") "update_2" #[this, (<- JR.getField (<- JR.getField this "canvasStrings") "CONSTRUCTOR")])
@@ -210,7 +210,7 @@ def jinit_2 (this : JV) (jargs : Array JV) : JM JV := do
 initialize JR.registerClass {
     name := "MyCanvas",
     javaName := "org.allbinary.graphics.displayable.MyCanvas",
-    super := "Canvas",
+    super := "J_javax_microedition_lcdui_Canvas",
     interfaces := #["DisplayableInterface", "MyCommandInterface"],
     isInterface := false,
     fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("canvasStrings", JV.null), ("stringUtil", JV.null), ("displayInfo", JV.null), ("name", JV.null), ("childNameList", JV.null), ("commandStack", JV.null), ("commandListener", JV.null), ("paused", (JV.bool false)), ("touchME", JV.null)],

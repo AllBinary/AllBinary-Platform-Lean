@@ -72,8 +72,8 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("rotateImage_3", #["Image", "Image", "int"], false, m_rotateImage_3), 
-        ("createRotatedImage_2", #["Image", "int"], false, m_createRotatedImage_2), 
+        ("rotateImage_3", #["J_javax_microedition_lcdui_Image", "J_javax_microedition_lcdui_Image", "int"], false, m_rotateImage_3), 
+        ("createRotatedImage_2", #["J_javax_microedition_lcdui_Image", "int"], false, m_createRotatedImage_2), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

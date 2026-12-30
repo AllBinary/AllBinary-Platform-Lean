@@ -86,7 +86,7 @@ def jinit_9 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_highScore : JV := (JR.arg jargs 6)
     let mut l_backgrounBasicColor : JV := (JR.arg jargs 7)
     let mut l_foregroundBasicColor : JV := (JR.arg jargs 8)
-    let _ <- JR.superInit "CustomTextBox" this #[l_cmdListener, (JV.str "New High Score Enter Name:"), l_name, (JV.int 12), (<- JR.getStatic "TextField" "ANY"), (<- JR.callStatic "Font" "getDefaultFont_0" #[]), l_backgrounBasicColor, l_foregroundBasicColor]
+    let _ <- JR.superInit "CustomTextBox" this #[l_cmdListener, (JV.str "New High Score Enter Name:"), l_name, (JV.int 12), (<- JR.getStatic "TextField" "ANY"), (<- JR.callStatic "J_javax_microedition_lcdui_Font" "getDefaultFont_0" #[]), l_backgrounBasicColor, l_foregroundBasicColor]
     let _ <- jfields this
     JR.setField this "highScoreUtil" (<- JR.new "HighScoreUtil" #[l_highScoresFactoryInterface, l_highScoresHelper, l_abeClientInformation, l_gameInfo, l_cmdListener, l_name, l_highScore])
     let mut l_operatingSystemInterface : JV := (<- JR.call (<- JR.callStatic "OperatingSystemFactory" "getInstance_0" #[]) "getOperatingSystemInstance_0" #[])

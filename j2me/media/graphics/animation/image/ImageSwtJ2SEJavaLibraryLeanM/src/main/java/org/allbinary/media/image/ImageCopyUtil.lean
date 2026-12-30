@@ -312,11 +312,11 @@ initialize JR.registerClass {
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("createImageForRotation_1", #["Image"], false, m_createImageForRotation_1), 
-        ("createImage_1", #["Image"], false, m_createImage_1), 
-        ("createImageWH_4", #["Image", "int", "int", "boolean"], false, m_createImageWH_4), 
-        ("createImage2_4", #["Image", "int", "int", "boolean"], false, m_createImage2_4), 
-        ("createImageScale_3", #["Image", "float", "boolean"], false, m_createImageScale_3), 
+        ("createImageForRotation_1", #["J_javax_microedition_lcdui_Image"], false, m_createImageForRotation_1), 
+        ("createImage_1", #["J_javax_microedition_lcdui_Image"], false, m_createImage_1), 
+        ("createImageWH_4", #["J_javax_microedition_lcdui_Image", "int", "int", "boolean"], false, m_createImageWH_4), 
+        ("createImage2_4", #["J_javax_microedition_lcdui_Image", "int", "int", "boolean"], false, m_createImage2_4), 
+        ("createImageScale_3", #["J_javax_microedition_lcdui_Image", "float", "boolean"], false, m_createImageScale_3), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

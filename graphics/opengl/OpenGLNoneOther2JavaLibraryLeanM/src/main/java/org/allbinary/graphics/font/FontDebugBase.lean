@@ -58,9 +58,9 @@ initialize JR.registerClass {
     statics := #[("instanceBase", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
-        ("debugMetrics_4", #["Font", "float", "Any", "StringMaker"], false, m_debugMetrics_4), 
+        ("debugMetrics_4", #["J_javax_microedition_lcdui_Font", "float", "Any", "StringMaker"], false, m_debugMetrics_4), 
         ("debugDpi_2", #["int", "StringMaker"], false, m_debugDpi_2), 
-        ("debugDimension_4", #["Font", "float", "int", "StringMaker"], false, m_debugDimension_4), 
+        ("debugDimension_4", #["J_javax_microedition_lcdui_Font", "float", "int", "StringMaker"], false, m_debugDimension_4), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }

@@ -74,7 +74,7 @@ initialize JR.registerClass {
         ("setOrthoginalMode_0", #[], false, m_setOrthoginalMode_0), 
         ("setCameraMode_0", #[], false, m_setCameraMode_0), 
         ("getGl10_0", #[], false, m_getGl10_0), 
-        ("setFontDebug_2", #["Font", "FontDebugBase"], false, m_setFontDebug_2), 
+        ("setFontDebug_2", #["J_javax_microedition_lcdui_Font", "FontDebugBase"], false, m_setFontDebug_2), 
         ("jinit_0", #[], false, jinit_0)],
     fieldInit := jfields,
     clinit := jclinit }
