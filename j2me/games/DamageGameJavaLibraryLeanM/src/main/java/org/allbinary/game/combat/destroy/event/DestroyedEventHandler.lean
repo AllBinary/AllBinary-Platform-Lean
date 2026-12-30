@@ -13,12 +13,18 @@ def jfields (this : JV) : JM JV := do
     pure JV.null
 
 def jclinit : JM JV := do
+    JR.setStatic "DestroyedEventHandler" "CLASS_LOCK_OBJECT" (<- JR.new "SynchObject" #[])
     JR.setStatic "DestroyedEventHandler" "instance" (<- JR.new "DestroyedEventHandler" #[])
     pure JV.null
 
 
 def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.getStatic "DestroyedEventHandler" "instance")
+    let jmonitor <- JR.enterMonitor (<- JR.getStatic "DestroyedEventHandler" "CLASS_LOCK_OBJECT")
+    try
+        return (<- JR.getStatic "DestroyedEventHandler" "instance")
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_addListener_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -30,15 +36,25 @@ def m_addListener_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_removeAllListeners_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.getField this "list") "clear_0" #[])
-    let _ := (<- JR.callSuper "BasicEventHandler" this "removeAllListeners_0" #[])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "DestroyedEventHandler" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "list") "clear_0" #[])
+        let _ := (<- JR.callSuper "BasicEventHandler" this "removeAllListeners_0" #[])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_removeListener_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_eventListenerInterface : JV := (JR.arg jargs 0)
-    let _ := (<- JR.call (<- JR.getField this "list") "remove_1" #[l_eventListenerInterface])
-    let _ := (<- JR.callSuper "BasicEventHandler" this "removeListener_1" #[l_eventListenerInterface])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "DestroyedEventHandler" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "list") "remove_1" #[l_eventListenerInterface])
+        let _ := (<- JR.callSuper "BasicEventHandler" this "removeListener_1" #[l_eventListenerInterface])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -88,7 +104,7 @@ initialize JR.registerClass {
     interfaces := #[],
     isInterface := false,
     fields := #[("list", JV.null)],
-    statics := #[("instance", JV.null)],
+    statics := #[("CLASS_LOCK_OBJECT", JV.null), ("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 
         ("addListener_1", #["CollidableDestroyableDamageableLayer"], false, m_addListener_1), 

@@ -260,21 +260,31 @@ def m_updateMenu2_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_pause_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.getField this "gameBehavior") "pause_1" #[this])
-    let _ := (<- JR.call this "closeMenu_0" #[])
-    let _ := (<- JR.callSuper "RunnableCanvas" this "pause_0" #[])
-    let _ := (<- JR.call (<- JR.getField this "touchButtonFactory") "toggle_2" #[(<- JR.call this "isPaused_0" #[]), (<- JR.call (<- JR.callStatic "BasicArrayListUtil" "getInstance_0" #[]) "getImmutableInstance_0" #[])])
-    let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "tsUtil") "gc_0" #[])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "AllBinaryGameCanvas" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "gameBehavior") "pause_1" #[this])
+        let _ := (<- JR.call this "closeMenu_0" #[])
+        let _ := (<- JR.callSuper "RunnableCanvas" this "pause_0" #[])
+        let _ := (<- JR.call (<- JR.getField this "touchButtonFactory") "toggle_2" #[(<- JR.call this "isPaused_0" #[]), (<- JR.call (<- JR.callStatic "BasicArrayListUtil" "getInstance_0" #[]) "getImmutableInstance_0" #[])])
+        let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "tsUtil") "gc_0" #[])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_unPause_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "logUtil") "putF_3" #[(<- JR.getField (<- JR.getInherited this "AllBinaryGameCanvas" "commonStrings") "START"), this, (<- JR.getField (<- JR.getField this "gameStrings") "UNPAUSE")])
-    let _ := (<- JR.call this "closeMenu_0" #[])
-    let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "tsUtil") "gc_0" #[])
-    let _ := (<- JR.callSuper "RunnableCanvas" this "unPause_0" #[])
-    let _ := (<- JR.call (<- JR.getField this "touchButtonFactory") "toggle_2" #[(<- JR.call this "isPaused_0" #[]), (<- JR.call (<- JR.callStatic "BasicArrayListUtil" "getInstance_0" #[]) "getImmutableInstance_0" #[])])
-    let _ := (<- JR.call (<- JR.getField this "gameBehavior") "unPause_1" #[this])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "AllBinaryGameCanvas" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "logUtil") "putF_3" #[(<- JR.getField (<- JR.getInherited this "AllBinaryGameCanvas" "commonStrings") "START"), this, (<- JR.getField (<- JR.getField this "gameStrings") "UNPAUSE")])
+        let _ := (<- JR.call this "closeMenu_0" #[])
+        let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "tsUtil") "gc_0" #[])
+        let _ := (<- JR.callSuper "RunnableCanvas" this "unPause_0" #[])
+        let _ := (<- JR.call (<- JR.getField this "touchButtonFactory") "toggle_2" #[(<- JR.call this "isPaused_0" #[]), (<- JR.call (<- JR.callStatic "BasicArrayListUtil" "getInstance_0" #[]) "getImmutableInstance_0" #[])])
+        let _ := (<- JR.call (<- JR.getField this "gameBehavior") "unPause_1" #[this])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -337,6 +347,11 @@ def m_open_0 (this : JV) (jargs : Array JV) : JM JV := do
 def m_close_0 (this : JV) (jargs : Array JV) : JM JV := do
     let _ := (<- JR.call (<- JR.getField this "basicMotionGesturesHandler") "removeListener_1" #[(<- JR.getField this "menuInputProcessor")])
     let _ := (<- JR.call (<- JR.getField this "gameKeyEventHandler") "removeListener_1" #[(<- JR.getField this "menuInputProcessor")])
+    let mut l_popupMenuInputProcessor : JV := (<- JR.call this "getPopupMenuInputProcessor_0" #[])
+    if JR.truth (<- JR.ne l_popupMenuInputProcessor (<- JR.getField this "menuInputProcessor")) then
+        let _ := (<- JR.call (<- JR.getField this "basicMotionGesturesHandler") "removeListener_1" #[l_popupMenuInputProcessor])
+        let _ := (<- JR.call (<- JR.getField this "gameKeyEventHandler") "removeListener_1" #[l_popupMenuInputProcessor])
+        pure ()
     let _ := (<- JR.call (<- JR.getField this "primaryPlayerQueue") "clear_0" #[])
     let _ := (<- JR.call (<- JR.getField this "secondaryPlayerQueue") "clear_0" #[])
     pure JV.null
@@ -416,25 +431,30 @@ def m_mediaInit_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_initConfigurable_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_abeClientInformation : JV := (JR.arg jargs 0)
-    let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
-    let _ := (<- JR.call l_progressCanvas "addNormalPortion_2" #[(JV.int 50), (JV.str "Setting Configurables")])
-    let _ := (<- JR.call (<- JR.callStatic "GameInitializationUtil" "getInstance_0" #[]) "initGame_3" #[l_abeClientInformation, this, (<- JR.getField this "gameInitializationInterfaceFactoryInterface")])
-    let mut l_gameFeatureFactory : JV := (<- JR.callStatic "GameFeatureFactory" "getInstance_0" #[])
-    let mut l_changedGameFeatureListener : JV := (<- JR.callStatic "ChangedGameFeatureListener" "getInstance_0" #[])
-    if JR.truth (<- JR.call l_changedGameFeatureListener "isChangedFeature_1" #[(<- JR.getField l_gameFeatureFactory "SOUND")]) then
-        let mut l_features : JV := (<- JR.callStatic "Features" "getInstance_0" #[])
-        let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "logUtil") "putF_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(JV.str "Sound Changing To: ")]) "appendboolean_1" #[(<- JR.call l_features "isFeature_1" #[(<- JR.getField l_gameFeatureFactory "SOUND")])]) "toString_0" #[]), this, (JV.str "initConfigurable")])
-        let _ := (<- JR.call this "mediaInit_0" #[])
-        let _ := (<- JR.call l_changedGameFeatureListener "remove_1" #[(<- JR.getField l_gameFeatureFactory "SOUND")])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "AllBinaryGameCanvas" "lockObject")
+    try
+        let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
+        let _ := (<- JR.call l_progressCanvas "addNormalPortion_2" #[(JV.int 50), (JV.str "Setting Configurables")])
+        let _ := (<- JR.call (<- JR.callStatic "GameInitializationUtil" "getInstance_0" #[]) "initGame_3" #[l_abeClientInformation, this, (<- JR.getField this "gameInitializationInterfaceFactoryInterface")])
+        let mut l_gameFeatureFactory : JV := (<- JR.callStatic "GameFeatureFactory" "getInstance_0" #[])
+        let mut l_changedGameFeatureListener : JV := (<- JR.callStatic "ChangedGameFeatureListener" "getInstance_0" #[])
+        if JR.truth (<- JR.call l_changedGameFeatureListener "isChangedFeature_1" #[(<- JR.getField l_gameFeatureFactory "SOUND")]) then
+            let mut l_features : JV := (<- JR.callStatic "Features" "getInstance_0" #[])
+            let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "logUtil") "putF_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(JV.str "Sound Changing To: ")]) "appendboolean_1" #[(<- JR.call l_features "isFeature_1" #[(<- JR.getField l_gameFeatureFactory "SOUND")])]) "toString_0" #[]), this, (JV.str "initConfigurable")])
+            let _ := (<- JR.call this "mediaInit_0" #[])
+            let _ := (<- JR.call l_changedGameFeatureListener "remove_1" #[(<- JR.getField l_gameFeatureFactory "SOUND")])
+            pure ()
+        let mut l_sensorFeatureFactory : JV := (<- JR.callStatic "SensorFeatureFactory" "getInstance_0" #[])
+        if JR.truth (<- JR.cor (<- JR.cor (<- JR.call l_changedGameFeatureListener "isChangedFeature_1" #[(<- JR.getField l_sensorFeatureFactory "ORIENTATION_SENSORS")]) (do pure (<- JR.call l_changedGameFeatureListener "isChangedFeature_1" #[(<- JR.getField l_sensorFeatureFactory "NO_ORIENTATION")]))) (do pure (<- JR.call l_changedGameFeatureListener "isChangedFeature_1" #[(<- JR.getField l_sensorFeatureFactory "SIMULATED_ORIENTATION_SENSORS")]))) then
+            let _ := (<- JR.call l_changedGameFeatureListener "remove_1" #[(<- JR.getField l_sensorFeatureFactory "NO_ORIENTATION")])
+            let _ := (<- JR.call l_changedGameFeatureListener "remove_1" #[(<- JR.getField l_sensorFeatureFactory "ORIENTATION_SENSORS")])
+            let _ := (<- JR.call l_changedGameFeatureListener "remove_1" #[(<- JR.getField l_sensorFeatureFactory "SIMULATED_ORIENTATION_SENSORS")])
+            pure ()
+        let mut l_resourceLoadingLevelFactory : JV := (<- JR.callStatic "ResourceLoadingLevelFactory" "getInstance_0" #[])
+        let _ := (<- JR.call this "loadResourceLoadingLevel_1" #[(<- JR.getField l_resourceLoadingLevelFactory "LOAD_GAME")])
         pure ()
-    let mut l_sensorFeatureFactory : JV := (<- JR.callStatic "SensorFeatureFactory" "getInstance_0" #[])
-    if JR.truth (<- JR.cor (<- JR.cor (<- JR.call l_changedGameFeatureListener "isChangedFeature_1" #[(<- JR.getField l_sensorFeatureFactory "ORIENTATION_SENSORS")]) (do pure (<- JR.call l_changedGameFeatureListener "isChangedFeature_1" #[(<- JR.getField l_sensorFeatureFactory "NO_ORIENTATION")]))) (do pure (<- JR.call l_changedGameFeatureListener "isChangedFeature_1" #[(<- JR.getField l_sensorFeatureFactory "SIMULATED_ORIENTATION_SENSORS")]))) then
-        let _ := (<- JR.call l_changedGameFeatureListener "remove_1" #[(<- JR.getField l_sensorFeatureFactory "NO_ORIENTATION")])
-        let _ := (<- JR.call l_changedGameFeatureListener "remove_1" #[(<- JR.getField l_sensorFeatureFactory "ORIENTATION_SENSORS")])
-        let _ := (<- JR.call l_changedGameFeatureListener "remove_1" #[(<- JR.getField l_sensorFeatureFactory "SIMULATED_ORIENTATION_SENSORS")])
-        pure ()
-    let mut l_resourceLoadingLevelFactory : JV := (<- JR.callStatic "ResourceLoadingLevelFactory" "getInstance_0" #[])
-    let _ := (<- JR.call this "loadResourceLoadingLevel_1" #[(<- JR.getField l_resourceLoadingLevelFactory "LOAD_GAME")])
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -589,12 +609,22 @@ def m_setLayerManager_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_isGameOver_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.getField this "gameOver")
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "AllBinaryGameCanvas" "lockObject")
+    try
+        return (<- JR.getField this "gameOver")
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_setGameOver_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameOver : JV := (JR.arg jargs 0)
-    JR.setField this "gameOver" l_gameOver
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "AllBinaryGameCanvas" "lockObject")
+    try
+        JR.setField this "gameOver" l_gameOver
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -982,9 +1012,12 @@ def m_processGame_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_notifyDonePainting_0 (this : JV) (jargs : Array JV) : JM JV := do
-    if true then
-        let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "threadObjectUtil") "notifyObject_1" #[this])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "AllBinaryGameCanvas" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getInherited this "AllBinaryGameCanvas" "threadObjectUtil") "notifyObject_1" #[(<- JR.getInherited this "AllBinaryGameCanvas" "lockObject")])
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

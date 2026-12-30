@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_BasicPlayer
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "Object" #[])
     JR.setField this "commonStrings" (<- JR.callStatic "CommonStrings" "getInstance_0" #[])
     JR.setField this "listenersList" (<- JR.new "BasicArrayListD" #[])
     pure JV.null
@@ -36,9 +37,14 @@ def m_close_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_addPlayerListener_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_playerListener : JV := (JR.arg jargs 0)
-    if JR.truth (JR.not (<- JR.call (<- JR.getField this "listenersList") "contains_1" #[l_playerListener])) then
-        let _ := (<- JR.call (<- JR.getField this "listenersList") "add_1" #[l_playerListener])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        if JR.truth (JR.not (<- JR.call (<- JR.getField this "listenersList") "contains_1" #[l_playerListener])) then
+            let _ := (<- JR.call (<- JR.getField this "listenersList") "add_1" #[l_playerListener])
+            pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -54,7 +60,12 @@ def m_getState_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_setState_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_state : JV := (JR.asI (JR.arg jargs 0))
-    JR.setField this "stateP" (JR.asI l_state)
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        JR.setField this "stateP" (JR.asI l_state)
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -80,7 +91,12 @@ def m_realize_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_setLoopCount_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_count : JV := (JR.asI (JR.arg jargs 0))
-    JR.setField this "loopCountP" (JR.asI l_count)
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        JR.setField this "loopCountP" (JR.asI l_count)
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -90,16 +106,31 @@ def m_getLoopCount_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_setMediaTime_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_now : JV := (JR.asJ (JR.arg jargs 0))
-    return (JR.asJ (JV.long 0))
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        return (JR.asJ (JV.long 0))
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_start_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call this "setState_1" #[(<- JR.getStatic "Player" "STARTED")])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let _ := (<- JR.call this "setState_1" #[(<- JR.getStatic "Player" "STARTED")])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_stop_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call this "setState_1" #[(<- JR.getStatic "Player" "PREFETCHED")])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let _ := (<- JR.call this "setState_1" #[(<- JR.getStatic "Player" "PREFETCHED")])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -122,7 +153,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #["Player", "Controllable2"],
     isInterface := false,
-    fields := #[("commonStrings", JV.null), ("listenersList", JV.null), ("stateP", (JV.int 0)), ("loopCountP", (JV.int 0))],
+    fields := #[("lockObject", JV.null), ("commonStrings", JV.null), ("listenersList", JV.null), ("stateP", (JV.int 0)), ("loopCountP", (JV.int 0))],
     statics := #[("CONTROL_TYPE", (JV.str "ToneControl"))],
     methods := #[
         ("getContentType_0", #[], false, m_getContentType_0), 

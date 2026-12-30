@@ -18,58 +18,73 @@ def jclinit : JM JV := do
 
 def m_onPressGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "lockObject")
     try
-        let _ := (<- JR.callSuper "CommandFormInputProcessor" this "onPressGameKeyEvent_1" #[l_gameKeyEvent])
-        if JR.truth (<- JR.call (<- JR.getField this "timeHelper") "isTimeTNT_0" #[]) then
-            let _ := (<- JR.callInherited this "ImmediateCommandFormInputProcessor" "processInputList_0" #[])
-            let _ := (<- JR.call (<- JR.getField (<- JR.getField this "gameCommandCanvas") "repaintBehavior") "onChangeRepaint_1" #[(<- JR.callInherited this "ImmediateCommandFormInputProcessor" "getCanvas_0" #[])])
+        try
+            let _ := (<- JR.callSuper "CommandFormInputProcessor" this "onPressGameKeyEvent_1" #[l_gameKeyEvent])
+            if JR.truth (<- JR.call (<- JR.getField this "timeHelper") "isTimeTNT_0" #[]) then
+                let _ := (<- JR.callInherited this "ImmediateCommandFormInputProcessor" "processInputList_0" #[])
+                let _ := (<- JR.call (<- JR.getField (<- JR.getField this "gameCommandCanvas") "repaintBehavior") "onChangeRepaint_1" #[(<- JR.callInherited this "ImmediateCommandFormInputProcessor" "getCanvas_0" #[])])
+                pure ()
             pure ()
+        catch jex0 =>
+            if (<- JR.isInstanceOfAny jex0 #["Exception"]) then
+                let mut l_e : JV := jex0
+                let _ := (<- JR.call (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "gameInputStrings") "ON_PRESS_GAME_KEY"), l_e])
+                pure ()
+            else
+                throw jex0
         pure ()
-    catch jex0 =>
-        if (<- JR.isInstanceOfAny jex0 #["Exception"]) then
-            let mut l_e : JV := jex0
-            let _ := (<- JR.call (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "gameInputStrings") "ON_PRESS_GAME_KEY"), l_e])
-            pure ()
-        else
-            throw jex0
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onDownGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "lockObject")
     try
-        let _ := (<- JR.callSuper "CommandFormInputProcessor" this "onDownGameKeyEvent_1" #[l_gameKeyEvent])
-        if JR.truth (<- JR.call (<- JR.getField this "timeHelper") "isTimeTNT_0" #[]) then
-            let _ := (<- JR.callInherited this "ImmediateCommandFormInputProcessor" "processInputList_0" #[])
-            let _ := (<- JR.call (<- JR.getField (<- JR.getField this "gameCommandCanvas") "repaintBehavior") "onChangeRepaint_1" #[(<- JR.callInherited this "ImmediateCommandFormInputProcessor" "getCanvas_0" #[])])
+        try
+            let _ := (<- JR.callSuper "CommandFormInputProcessor" this "onDownGameKeyEvent_1" #[l_gameKeyEvent])
+            if JR.truth (<- JR.call (<- JR.getField this "timeHelper") "isTimeTNT_0" #[]) then
+                let _ := (<- JR.callInherited this "ImmediateCommandFormInputProcessor" "processInputList_0" #[])
+                let _ := (<- JR.call (<- JR.getField (<- JR.getField this "gameCommandCanvas") "repaintBehavior") "onChangeRepaint_1" #[(<- JR.callInherited this "ImmediateCommandFormInputProcessor" "getCanvas_0" #[])])
+                pure ()
             pure ()
+        catch jex1 =>
+            if (<- JR.isInstanceOfAny jex1 #["Exception"]) then
+                let mut l_e : JV := jex1
+                let _ := (<- JR.call (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "gameInputStrings") "ON_DOWN_GAME_KEY"), l_e])
+                pure ()
+            else
+                throw jex1
         pure ()
-    catch jex1 =>
-        if (<- JR.isInstanceOfAny jex1 #["Exception"]) then
-            let mut l_e : JV := jex1
-            let _ := (<- JR.call (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "gameInputStrings") "ON_DOWN_GAME_KEY"), l_e])
-            pure ()
-        else
-            throw jex1
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onUpGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "lockObject")
     try
-        let _ := (<- JR.callSuper "CommandFormInputProcessor" this "onUpGameKeyEvent_1" #[l_gameKeyEvent])
-        if JR.truth (<- JR.call (<- JR.getField this "timeHelper") "isTimeTNT_0" #[]) then
-            let _ := (<- JR.callInherited this "ImmediateCommandFormInputProcessor" "processInputList_0" #[])
-            let _ := (<- JR.call (<- JR.getField (<- JR.getField this "gameCommandCanvas") "repaintBehavior") "onChangeRepaint_1" #[(<- JR.callInherited this "ImmediateCommandFormInputProcessor" "getCanvas_0" #[])])
+        try
+            let _ := (<- JR.callSuper "CommandFormInputProcessor" this "onUpGameKeyEvent_1" #[l_gameKeyEvent])
+            if JR.truth (<- JR.call (<- JR.getField this "timeHelper") "isTimeTNT_0" #[]) then
+                let _ := (<- JR.callInherited this "ImmediateCommandFormInputProcessor" "processInputList_0" #[])
+                let _ := (<- JR.call (<- JR.getField (<- JR.getField this "gameCommandCanvas") "repaintBehavior") "onChangeRepaint_1" #[(<- JR.callInherited this "ImmediateCommandFormInputProcessor" "getCanvas_0" #[])])
+                pure ()
             pure ()
+        catch jex2 =>
+            if (<- JR.isInstanceOfAny jex2 #["Exception"]) then
+                let mut l_e : JV := jex2
+                let _ := (<- JR.call (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "gameInputStrings") "ON_UP_GAME_KEY"), l_e])
+                pure ()
+            else
+                throw jex2
         pure ()
-    catch jex2 =>
-        if (<- JR.isInstanceOfAny jex2 #["Exception"]) then
-            let mut l_e : JV := jex2
-            let _ := (<- JR.call (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getInherited this "ImmediateCommandFormInputProcessor" "gameInputStrings") "ON_UP_GAME_KEY"), l_e])
-            pure ()
-        else
-            throw jex2
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

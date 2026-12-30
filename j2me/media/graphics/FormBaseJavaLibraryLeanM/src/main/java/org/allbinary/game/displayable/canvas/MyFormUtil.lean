@@ -29,7 +29,7 @@ def m_updateMeasurement_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_displayInfo : JV := (<- JR.callStatic "DisplayInfoSingleton" "getInstance_0" #[])
     let mut l_features : JV := (<- JR.callStatic "Features" "getInstance_0" #[])
     let mut l_isOpenGL : JV := (<- JR.call l_features "isDefault_1" #[(<- JR.getField (<- JR.callStatic "OpenGLFeatureFactory" "getInstance_0" #[]) "OPENGL")])
-    let mut l_TOTAL_CHAR_WIDTH : JV := (JR.asI (<- JR.cond (<- JR.cand (<- JR.call (<- JR.callStatic "SWTJOGLProcessor" "getInstance_0" #[]) "isJOGL_0" #[]) (do pure l_isOpenGL)) (do pure (JV.int 2)) (do pure (JV.int 3))))
+    let mut l_TOTAL_CHAR_WIDTH : JV := (JR.asI (<- JR.cond (<- JR.cor ((<- JR.cand (<- JR.call (<- JR.callStatic "SWTJOGLProcessor" "getInstance_0" #[]) "isJOGL_0" #[]) (do pure l_isOpenGL))) (do pure (<- JR.call (<- JR.callStatic "MyFontProcessor" "getInstance_0" #[]) "isFontLoaded_0" #[]))) (do pure (JV.int 2)) (do pure (JV.int 3))))
     let mut l_width : JV := (JR.asI (<- JR.callStatic "MyFontProcessor" "defaultStringWidth_2" #[l_font, l_TOTAL_CHAR_WIDTH]))
     let mut l_pointFactory : JV := (<- JR.callStatic "PointFactory" "getInstance_0" #[])
     if JR.truth (<- JR.lt (<- JR.call l_displayInfo "getLastHeight_0" #[]) (JV.int 320)) then

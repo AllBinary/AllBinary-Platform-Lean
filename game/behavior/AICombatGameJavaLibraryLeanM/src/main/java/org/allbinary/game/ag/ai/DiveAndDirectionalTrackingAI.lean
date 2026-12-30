@@ -236,6 +236,7 @@ def m_onDestroyed_1 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (<- JR.eq (<- JR.callInherited this "DiveAndDirectionalTrackingAI" "getOwnerLayerInterface_0" #[]) (<- JR.call l_destroyedEvent "getLayerInterface_0" #[])) then
         let _ := (<- JR.call (<- JR.callStatic "TrackingEventHandler" "getInstance_0" #[]) "removeListener_1" #[this])
         let _ := (<- JR.call (<- JR.callStatic "DestroyedEventHandler" "getInstance_0" #[]) "removeListener_1" #[this])
+        let _ := (<- JR.call (<- JR.getField this "list") "clear_0" #[])
         pure ()
     pure JV.null
 

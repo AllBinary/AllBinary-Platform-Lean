@@ -84,11 +84,14 @@ def m_appendAt_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_remove_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layerInterface : JV := (JR.arg jargs 0)
-    if true then
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "anyType")
+    try
         let _ := (<- JR.call (<- JR.getField this "layerManagerLogging") "remove_1" #[l_layerInterface])
         let mut l_result : JV := (<- JR.call (<- JR.getField this "list") "remove_1" #[l_layerInterface])
         let _ := (<- JR.call (<- JR.getField this "layerManagerLogging") "removeResult_3" #[this, l_layerInterface, l_result])
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -102,12 +105,15 @@ def m_getSize_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_cleanup_0 (this : JV) (jargs : Array JV) : JM JV := do
-    if true then
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "anyType")
+    try
         let _ := (<- JR.call (<- JR.getField this "list") "clear_0" #[])
         let _ := (<- JR.call (<- JR.getField this "layerManagerLogging") "clear_0" #[])
         let _ := (<- JR.call (<- JR.getField this "tsUtil") "gc_0" #[])
         let _ := (<- JR.call (<- JR.getField this "tsUtil") "gc_0" #[])
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -115,7 +121,8 @@ def m_paint_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_g : JV := (JR.arg jargs 0)
     let mut l_x : JV := (JR.asI (JR.arg jargs 1))
     let mut l_y : JV := (JR.asI (JR.arg jargs 2))
-    if true then
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "anyType")
+    try
         let mut l_comp : JV := JV.null
         if true then
             let mut l_index : JV := (JR.asI (<- JR.call (<- JR.getField this "list") "size_0" #[]))
@@ -131,6 +138,8 @@ def m_paint_3 (this : JV) (jargs : Array JV) : JM JV := do
                 pure ()
             pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_AllBinaryLayerManager
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "layerManagerEventHandler" (<- JR.callStatic "LayerManagerEventHandler" "getInstance_0" #[])
     JR.setField this "createLayerManagerEvent" (<- JR.new "LayerManagerEvent" #[this, (<- JR.getField (<- JR.getField this "layerManagerEventHandler") "CREATE")])
     JR.setField this "deleteLayerManagerEvent" (<- JR.new "LayerManagerEvent" #[this, (<- JR.getField (<- JR.getField this "layerManagerEventHandler") "DELETE")])
@@ -84,21 +85,26 @@ def m_appendProcessors_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_remove_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layerInterface : JV := (JR.arg jargs 0)
-    let _ := (<- JR.call (<- JR.getField this "deleteLayerManagerEvent") "setLayerInterface_1" #[l_layerInterface])
-    let _ := (<- JR.call (<- JR.getField this "layerManagerEventHandler") "fireDeleteEvent_1" #[(<- JR.getField this "deleteLayerManagerEvent")])
-    let mut l_layerProcessorInterface : JV := JV.null
-    if true then
-        let mut l_index : JV := (JR.asI (<- JR.alen (<- JR.getField this "basicLayerProcessorArray")))
-        repeat
-            let jtemp4 : JV := (JR.dec l_index)
-            l_index := jtemp4
-            
-            if !(JR.truth (<- JR.ge jtemp4 (JV.int 0))) then break
-            l_layerProcessorInterface := (<- JR.aget (<- JR.getField this "basicLayerProcessorArray") l_index)
-            let _ := (<- JR.call (<- JR.call l_layerProcessorInterface "getLayerManager_0" #[]) "remove_1" #[l_layerInterface])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "deleteLayerManagerEvent") "setLayerInterface_1" #[l_layerInterface])
+        let _ := (<- JR.call (<- JR.getField this "layerManagerEventHandler") "fireDeleteEvent_1" #[(<- JR.getField this "deleteLayerManagerEvent")])
+        let mut l_layerProcessorInterface : JV := JV.null
+        if true then
+            let mut l_index : JV := (JR.asI (<- JR.alen (<- JR.getField this "basicLayerProcessorArray")))
+            repeat
+                let jtemp4 : JV := (JR.dec l_index)
+                l_index := jtemp4
+                
+                if !(JR.truth (<- JR.ge jtemp4 (JV.int 0))) then break
+                l_layerProcessorInterface := (<- JR.aget (<- JR.getField this "basicLayerProcessorArray") l_index)
+                let _ := (<- JR.call (<- JR.call l_layerProcessorInterface "getLayerManager_0" #[]) "remove_1" #[l_layerInterface])
+                pure ()
             pure ()
+        let _ := (<- JR.callSuper "LayerManager" this "remove_1" #[l_layerInterface])
         pure ()
-    let _ := (<- JR.callSuper "LayerManager" this "remove_1" #[l_layerInterface])
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -144,7 +150,7 @@ initialize JR.registerClass {
     super := "LayerManager",
     interfaces := #[],
     isInterface := false,
-    fields := #[("layerManagerEventHandler", JV.null), ("createLayerManagerEvent", JV.null), ("deleteLayerManagerEvent", JV.null), ("basicLayerProcessorArray", JV.null)],
+    fields := #[("lockObject", JV.null), ("layerManagerEventHandler", JV.null), ("createLayerManagerEvent", JV.null), ("deleteLayerManagerEvent", JV.null), ("basicLayerProcessorArray", JV.null)],
     statics := #[],
     methods := #[
         ("getLayerProcessorArray_0", #[], false, m_getLayerProcessorArray_0), 

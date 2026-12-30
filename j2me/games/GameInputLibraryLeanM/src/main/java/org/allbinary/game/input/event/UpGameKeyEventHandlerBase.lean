@@ -39,8 +39,13 @@ def m_removeListenerSingleThreaded_1 (this : JV) (jargs : Array JV) : JM JV := d
 
 def m_removeListener_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_eventListenerInterface : JV := (JR.arg jargs 0)
-    let _ := (<- JR.call (<- JR.getField this "list") "remove_1" #[l_eventListenerInterface])
-    let _ := (<- JR.callSuper "BasicEventHandler" this "removeListener_1" #[l_eventListenerInterface])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "UpGameKeyEventHandlerBase" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "list") "remove_1" #[l_eventListenerInterface])
+        let _ := (<- JR.callSuper "BasicEventHandler" this "removeListener_1" #[l_eventListenerInterface])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_BaseCircularPool
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "Object" #[])
     JR.setField this "circularIndexUtil" (<- JR.getStatic "CircularIndexUtil" "NULL_CIRCULAR_INDEX_UTIL")
     JR.setField this "OBJECT_ARRAY" (<- JR.getField (<- JR.callStatic "NullUtil" "getInstance_0" #[]) "NULL_OBJECT_ARRAY")
     pure JV.null
@@ -18,9 +19,14 @@ def jclinit : JM JV := do
 
 
 def m_getNextInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let mut l_anyType : JV := (<- JR.aget (<- JR.getField this "OBJECT_ARRAY") (<- JR.call (<- JR.getField this "circularIndexUtil") "getIndex_0" #[]))
-    let _ := (<- JR.call (<- JR.getField this "circularIndexUtil") "next_0" #[])
-    return l_anyType
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let mut l_anyType : JV := (<- JR.aget (<- JR.getField this "OBJECT_ARRAY") (<- JR.call (<- JR.getField this "circularIndexUtil") "getIndex_0" #[]))
+        let _ := (<- JR.call (<- JR.getField this "circularIndexUtil") "next_0" #[])
+        return l_anyType
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_init_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -54,7 +60,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("circularIndexUtil", JV.null), ("OBJECT_ARRAY", JV.null)],
+    fields := #[("lockObject", JV.null), ("circularIndexUtil", JV.null), ("OBJECT_ARRAY", JV.null)],
     statics := #[],
     methods := #[
         ("getNextInstance_0", #[], false, m_getNextInstance_0), 

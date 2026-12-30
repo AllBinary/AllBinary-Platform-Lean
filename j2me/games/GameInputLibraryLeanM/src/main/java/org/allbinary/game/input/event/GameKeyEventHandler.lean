@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_GameKeyEventHandler
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "logUtil" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
     JR.setField this "commonStrings" (<- JR.callStatic "CommonStrings" "getInstance_0" #[])
     JR.setField this "pressGameKeyEventHandler" (<- JR.callStatic "PressGameKeyEventHandler" "getInstance_0" #[])
@@ -26,9 +27,14 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_removeAllListeners_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.getField this "pressGameKeyEventHandler") "removeAllListeners_0" #[])
-    let _ := (<- JR.call (<- JR.getField this "upGameKeyEventHandler") "removeAllListeners_0" #[])
-    let _ := (<- JR.call (<- JR.getField this "downGameKeyEventHandler") "removeAllListeners_0" #[])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "pressGameKeyEventHandler") "removeAllListeners_0" #[])
+        let _ := (<- JR.call (<- JR.getField this "upGameKeyEventHandler") "removeAllListeners_0" #[])
+        let _ := (<- JR.call (<- JR.getField this "downGameKeyEventHandler") "removeAllListeners_0" #[])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -71,7 +77,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("pressGameKeyEventHandler", JV.null), ("upGameKeyEventHandler", JV.null), ("downGameKeyEventHandler", JV.null)],
+    fields := #[("lockObject", JV.null), ("logUtil", JV.null), ("commonStrings", JV.null), ("pressGameKeyEventHandler", JV.null), ("upGameKeyEventHandler", JV.null), ("downGameKeyEventHandler", JV.null)],
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 

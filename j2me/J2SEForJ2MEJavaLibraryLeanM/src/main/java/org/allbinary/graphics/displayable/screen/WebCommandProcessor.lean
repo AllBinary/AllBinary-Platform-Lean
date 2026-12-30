@@ -28,7 +28,7 @@ def m_process_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_command : JV := (JR.arg jargs 1)
     let mut l_canvas : JV := (JR.arg jargs 2)
     try
-        if JR.truth (<- JR.cand (<- JR.callStatic "Desktop" "isDesktopSupported_0" #[]) (do pure (<- JR.call (<- JR.callStatic "Desktop" "getDesktop_0" #[]) "isSupported_1" #[(<- JR.getField (<- JR.getStatic "Desktop" "Action") "BROWSE")]))) then
+        if JR.truth (<- JR.cand (<- JR.callStatic "Desktop" "isDesktopSupported_0" #[]) (do pure (<- JR.call (<- JR.callStatic "Desktop" "getDesktop_0" #[]) "isSupported_1" #[(<- JR.getStatic "Desktop_Action" "BROWSE")]))) then
             let _ := (<- JR.call (<- JR.callStatic "Desktop" "getDesktop_0" #[]) "browse_1" #[(<- JR.new "URI" #[(<- JR.call (<- JR.getField this "list") "removeAt_1" #[(JV.int 0)])])])
             pure ()
         pure ()

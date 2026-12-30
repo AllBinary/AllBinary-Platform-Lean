@@ -30,18 +30,22 @@ def m_updateMeasurement_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_font : JV := (<- JR.call l_graphics "getFont_0" #[])
     JR.setField this "charHeight" (JR.asI (<- JR.call l_font "getHeight_0" #[]))
     JR.setField this "offsetY" (JR.asI (JV.int 0))
-    if JR.truth (<- JR.callStatic "J2MEUtil" "isHTML_0" #[]) then
-        JR.setField this "charHeight" (JR.castLike (<- JR.getField this "charHeight") (<- JR.add (<- JR.getField this "charHeight") (JV.int 1)))
+    let mut l_isExact : JV := (JR.not (<- JR.callStatic "TextAnimation" "isFontTextureOffset_0" #[]))
+    if JR.truth l_isExact then
         pure ()
     else
-        if JR.truth (<- JR.call l_openGLFeatureUtil "isAnyThreed_0" #[]) then
-            JR.setField this "charHeight" (JR.castLike (<- JR.getField this "charHeight") (<- JR.add (<- JR.getField this "charHeight") (JV.int 2)))
-            if JR.truth (<- JR.callStatic "AndroidUtil" "isAndroid_0" #[]) then
-                pure ()
-            else
-                JR.setField this "offsetY" (JR.asI (<- JR.add (JV.int 2) ((<- JR.div (<- JR.mul (<- JR.getField this "charHeight") (JV.int 2)) (JV.int 3)))))
-                pure ()
+        if JR.truth (<- JR.callStatic "J2MEUtil" "isHTML_0" #[]) then
+            JR.setField this "charHeight" (JR.castLike (<- JR.getField this "charHeight") (<- JR.add (<- JR.getField this "charHeight") (JV.int 1)))
             pure ()
+        else
+            if JR.truth (<- JR.call l_openGLFeatureUtil "isAnyThreed_0" #[]) then
+                JR.setField this "charHeight" (JR.castLike (<- JR.getField this "charHeight") (<- JR.add (<- JR.getField this "charHeight") (JV.int 2)))
+                if JR.truth (<- JR.callStatic "AndroidUtil" "isAndroid_0" #[]) then
+                    pure ()
+                else
+                    JR.setField this "offsetY" (JR.asI (<- JR.add (JV.int 2) ((<- JR.div (<- JR.mul (<- JR.getField this "charHeight") (JV.int 2)) (JV.int 3)))))
+                    pure ()
+                pure ()
     let mut l_size : JV := (JR.asI (<- JR.call l_string "length_0" #[]))
     let mut l_aChar : JV := (JR.asC (JV.char 0))
     let mut l_offsetXArray : JV := (<- JR.newArray "I" 1 #[l_size])
@@ -50,9 +54,13 @@ def m_updateMeasurement_2 (this : JV) (jargs : Array JV) : JM JV := do
         repeat
             if !(JR.truth (<- JR.ge l_index (JV.int 0))) then break
             l_aChar := (JR.asC (<- JR.call l_string "charAt_1" #[l_index]))
-            if JR.truth (<- JR.call l_openGLFeatureUtil "isAnyThreed_0" #[]) then
-                JR.aset l_offsetXArray l_index (JR.asI (<- JR.div (<- JR.call l_font "charWidth_1" #[l_aChar]) (JV.int 2)))
+            if JR.truth l_isExact then
+                JR.aset l_offsetXArray l_index (JR.asI (JR.neg ((<- JR.shr (<- JR.call l_font "charWidth_1" #[l_aChar]) (JV.int 1)))))
                 pure ()
+            else
+                if JR.truth (<- JR.call l_openGLFeatureUtil "isAnyThreed_0" #[]) then
+                    JR.aset l_offsetXArray l_index (JR.asI (<- JR.div (<- JR.call l_font "charWidth_1" #[l_aChar]) (JV.int 2)))
+                    pure ()
             l_index := (JR.dec l_index)
             pure ()
         pure ()

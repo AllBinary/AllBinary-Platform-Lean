@@ -11,7 +11,7 @@ namespace jclass_PCKeyFactory
 def jfields (this : JV) : JM JV := do
     JR.setField this "keyEventWrapper" (<- JR.callStatic "ABKeyEventWrapper" "getInstance_0" #[])
     JR.setField this "UNKNOWN" (<- JR.new "PCGameKey" #[(<- JR.getField (<- JR.getField this "keyEventWrapper") "VK_UNDEFINED"), (JV.str "UNKNOWN")])
-    JR.setField this "ENTER" (<- JR.new "PCGameKey" #[(JV.int 5), (JV.str "Enter")])
+    JR.setField this "ENTER" (<- JR.new "PCGameKey" #[(<- JR.getField (<- JR.getField this "keyEventWrapper") "VK_ENTER"), (JV.str "Enter")])
     JR.setField this "_A" (<- JR.new "PCGameKey" #[(<- JR.getField (<- JR.getField this "keyEventWrapper") "VK_A"), (JV.str "A")])
     JR.setField this "_B" (<- JR.new "PCGameKey" #[(<- JR.getField (<- JR.getField this "keyEventWrapper") "VK_B"), (JV.str "B")])
     JR.setField this "_C" (<- JR.new "PCGameKey" #[(<- JR.getField (<- JR.getField this "keyEventWrapper") "VK_C"), (JV.str "C")])

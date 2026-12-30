@@ -12,6 +12,7 @@ def jfields (this : JV) : JM JV := do
     pure JV.null
 
 def jclinit : JM JV := do
+    JR.setStatic "AllBinaryMediaManager" "CLASS_LOCK_OBJECT" (<- JR.new "SynchObject" #[])
     pure JV.null
 
 
@@ -48,7 +49,7 @@ def m_shutdown_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_createPlayer_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_resource : JV := (JR.arg jargs 0)
-    if JR.truth (<- JR.call l_resource "startsWith_1" #[(<- JR.getStatic "Manager" "TONE_DEVICE_LOCATOR")]) then
+    if JR.truth (<- JR.cand (<- JR.cand (<- JR.ne l_resource JV.null) (do pure (<- JR.ne (<- JR.getStatic "Manager" "TONE_DEVICE_LOCATOR") JV.null))) (do pure (<- JR.call l_resource "startsWith_1" #[(<- JR.getStatic "Manager" "TONE_DEVICE_LOCATOR")]))) then
         return (<- JR.callStatic "AllBinaryMediaManager" "createPlayerFromInputStream_2" #[(<- JR.new "ByteArrayInputStream" #[(<- JR.getField (<- JR.callStatic "NullUtil" "getInstance_0" #[]) "NULL_BYTE_ARRAY")]), (<- JR.call (<- JR.getField (<- JR.callStatic "AudioContentTypeDataFactory" "getInstance_0" #[]) "MIME_AUDIO_TONE") "getName_0" #[])])
     else
         if JR.truth (<- JR.call (<- JR.callStatic "Features" "getInstance_0" #[]) "isFeature_1" #[(<- JR.getField (<- JR.callStatic "GameFeatureFactory" "getInstance_0" #[]) "SOUND")]) then
@@ -81,7 +82,12 @@ def m_playTone_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_frequency : JV := (JR.asI (JR.arg jargs 0))
     let mut l_time : JV := (JR.asI (JR.arg jargs 1))
     let mut l_volume : JV := (JR.asI (JR.arg jargs 2))
-    throw (<- JR.new "MediaException" #[(JV.str "No Impl")])
+    let jmonitor <- JR.enterMonitor (<- JR.getStatic "AllBinaryMediaManager" "CLASS_LOCK_OBJECT")
+    try
+        throw (<- JR.new "MediaException" #[(JV.str "No Impl")])
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_isInitialized_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -100,7 +106,7 @@ initialize JR.registerClass {
     interfaces := #[],
     isInterface := false,
     fields := #[],
-    statics := #[("THIS", (JV.str "AllBinaryMediaManagerPC")), ("CREATE_PLAYER", (JV.str "createPlayer"))],
+    statics := #[("CLASS_LOCK_OBJECT", JV.null), ("THIS", (JV.str "AllBinaryMediaManagerPC")), ("CREATE_PLAYER", (JV.str "createPlayer"))],
     methods := #[
         ("isMuted_0", #[], true, m_isMuted_0), 
         ("setMuted_1", #["boolean"], true, m_setMuted_1), 

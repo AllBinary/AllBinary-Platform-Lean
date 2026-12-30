@@ -12,7 +12,7 @@ def jfields (this : JV) : JM JV := do
     pure JV.null
 
 def jclinit : JM JV := do
-    JR.setStatic "NullAudioFormat" "NULL_AUDIO_FORMAT" (<- JR.new "AudioFormat" #[(<- JR.getField (<- JR.getStatic "AudioFormat" "Encoding") "PCM_UNSIGNED"), (JV.float 0.0), (JV.int 0), (JV.int 0), (JV.int 0), (JV.float 0.0), (JV.bool false)])
+    JR.setStatic "NullAudioFormat" "NULL_AUDIO_FORMAT" (<- JR.new "AudioFormat" #[(<- JR.getStatic "AudioFormat_Encoding" "PCM_UNSIGNED"), (JV.float 0.0), (JV.int 0), (JV.int 0), (JV.int 0), (JV.float 0.0), (JV.bool false)])
     pure JV.null
 
 

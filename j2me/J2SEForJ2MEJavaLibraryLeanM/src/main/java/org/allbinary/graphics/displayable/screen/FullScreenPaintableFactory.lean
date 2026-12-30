@@ -9,7 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_FullScreenPaintableFactory
 
 def jfields (this : JV) : JM JV := do
-    JR.setField this "paintable" (<- JR.callStatic "NullPaintable" "getInstance_0" #[])
+    JR.setField this "paintable" (<- JR.callStatic "FullScreenPaintable" "getInstance_0" #[])
     pure JV.null
 
 def jclinit : JM JV := do

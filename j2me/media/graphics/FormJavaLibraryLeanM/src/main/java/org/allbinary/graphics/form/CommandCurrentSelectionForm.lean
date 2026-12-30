@@ -9,12 +9,35 @@ set_option maxRecDepth 20000
 namespace jclass_CommandCurrentSelectionForm
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "commandFormColors" (<- JR.callStatic "CommandFormColors" "getInstance_0" #[])
     JR.setField this "selectedAnimationArray" (<- JR.newArray "L" 1 #[(JV.int 16)])
     JR.setField this "unSelectedAnimationArray" (<- JR.newArray "L" 1 #[(JV.int 16)])
     pure JV.null
 
 def jclinit : JM JV := do
     pure JV.null
+
+
+def m_centeredLeft_1 (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_width : JV := (JR.asI (JR.arg jargs 0))
+    return (JR.asI (<- JR.div ((<- JR.sub (<- JR.call (<- JR.getInherited this "CommandCurrentSelectionForm" "rectangle") "getMaxX_0" #[]) l_width)) (JV.int 2)))
+
+
+def m_getXVerticalForm_4 (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_index : JV := (JR.asI (JR.arg jargs 0))
+    let mut l_item : JV := (JR.arg jargs 1)
+    let mut l_dx : JV := (JR.asI (JR.arg jargs 2))
+    let mut l_dy : JV := (JR.asI (JR.arg jargs 3))
+    let mut l_buttonWidth : JV := (JR.asI (<- JR.sub (<- JR.add (<- JR.call l_item "getMinimumWidth_0" #[]) (<- JR.getInherited this "CommandCurrentSelectionForm" "border")) (<- JR.getStatic "CommandCurrentSelectionForm" "BUTTON_GAP")))
+    return (JR.asI (<- JR.add (<- JR.add (<- JR.sub (<- JR.call this "centeredLeft_1" #[l_buttonWidth]) l_dx) (<- JR.getInherited this "CommandCurrentSelectionForm" "halfBorder")) (<- JR.getStatic "CommandCurrentSelectionForm" "BUTTON_GAP")))
+
+
+def m_getSelectedIndexForPointVerticalDx_4 (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_index : JV := (JR.asI (JR.arg jargs 0))
+    let mut l_item : JV := (JR.arg jargs 1)
+    let mut l_dx : JV := (JR.asI (JR.arg jargs 2))
+    let mut l_dy : JV := (JR.asI (JR.arg jargs 3))
+    return (JR.asI (<- JR.call this "centeredLeft_1" #[(<- JR.add (<- JR.call l_item "getMinimumWidth_0" #[]) (<- JR.getInherited this "CommandCurrentSelectionForm" "border"))]))
 
 
 def m_updateMeasurement_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -72,7 +95,7 @@ def m_addAt_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_selectedButtonColor : JV := (<- JR.getField l_basicColorFactory "TRANSPARENT_RED")
     let mut l_width : JV := (JR.asI (<- JR.call l_item "getMinimumWidth_0" #[]))
     let mut l_height : JV := (JR.asI (<- JR.call l_item "getMinimumHeight_0" #[]))
-    let mut l_adjustedBorder : JV := (JR.asI (JV.int 3))
+    let mut l_adjustedBorder : JV := (JR.asI (<- JR.getStatic "CommandCurrentSelectionForm" "BUTTON_GAP"))
     let mut l_offset : JV := (JR.asI (JR.neg ((<- JR.add (<- JR.getInherited this "CommandCurrentSelectionForm" "halfBorder") l_adjustedBorder))))
     let mut l_rectWidth : JV := (JR.asI (<- JR.sub (<- JR.add l_width (<- JR.getInherited this "CommandCurrentSelectionForm" "border")) l_adjustedBorder))
     let mut l_rectHeight : JV := (JR.asI (<- JR.sub (<- JR.add l_height (<- JR.getInherited this "CommandCurrentSelectionForm" "border")) l_adjustedBorder))
@@ -117,7 +140,7 @@ def m_updateAt_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_selectedButtonColor : JV := (<- JR.getField l_basicColorFactory "TRANSPARENT_RED")
     let mut l_width : JV := (JR.asI (<- JR.call l_item "getMinimumWidth_0" #[]))
     let mut l_height : JV := (JR.asI (<- JR.call l_item "getMinimumHeight_0" #[]))
-    let mut l_adjustedBorder : JV := (JR.asI (JV.int 3))
+    let mut l_adjustedBorder : JV := (JR.asI (<- JR.getStatic "CommandCurrentSelectionForm" "BUTTON_GAP"))
     let mut l_offset : JV := (JR.asI (JR.neg ((<- JR.add (<- JR.getInherited this "CommandCurrentSelectionForm" "halfBorder") l_adjustedBorder))))
     let mut l_rectWidth : JV := (JR.asI (<- JR.sub (<- JR.add l_width (<- JR.getInherited this "CommandCurrentSelectionForm" "border")) l_adjustedBorder))
     let mut l_rectHeight : JV := (JR.asI (<- JR.sub (<- JR.add l_height (<- JR.getInherited this "CommandCurrentSelectionForm" "border")) l_adjustedBorder))
@@ -203,12 +226,32 @@ def m_paint_1 (this : JV) (jargs : Array JV) : JM JV := do
     pure JV.null
 
 
+def m_paintButton_6 (this : JV) (jargs : Array JV) : JM JV := do
+    let mut l_graphics : JV := (JR.arg jargs 0)
+    let mut l_index : JV := (JR.asI (JR.arg jargs 1))
+    let mut l_item : JV := (JR.arg jargs 2)
+    let mut l_x : JV := (JR.asI (JR.arg jargs 3))
+    let mut l_y : JV := (JR.asI (JR.arg jargs 4))
+    let mut l_buttonBasicColor : JV := (JR.arg jargs 5)
+    let mut l_offset : JV := (JR.asI (<- JR.add (<- JR.getInherited this "CommandCurrentSelectionForm" "halfBorder") (<- JR.getStatic "CommandCurrentSelectionForm" "BUTTON_GAP")))
+    let mut l_width : JV := (JR.asI (<- JR.sub (<- JR.add (<- JR.call l_item "getMinimumWidth_0" #[]) (<- JR.getInherited this "CommandCurrentSelectionForm" "border")) (<- JR.getStatic "CommandCurrentSelectionForm" "BUTTON_GAP")))
+    let mut l_height : JV := (JR.asI (<- JR.sub (<- JR.add (<- JR.call l_item "getMinimumHeight_0" #[]) (<- JR.getInherited this "CommandCurrentSelectionForm" "border")) (<- JR.getStatic "CommandCurrentSelectionForm" "BUTTON_GAP")))
+    let _ := (<- JR.call l_graphics "setColor_1" #[(<- JR.call l_buttonBasicColor "intValue_0" #[])])
+    let _ := (<- JR.call l_graphics "fillRect_4" #[(<- JR.sub l_x l_offset), (<- JR.sub l_y l_offset), l_width, l_height])
+    let _ := (<- JR.call l_graphics "setColor_1" #[(<- JR.call (<- JR.call (<- JR.getField this "commandFormColors") "getTextBasicColor_0" #[]) "intValue_0" #[])])
+    let _ := (<- JR.call l_graphics "drawRect_4" #[(<- JR.sub l_x l_offset), (<- JR.sub l_y l_offset), l_width, l_height])
+    let _ := (<- JR.call l_item "paintUnselected_3" #[l_graphics, (<- JR.add (<- JR.sub l_x l_offset) ((<- JR.shr ((<- JR.sub l_width (<- JR.call (<- JR.call l_graphics "getFont_0" #[]) "stringWidth_1" #[(<- JR.call l_item "getLabel_0" #[])]))) (JV.int 1)))), (<- JR.add (<- JR.sub l_y l_offset) ((<- JR.shr ((<- JR.sub l_height (<- JR.call l_item "getMinimumHeight_0" #[]))) (JV.int 1))))])
+    return (JR.asI (<- JR.call (<- JR.getInherited this "CommandCurrentSelectionForm" "scrollSelectionFormFormTypeItemIndexPaintable") "paint_5" #[l_graphics, l_index, l_item, l_x, l_y]))
+
+
 def m_paintItem_5 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_graphics : JV := (JR.arg jargs 0)
     let mut l_index : JV := (JR.asI (JR.arg jargs 1))
     let mut l_item : JV := (JR.arg jargs 2)
     let mut l_x : JV := (JR.asI (JR.arg jargs 3))
     let mut l_y : JV := (JR.asI (JR.arg jargs 4))
+    if JR.truth (<- JR.call (<- JR.getField this "commandFormColors") "isSet_0" #[]) then
+        return (JR.asI (<- JR.call this "paintButton_6" #[l_graphics, l_index, l_item, l_x, l_y, (<- JR.call (<- JR.getField this "commandFormColors") "getSelectedButtonBasicColor_0" #[])]))
     let _ := (<- JR.call (<- JR.aget (<- JR.getField this "selectedAnimationArray") l_index) "paintXY_3" #[l_graphics, l_x, l_y])
     return (JR.asI (<- JR.callSuper "ScrollCurrentSelectionForm" this "paintItem_5" #[l_graphics, l_index, l_item, l_x, l_y]))
 
@@ -219,6 +262,8 @@ def m_paintUnselectedItem_5 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_item : JV := (JR.arg jargs 2)
     let mut l_x : JV := (JR.asI (JR.arg jargs 3))
     let mut l_y : JV := (JR.asI (JR.arg jargs 4))
+    if JR.truth (<- JR.call (<- JR.getField this "commandFormColors") "isSet_0" #[]) then
+        return (JR.asI (<- JR.call this "paintButton_6" #[l_graphics, l_index, l_item, l_x, l_y, (<- JR.call (<- JR.getField this "commandFormColors") "getButtonBasicColor_0" #[])]))
     let _ := (<- JR.call (<- JR.aget (<- JR.getField this "unSelectedAnimationArray") l_index) "paintXY_3" #[l_graphics, l_x, l_y])
     return (JR.asI (<- JR.callSuper "ScrollCurrentSelectionForm" this "paintUnselectedItem_5" #[l_graphics, l_index, l_item, l_x, l_y]))
 
@@ -242,9 +287,12 @@ initialize JR.registerClass {
     super := "ScrollCurrentSelectionForm",
     interfaces := #["UpdateMyFontInterface"],
     isInterface := false,
-    fields := #[("selectedAnimationArray", JV.null), ("unSelectedAnimationArray", JV.null)],
-    statics := #[],
+    fields := #[("commandFormColors", JV.null), ("selectedAnimationArray", JV.null), ("unSelectedAnimationArray", JV.null)],
+    statics := #[("BUTTON_GAP", (JR.asI (JV.int 3)))],
     methods := #[
+        ("centeredLeft_1", #["int"], false, m_centeredLeft_1), 
+        ("getXVerticalForm_4", #["int", "ABCustomItem", "int", "int"], false, m_getXVerticalForm_4), 
+        ("getSelectedIndexForPointVerticalDx_4", #["int", "ABCustomItem", "int", "int"], false, m_getSelectedIndexForPointVerticalDx_4), 
         ("updateMeasurement_1", #["Graphics"], false, m_updateMeasurement_1), 
         ("initAnimations_0", #[], false, m_initAnimations_0), 
         ("addAll_1", #["ABCustomItemArr"], false, m_addAll_1), 
@@ -258,6 +306,7 @@ initialize JR.registerClass {
         ("insert_2", #["int", "ABCustomItem"], false, m_insert_2), 
         ("set_2", #["int", "ABCustomItem"], false, m_set_2), 
         ("paint_1", #["Graphics"], false, m_paint_1), 
+        ("paintButton_6", #["Graphics", "int", "ABCustomItem", "int", "int", "BasicColor"], false, m_paintButton_6), 
         ("paintItem_5", #["Graphics", "int", "ABCustomItem", "int", "int"], false, m_paintItem_5), 
         ("paintUnselectedItem_5", #["Graphics", "int", "ABCustomItem", "int", "int"], false, m_paintUnselectedItem_5), 
         ("jinit_6", #["String", "ABCustomItemArr", "int", "boolean", "BasicColor", "BasicColor"], false, jinit_6)],

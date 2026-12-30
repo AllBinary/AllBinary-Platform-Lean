@@ -72,46 +72,51 @@ def m_fireEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_fireDeleteEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_eventObject : JV := (JR.arg jargs 0)
-    if true then
-        let mut l_index : JV := (JR.asI (<- JR.call (<- JR.getField this "list") "size_0" #[]))
-        repeat
-            let jtemp4 : JV := (JR.dec l_index)
-            l_index := jtemp4
-            
-            if !(JR.truth (<- JR.ge jtemp4 (JV.int 0))) then break
-            try
-                let mut l_layerManagerEventListener : JV := (<- JR.aget (<- JR.getField (<- JR.getField this "list") "objectArray") l_index)
-                let _ := (<- JR.call l_layerManagerEventListener "onDeleteLayerManagerEvent_1" #[l_eventObject])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "LayerManagerEventHandler" "lockObject")
+    try
+        if true then
+            let mut l_index : JV := (JR.asI (<- JR.call (<- JR.getField this "list") "size_0" #[]))
+            repeat
+                let jtemp4 : JV := (JR.dec l_index)
+                l_index := jtemp4
+                
+                if !(JR.truth (<- JR.ge jtemp4 (JV.int 0))) then break
+                try
+                    let mut l_layerManagerEventListener : JV := (<- JR.aget (<- JR.getField (<- JR.getField this "list") "objectArray") l_index)
+                    let _ := (<- JR.call l_layerManagerEventListener "onDeleteLayerManagerEvent_1" #[l_eventObject])
+                    pure ()
+                catch jex1 =>
+                    if (<- JR.isInstanceOfAny jex1 #["Exception"]) then
+                        let mut l_e : JV := jex1
+                        let _ := (<- JR.call (<- JR.getInherited this "LayerManagerEventHandler" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "LayerManagerEventHandler" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.callStatic "EventStrings" "getInstance_0" #[]) "FIRE_EVENT"), l_e])
+                        pure ()
+                    else
+                        throw jex1
                 pure ()
-            catch jex1 =>
-                if (<- JR.isInstanceOfAny jex1 #["Exception"]) then
-                    let mut l_e : JV := jex1
+            pure ()
+        let mut l_eventListenerInterfaceList : JV := (<- JR.getInherited this "LayerManagerEventHandler" "eventListenerInterfaceList")
+        let mut l_eventListenerInterface : JV := JV.null
+        let mut l_layerManagerEventListenerInterface : JV := JV.null
+        let mut l_listenerIndex : JV := (JR.asI (JV.int 0))
+        repeat
+            if !(JR.truth (<- JR.lt l_listenerIndex (<- JR.call l_eventListenerInterfaceList "size_0" #[]))) then break
+            try
+                l_eventListenerInterface := (<- JR.aget (<- JR.getField l_eventListenerInterfaceList "objectArray") l_listenerIndex)
+                l_layerManagerEventListenerInterface := (l_eventListenerInterface)
+                let _ := (<- JR.call l_layerManagerEventListenerInterface "onDeleteLayerManagerEvent_1" #[l_eventObject])
+                pure ()
+            catch jex2 =>
+                if (<- JR.isInstanceOfAny jex2 #["Exception"]) then
+                    let mut l_e : JV := jex2
                     let _ := (<- JR.call (<- JR.getInherited this "LayerManagerEventHandler" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "LayerManagerEventHandler" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.callStatic "EventStrings" "getInstance_0" #[]) "FIRE_EVENT"), l_e])
                     pure ()
                 else
-                    throw jex1
+                    throw jex2
+            l_listenerIndex := (JR.inc l_listenerIndex)
             pure ()
         pure ()
-    let mut l_eventListenerInterfaceList : JV := (<- JR.getInherited this "LayerManagerEventHandler" "eventListenerInterfaceList")
-    let mut l_eventListenerInterface : JV := JV.null
-    let mut l_layerManagerEventListenerInterface : JV := JV.null
-    let mut l_listenerIndex : JV := (JR.asI (JV.int 0))
-    repeat
-        if !(JR.truth (<- JR.lt l_listenerIndex (<- JR.call l_eventListenerInterfaceList "size_0" #[]))) then break
-        try
-            l_eventListenerInterface := (<- JR.aget (<- JR.getField l_eventListenerInterfaceList "objectArray") l_listenerIndex)
-            l_layerManagerEventListenerInterface := (l_eventListenerInterface)
-            let _ := (<- JR.call l_layerManagerEventListenerInterface "onDeleteLayerManagerEvent_1" #[l_eventObject])
-            pure ()
-        catch jex2 =>
-            if (<- JR.isInstanceOfAny jex2 #["Exception"]) then
-                let mut l_e : JV := jex2
-                let _ := (<- JR.call (<- JR.getInherited this "LayerManagerEventHandler" "logUtil") "put_4" #[(<- JR.getField (<- JR.getInherited this "LayerManagerEventHandler" "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.callStatic "EventStrings" "getInstance_0" #[]) "FIRE_EVENT"), l_e])
-                pure ()
-            else
-                throw jex2
-        l_listenerIndex := (JR.inc l_listenerIndex)
-        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

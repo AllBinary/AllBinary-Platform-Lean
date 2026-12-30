@@ -22,11 +22,21 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_onDownGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "NoMenuInputProcessor" "lockObject")
+    try
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onUpGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "NoMenuInputProcessor" "lockObject")
+    try
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

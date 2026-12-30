@@ -18,15 +18,20 @@ def jclinit : JM JV := do
 
 
 def m_removeAllListeners_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let mut l_eventListenerInterface : JV := (<- JR.getStatic "NullEventListener" "NULL_EVENT_LISTENER")
-    let mut l_list : JV := (<- JR.getInherited this "GameNotificationEventHandler" "eventListenerInterfaceList")
-    if JR.truth (<- JR.gt (<- JR.call l_list "size_0" #[]) (JV.int 0)) then
-        l_eventListenerInterface := (<- JR.aget (<- JR.getField l_list "objectArray") (JV.int 0))
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "GameNotificationEventHandler" "lockObject")
+    try
+        let mut l_eventListenerInterface : JV := (<- JR.getStatic "NullEventListener" "NULL_EVENT_LISTENER")
+        let mut l_list : JV := (<- JR.getInherited this "GameNotificationEventHandler" "eventListenerInterfaceList")
+        if JR.truth (<- JR.gt (<- JR.call l_list "size_0" #[]) (JV.int 0)) then
+            l_eventListenerInterface := (<- JR.aget (<- JR.getField l_list "objectArray") (JV.int 0))
+            pure ()
+        let _ := (<- JR.callSuper "BasicEventHandler" this "removeAllListeners_0" #[])
+        if JR.truth (<- JR.ne l_eventListenerInterface (<- JR.getStatic "NullEventListener" "NULL_EVENT_LISTENER")) then
+            let _ := (<- JR.callInherited this "GameNotificationEventHandler" "addListenerInterface_1" #[l_eventListenerInterface])
+            pure ()
         pure ()
-    let _ := (<- JR.callSuper "BasicEventHandler" this "removeAllListeners_0" #[])
-    if JR.truth (<- JR.ne l_eventListenerInterface (<- JR.getStatic "NullEventListener" "NULL_EVENT_LISTENER")) then
-        let _ := (<- JR.callInherited this "GameNotificationEventHandler" "addListenerInterface_1" #[l_eventListenerInterface])
-        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

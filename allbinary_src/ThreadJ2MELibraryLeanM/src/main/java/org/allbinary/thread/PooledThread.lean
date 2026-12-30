@@ -26,6 +26,8 @@ def m_run_0 (this : JV) (jargs : Array JV) : JM JV := do
         let mut l_task2 : JV := (<- JR.getField (<- JR.getField this "threadObjectUtil") "NULL_PRIORITY_RUNNABLE")
         try
             l_task2 := (<- JR.call (<- JR.getField this "threadPool") "getTask_0" #[])
+            if JR.truth (<- JR.eq l_task2 (<- JR.getField (<- JR.getField this "threadPool") "NULL_RUNNABLE")) then
+                return JV.null
             JR.setField (<- JR.getField this "threadPool") "runningTask" (JV.bool true)
             let _ := (<- JR.call (<- JR.getField this "threadPool") "startTask_1" #[l_task2])
             pure ()

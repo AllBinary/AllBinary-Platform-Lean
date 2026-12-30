@@ -276,18 +276,28 @@ def m_removeGameKeyEvent_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_pause_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call this "close_0" #[])
-    let _ := (<- JR.callInherited this "DemoCanvas" "setPaused_1" #[(JV.bool true)])
-    JR.setField this "gameRunnable" (<- JR.callStatic "NullWaitGameRunnable" "getInstance_0" #[])
-    let _ := (<- JR.call (<- JR.getField this "gameCanvas") "pause_0" #[])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "DemoCanvas" "lockObject")
+    try
+        let _ := (<- JR.call this "close_0" #[])
+        let _ := (<- JR.callInherited this "DemoCanvas" "setPaused_1" #[(JV.bool true)])
+        JR.setField this "gameRunnable" (<- JR.callStatic "NullWaitGameRunnable" "getInstance_0" #[])
+        let _ := (<- JR.call (<- JR.getField this "gameCanvas") "pause_0" #[])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_unPause_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call this "open_0" #[])
-    let _ := (<- JR.call (<- JR.getField this "gameCanvas") "unPause_0" #[])
-    JR.setField this "gameRunnable" (<- JR.getField (<- JR.getField this "gameCanvas") "gameRunnable")
-    let _ := (<- JR.callInherited this "DemoCanvas" "setPaused_1" #[(JV.bool false)])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "DemoCanvas" "lockObject")
+    try
+        let _ := (<- JR.call this "open_0" #[])
+        let _ := (<- JR.call (<- JR.getField this "gameCanvas") "unPause_0" #[])
+        JR.setField this "gameRunnable" (<- JR.getField (<- JR.getField this "gameCanvas") "gameRunnable")
+        let _ := (<- JR.callInherited this "DemoCanvas" "setPaused_1" #[(JV.bool false)])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -345,7 +355,12 @@ def m_paintThreed_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_processGameOver_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.getInherited this "DemoCanvas" "logUtil") "putF_3" #[(JV.str "Not Implemented since not a game"), this, (JV.str "setGameOver")])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "DemoCanvas" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getInherited this "DemoCanvas" "logUtil") "putF_3" #[(JV.str "Not Implemented since not a game"), this, (JV.str "setGameOver")])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -568,11 +583,7 @@ def m_run_0 (this : JV) (jargs : Array JV) : JM JV := do
             let _ := (<- JR.call l_currentDisplayableFactory "setMyCanvas_1" #[this])
             pure ()
         else
-            repeat
-                if !(JR.truth (<- JR.callInherited this "DemoCanvas" "isRunning_0" #[])) then break
-                let _ := (<- JR.call this "run3_0" #[])
-                pure ()
-            let _ := (<- JR.call this "end_0" #[])
+            let _ := (<- JR.call this "runCanvasLoop_0" #[])
             pure ()
         pure ()
     catch jex4 =>
@@ -586,6 +597,15 @@ def m_run_0 (this : JV) (jargs : Array JV) : JM JV := do
     pure JV.null
 
 
+def m_runCanvasLoop_0 (this : JV) (jargs : Array JV) : JM JV := do
+    repeat
+        if !(JR.truth (<- JR.callInherited this "DemoCanvas" "isRunning_0" #[])) then break
+        let _ := (<- JR.call this "run3_0" #[])
+        pure ()
+    let _ := (<- JR.call this "end_0" #[])
+    pure JV.null
+
+
 def m_run3_0 (this : JV) (jargs : Array JV) : JM JV := do
     let _ := (<- JR.call (<- JR.getInherited this "DemoCanvas" "loopTimeHelper") "setStartTimeTNT_0" #[])
     let _ := (<- JR.call this "processGame_0" #[])
@@ -595,6 +615,14 @@ def m_run3_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_setRunning_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_running : JV := (JR.arg jargs 0)
+    if JR.truth l_running then
+        let jmonitor <- JR.enterMonitor this
+        try
+            JR.setField this "demoEnded" (JV.bool false)
+            pure ()
+        finally
+            JR.leaveMonitor jmonitor
+        pure ()
     let _ := (<- JR.callSuper "RunnableCanvas" this "setRunning_1" #[l_running])
     try
         let mut l_features : JV := (<- JR.callStatic "Features" "getInstance_0" #[])
@@ -620,6 +648,14 @@ def m_setRunning_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_end_0 (this : JV) (jargs : Array JV) : JM JV := do
+    let jmonitor <- JR.enterMonitor this
+    try
+        if JR.truth (<- JR.getField this "demoEnded") then
+            return JV.null
+        JR.setField this "demoEnded" (JV.bool true)
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
     let mut l_features : JV := (<- JR.callStatic "Features" "getInstance_0" #[])
     let _ := (<- JR.call (<- JR.getField this "baseGameStatistics") "add_1" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getStatic "DemoCanvas" "BOT_GAME_STATS")]) "append_1" #[(<- JR.call (<- JR.getField this "baseGameStatistics") "toString_0" #[])]) "append_1" #[(<- JR.getField (<- JR.callStatic "CommonSeps" "getInstance_0" #[]) "NEW_LINE")]) "toString_0" #[])])
@@ -824,7 +860,7 @@ initialize JR.registerClass {
     super := "RunnableCanvas",
     interfaces := #["GameCanvasRunnableInterface", "J_org_allbinary_game_displayable_canvas_MenuListener", "DisplayChangeEventListener", "DemoPaintableInterface"],
     isInterface := false,
-    fields := #[("basicColorFactory", JV.null), ("myCommandsFactory", JV.null), ("gameAdStateFactory", JV.null), ("gameInputStrings", JV.null), ("gameStateFactory", JV.null), ("threadFactoryUtil", JV.null), ("formUtil", JV.null), ("fullscreenPaintable", JV.null), ("basicGameDemoPaintable", JV.null), ("specialAnimationInterface", JV.null), ("paintedSpecialAnimationInterface", JV.null), ("fullScreenUtil", JV.null), ("gameCanvas", JV.null), ("highScoresHelper", JV.null), ("realHighScoresPaintable", JV.null), ("highScoresPaintable", JV.null), ("state", (JV.int 0)), ("canvasThread", JV.null), ("timeDelayHelper", JV.null), ("basicColor", JV.null), ("abeClientInformation", JV.null), ("highScoresFactoryInterface", JV.null), ("menuInputProcessor", JV.null), ("menuForm", JV.null), ("gameInitializationInterfaceFactoryInterface", JV.null), ("initialized", (JV.bool false)), ("demoGameRunnable", JV.null), ("defaultPaintableInterface", JV.null), ("paintableInterface", JV.null), ("overlayPaintable", JV.null), ("progressPaintable", JV.null), ("tempWait", (JV.int 0)), ("inputToGameKeyMapping", JV.null), ("gameRunnable", JV.null), ("isSingleKeyRepeatableProcessing", (JV.bool false)), ("NONE", JV.null), ("gameKeyEventFactory", JV.null), ("lastKeyNotMapped", (JV.int 0)), ("SET_STATE", JV.null), ("baseGameStatistics", JV.null)],
+    fields := #[("basicColorFactory", JV.null), ("myCommandsFactory", JV.null), ("gameAdStateFactory", JV.null), ("gameInputStrings", JV.null), ("gameStateFactory", JV.null), ("threadFactoryUtil", JV.null), ("formUtil", JV.null), ("fullscreenPaintable", JV.null), ("basicGameDemoPaintable", JV.null), ("specialAnimationInterface", JV.null), ("paintedSpecialAnimationInterface", JV.null), ("fullScreenUtil", JV.null), ("gameCanvas", JV.null), ("demoEnded", (JV.bool false)), ("highScoresHelper", JV.null), ("realHighScoresPaintable", JV.null), ("highScoresPaintable", JV.null), ("state", (JV.int 0)), ("canvasThread", JV.null), ("timeDelayHelper", JV.null), ("basicColor", JV.null), ("abeClientInformation", JV.null), ("highScoresFactoryInterface", JV.null), ("menuInputProcessor", JV.null), ("menuForm", JV.null), ("gameInitializationInterfaceFactoryInterface", JV.null), ("initialized", (JV.bool false)), ("demoGameRunnable", JV.null), ("defaultPaintableInterface", JV.null), ("paintableInterface", JV.null), ("overlayPaintable", JV.null), ("progressPaintable", JV.null), ("tempWait", (JV.int 0)), ("inputToGameKeyMapping", JV.null), ("gameRunnable", JV.null), ("isSingleKeyRepeatableProcessing", (JV.bool false)), ("NONE", JV.null), ("gameKeyEventFactory", JV.null), ("lastKeyNotMapped", (JV.int 0)), ("SET_STATE", JV.null), ("baseGameStatistics", JV.null)],
     statics := #[("id", (JR.asI (JV.int 0))), ("BOT_GAME_STATS", (JV.str "Bot Game Statistics: ")), ("TYPE", (JR.asI (JV.int 3)))],
     methods := #[
         ("onEvent_1", #["AllBinaryEventObject"], false, m_onEvent_1), 
@@ -872,6 +908,7 @@ initialize JR.registerClass {
         ("isReadyForStateChange_0", #[], false, m_isReadyForStateChange_0), 
         ("processGame_0", #[], false, m_processGame_0), 
         ("run_0", #[], false, m_run_0), 
+        ("runCanvasLoop_0", #[], false, m_runCanvasLoop_0), 
         ("run3_0", #[], false, m_run3_0), 
         ("setRunning_1", #["boolean"], false, m_setRunning_1), 
         ("end_0", #[], false, m_end_0), 

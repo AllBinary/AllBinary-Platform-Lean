@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_TouchButtonFactory
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "LIST" (<- JR.call (<- JR.callStatic "BasicArrayListUtil" "getInstance_0" #[]) "getImmutableInstance_0" #[])
     JR.setField this "list" (<- JR.getField this "LIST")
     JR.setField this "savedList" (<- JR.getField this "LIST")
@@ -33,27 +34,32 @@ def m_defaultList_0 (this : JV) (jargs : Array JV) : JM JV := do
 def m_toggle_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_save : JV := (JR.arg jargs 0)
     let mut l_list : JV := (JR.arg jargs 1)
-    if JR.truth (<- JR.ne l_list (<- JR.call (<- JR.callStatic "BasicArrayListUtil" "getInstance_0" #[]) "getImmutableInstance_0" #[])) then
-        JR.setField this "savedList" l_list
-        if JR.truth (JR.not (<- JR.getField this "saved")) then
-            JR.setField this "list" (<- JR.getField this "savedList")
-            pure ()
-        pure ()
-    else
-        if JR.truth l_save then
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        if JR.truth (<- JR.ne l_list (<- JR.call (<- JR.callStatic "BasicArrayListUtil" "getInstance_0" #[]) "getImmutableInstance_0" #[])) then
+            JR.setField this "savedList" l_list
             if JR.truth (JR.not (<- JR.getField this "saved")) then
-                JR.setField this "saved" (JV.bool true)
-                JR.setField this "savedList" (<- JR.getField this "list")
-                JR.setField this "list" (<- JR.getField this "LIST")
-                pure ()
-            else
+                JR.setField this "list" (<- JR.getField this "savedList")
                 pure ()
             pure ()
         else
-            JR.setField this "list" (<- JR.getField this "savedList")
-            JR.setField this "saved" (JV.bool false)
+            if JR.truth l_save then
+                if JR.truth (JR.not (<- JR.getField this "saved")) then
+                    JR.setField this "saved" (JV.bool true)
+                    JR.setField this "savedList" (<- JR.getField this "list")
+                    JR.setField this "list" (<- JR.getField this "LIST")
+                    pure ()
+                else
+                    pure ()
+                pure ()
+            else
+                JR.setField this "list" (<- JR.getField this "savedList")
+                JR.setField this "saved" (JV.bool false)
+                pure ()
             pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -80,7 +86,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("LIST", JV.null), ("list", JV.null), ("savedList", JV.null), ("saved", (JV.bool false))],
+    fields := #[("lockObject", JV.null), ("LIST", JV.null), ("list", JV.null), ("savedList", JV.null), ("saved", (JV.bool false))],
     statics := #[("SINGLETON", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 

@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_PlayerComposite
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "Object" #[])
     JR.setField this "logUtil" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
     JR.setField this "commonStrings" (<- JR.callStatic "CommonStrings" "getInstance_0" #[])
     JR.setField this "timeElapsedHelper" (<- JR.new "TimeDelayHelper" #[(JV.int 0)])
@@ -21,7 +22,12 @@ def jclinit : JM JV := do
 
 def m_addPlayerListener_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_playerListener : JV := (JR.arg jargs 0)
-    let _ := (<- JR.call (<- JR.getField this "player") "addPlayerListener_1" #[l_playerListener])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "player") "addPlayerListener_1" #[l_playerListener])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -171,7 +177,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #["Controllable", "Player"],
     isInterface := false,
-    fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("player", JV.null), ("timeElapsedHelper", JV.null), ("gameTickTimeDelayHelper", JV.null)],
+    fields := #[("lockObject", JV.null), ("logUtil", JV.null), ("commonStrings", JV.null), ("player", JV.null), ("timeElapsedHelper", JV.null), ("gameTickTimeDelayHelper", JV.null)],
     statics := #[],
     methods := #[
         ("addPlayerListener_1", #["PlayerListener"], false, m_addPlayerListener_1), 

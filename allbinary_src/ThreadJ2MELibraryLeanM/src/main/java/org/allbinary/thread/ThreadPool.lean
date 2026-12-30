@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_ThreadPool
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "Object" #[])
     JR.setField this "logUtil" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
     JR.setField this "commonStrings" (<- JR.callStatic "CommonStrings" "getInstance_0" #[])
     JR.setField this "NULL_RUNNABLE" (<- JR.callStatic "NullRunnable" "getInstance_0" #[])
@@ -48,7 +49,7 @@ def m_runAPriorityTask_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_runTaskWithPriority_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_task : JV := (JR.arg jargs 0)
-    let jmonitor <- JR.enterMonitor this
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
         if JR.truth (JR.not (<- JR.getField this "isAlive")) then
             let _ := (<- JR.call this "init_0" #[])
@@ -75,7 +76,7 @@ def m_runTaskWithPriority_1 (this : JV) (jargs : Array JV) : JM JV := do
                 let mut l_index : JV := (JR.asI (<- JR.call (<- JR.getField this "taskQueue") "indexOf_1" #[l_lowerPriorityRunnable]))
                 let _ := (<- JR.call (<- JR.getField this "taskQueue") "addAt_2" #[l_index, l_task])
                 pure ()
-            let _ := (<- JR.callInherited this "ThreadPool" "notify_0" #[])
+            let _ := (<- JR.call (<- JR.getField this "lockObject") "notify_0" #[])
             pure ()
         pure ()
     finally
@@ -85,14 +86,14 @@ def m_runTaskWithPriority_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_runTask_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_task : JV := (JR.arg jargs 0)
-    let jmonitor <- JR.enterMonitor this
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
         if JR.truth (JR.not (<- JR.getField this "isAlive")) then
             let _ := (<- JR.call this "init_0" #[])
             pure ()
         if JR.truth (<- JR.ne l_task JV.null) then
             let _ := (<- JR.call (<- JR.getField this "taskQueue") "add_1" #[l_task])
-            let _ := (<- JR.callInherited this "ThreadPool" "notify_0" #[])
+            let _ := (<- JR.call (<- JR.getField this "lockObject") "notify_0" #[])
             pure ()
         pure ()
     finally
@@ -101,13 +102,13 @@ def m_runTask_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_getTask_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let jmonitor <- JR.enterMonitor this
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
         repeat
             if !(JR.truth (<- JR.eq (<- JR.call (<- JR.getField this "taskQueue") "size_0" #[]) (JV.int 0))) then break
             if JR.truth (JR.not (<- JR.getField this "isAlive")) then
                 return (<- JR.getField this "NULL_RUNNABLE")
-            let _ := (<- JR.callInherited this "ThreadPool" "wait_0" #[])
+            let _ := (<- JR.call (<- JR.getField this "lockObject") "wait_0" #[])
             pure ()
         let mut l_runnable : JV := (<- JR.call (<- JR.getField this "taskQueue") "removeAt_1" #[(JV.int 0)])
         return l_runnable
@@ -117,7 +118,7 @@ def m_getTask_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_clear_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let jmonitor <- JR.enterMonitor this
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
         if JR.truth (<- JR.getField this "isAlive") then
             let _ := (<- JR.call (<- JR.getField this "taskQueue") "clear_0" #[])
@@ -129,11 +130,12 @@ def m_clear_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_close_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let jmonitor <- JR.enterMonitor this
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
         if JR.truth (<- JR.getField this "isAlive") then
             JR.setField this "isAlive" (JV.bool false)
             let _ := (<- JR.call (<- JR.getField this "taskQueue") "clear_0" #[])
+            let _ := (<- JR.call (<- JR.getField this "lockObject") "notifyAll_0" #[])
             pure ()
         pure ()
     finally
@@ -142,11 +144,11 @@ def m_close_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_join_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let jmonitor <- JR.enterMonitor this
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
         JR.setField this "isAlive" (JV.bool false)
         let _ := (<- JR.call (<- JR.getField this "taskQueue") "clear_0" #[])
-        let _ := (<- JR.callInherited this "ThreadPool" "notifyAll_0" #[])
+        let _ := (<- JR.call (<- JR.getField this "lockObject") "notifyAll_0" #[])
         pure ()
     finally
         JR.leaveMonitor jmonitor
@@ -208,7 +210,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("NULL_RUNNABLE", JV.null), ("threadPoolStrings", JV.null), ("threadObjectUtil", JV.null), ("poolName", JV.null), ("priority", (JV.int 0)), ("isAlive", (JV.bool false)), ("taskQueue", JV.null), ("threadID", (JV.int 0)), ("numThreads", (JV.int 0)), ("runningTask", (JV.bool false))],
+    fields := #[("lockObject", JV.null), ("logUtil", JV.null), ("commonStrings", JV.null), ("NULL_RUNNABLE", JV.null), ("threadPoolStrings", JV.null), ("threadObjectUtil", JV.null), ("poolName", JV.null), ("priority", (JV.int 0)), ("isAlive", (JV.bool false)), ("taskQueue", JV.null), ("threadID", (JV.int 0)), ("numThreads", (JV.int 0)), ("runningTask", (JV.bool false))],
     statics := #[("ROOT_NAME", (JV.str "-PooledThread-")), ("NORMAL_PRIORITY", (JV.int 0))],
     methods := #[
         ("init_0", #[], false, m_init_0), 

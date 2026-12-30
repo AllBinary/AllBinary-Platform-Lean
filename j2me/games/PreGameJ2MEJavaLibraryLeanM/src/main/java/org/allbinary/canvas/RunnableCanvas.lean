@@ -60,29 +60,37 @@ def m_setRunning_1 (this : JV) (jargs : Array JV) : JM JV := do
     JR.setField this "running" l_running
     if JR.truth (JR.not (<- JR.getField this "running")) then
         JR.setField this "thread" (<- JR.getStatic "NullThread" "NULL_THREAD")
-        if true then
-            let _ := (<- JR.call (<- JR.getField this "threadObjectUtil") "notifyObject_1" #[this])
+        let jmonitor <- JR.enterMonitor (<- JR.getInherited this "RunnableCanvas" "lockObject")
+        try
+            let _ := (<- JR.call (<- JR.getField this "threadObjectUtil") "notifyObject_1" #[(<- JR.getInherited this "RunnableCanvas" "lockObject")])
             pure ()
+        finally
+            JR.leaveMonitor jmonitor
         pure ()
     let _ := (<- JR.call (<- JR.getInherited this "RunnableCanvas" "logUtil") "putF_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField this "IS_RUNNING")]) "appendboolean_1" #[(<- JR.getField this "running")]) "toString_0" #[]), this, (<- JR.getField this "SET_RUNNING")])
     pure JV.null
 
 
 def m_isRunning_0 (this : JV) (jargs : Array JV) : JM JV := do
-    if JR.truth (<- JR.eq (<- JR.getField this "thread") (<- JR.getField this "currentThread")) then
-        return (<- JR.getField this "running")
-    else
-        let mut l_stringBuffer : JV := (<- JR.new "StringMaker" #[])
-        let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.getField this "THREAD")])
-        if JR.truth (<- JR.ne (<- JR.getField this "thread") JV.null) then
-            let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.call (<- JR.getField this "thread") "toString_0" #[])])
-            pure ()
-        let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.getField this "NOT_EQUAL")])
-        if JR.truth (<- JR.ne (<- JR.getField this "currentThread") JV.null) then
-            let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.call (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "toString_1" #[(<- JR.getField this "currentThread")])])
-            pure ()
-        let _ := (<- JR.call (<- JR.getInherited this "RunnableCanvas" "logUtil") "putF_3" #[(<- JR.call l_stringBuffer "toString_0" #[]), this, (<- JR.getField this "IS_RUNNING")])
-        return (JV.bool false)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "RunnableCanvas" "lockObject")
+    try
+        if JR.truth (<- JR.eq (<- JR.getField this "thread") (<- JR.getField this "currentThread")) then
+            return (<- JR.getField this "running")
+        else
+            let mut l_stringBuffer : JV := (<- JR.new "StringMaker" #[])
+            let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.getField this "THREAD")])
+            if JR.truth (<- JR.ne (<- JR.getField this "thread") JV.null) then
+                let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.call (<- JR.getField this "thread") "toString_0" #[])])
+                pure ()
+            let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.getField this "NOT_EQUAL")])
+            if JR.truth (<- JR.ne (<- JR.getField this "currentThread") JV.null) then
+                let _ := (<- JR.call l_stringBuffer "append_1" #[(<- JR.call (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "toString_1" #[(<- JR.getField this "currentThread")])])
+                pure ()
+            let _ := (<- JR.call (<- JR.getInherited this "RunnableCanvas" "logUtil") "putF_3" #[(<- JR.call l_stringBuffer "toString_0" #[]), this, (<- JR.getField this "IS_RUNNING")])
+            return (JV.bool false)
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -128,23 +136,31 @@ def m_showNotify_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_stopWaiting_0 (this : JV) (jargs : Array JV) : JM JV := do
     JR.setField this "notified" (JV.bool true)
-    if true then
-        let _ := (<- JR.call (<- JR.getField this "threadObjectUtil") "notifyObject_1" #[this])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "RunnableCanvas" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "threadObjectUtil") "notifyObject_1" #[(<- JR.getInherited this "RunnableCanvas" "lockObject")])
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     let _ := (<- JR.callInherited this "RunnableCanvas" "repaint_0" #[])
     pure JV.null
 
 
 def m_waitOnNotify_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_wait : JV := (JR.asJ (JR.arg jargs 0))
-    if JR.truth (JR.not (<- JR.getField this "notified")) then
-        if JR.truth (<- JR.gt l_wait (JV.long 0)) then
-            let _ := (<- JR.call (<- JR.getField this "threadObjectUtil") "waitObjectFor_2" #[this, l_wait])
-            pure ()
-        else
-            let _ := (<- JR.call (<- JR.getField this "threadObjectUtil") "waitObject_1" #[this])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "RunnableCanvas" "lockObject")
+    try
+        if JR.truth (JR.not (<- JR.getField this "notified")) then
+            if JR.truth (<- JR.gt l_wait (JV.long 0)) then
+                let _ := (<- JR.call (<- JR.getField this "threadObjectUtil") "waitObjectFor_2" #[(<- JR.getInherited this "RunnableCanvas" "lockObject"), l_wait])
+                pure ()
+            else
+                let _ := (<- JR.call (<- JR.getField this "threadObjectUtil") "waitObject_1" #[(<- JR.getInherited this "RunnableCanvas" "lockObject")])
+                pure ()
             pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

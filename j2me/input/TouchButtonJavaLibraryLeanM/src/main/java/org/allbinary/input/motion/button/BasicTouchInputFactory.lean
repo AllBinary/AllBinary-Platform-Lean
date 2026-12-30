@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_BasicTouchInputFactory
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "logUtil" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
     JR.setField this "initialized" (JV.bool false)
     JR.setField this "list" (<- JR.new "BasicArrayListD" #[])
@@ -28,23 +29,28 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_init_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_inputToGameKeyMapping : JV := (JR.arg jargs 0)
-    if JR.truth (JR.not (<- JR.getField this "initialized")) then
-        JR.setField this "initialized" (JV.bool true)
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "UP")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "LEFT")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "RIGHT")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "DOWN")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_TWO")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_FOUR")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_THREE")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_ONE")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_FIVE")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_SIX")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_SIX")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_SEVEN_TESTING_ONLY")])
-        let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_EIGHT_TESTING_ONLY")])
-        let _ := (<- JR.call this "updateAllFromList_2" #[(<- JR.getField this "list"), l_inputToGameKeyMapping])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        if JR.truth (JR.not (<- JR.getField this "initialized")) then
+            JR.setField this "initialized" (JV.bool true)
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "UP")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "LEFT")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "RIGHT")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "DOWN")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_TWO")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_FOUR")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_THREE")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_ONE")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_FIVE")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_SIX")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_SIX")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_SEVEN_TESTING_ONLY")])
+            let _ := (<- JR.call (<- JR.getField this "list") "add_1" #[(<- JR.getField this "SPECIAL_BUTTON_EIGHT_TESTING_ONLY")])
+            let _ := (<- JR.call this "updateAllFromList_2" #[(<- JR.getField this "list"), l_inputToGameKeyMapping])
+            pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -100,7 +106,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("logUtil", JV.null), ("SPECIAL_BUTTON_SEVEN_TESTING_ONLY", JV.null), ("SPECIAL_BUTTON_EIGHT_TESTING_ONLY", JV.null), ("SPECIAL_BUTTON_SIX", JV.null), ("SPECIAL_BUTTON_FIVE", JV.null), ("SPECIAL_BUTTON_FOUR", JV.null), ("SPECIAL_BUTTON_THREE", JV.null), ("SPECIAL_BUTTON_TWO", JV.null), ("SPECIAL_BUTTON_ONE", JV.null), ("UP", JV.null), ("LEFT", JV.null), ("RIGHT", JV.null), ("DOWN", JV.null), ("NONE", JV.null), ("initialized", (JV.bool false)), ("list", JV.null)],
+    fields := #[("lockObject", JV.null), ("logUtil", JV.null), ("SPECIAL_BUTTON_SEVEN_TESTING_ONLY", JV.null), ("SPECIAL_BUTTON_EIGHT_TESTING_ONLY", JV.null), ("SPECIAL_BUTTON_SIX", JV.null), ("SPECIAL_BUTTON_FIVE", JV.null), ("SPECIAL_BUTTON_FOUR", JV.null), ("SPECIAL_BUTTON_THREE", JV.null), ("SPECIAL_BUTTON_TWO", JV.null), ("SPECIAL_BUTTON_ONE", JV.null), ("UP", JV.null), ("LEFT", JV.null), ("RIGHT", JV.null), ("DOWN", JV.null), ("NONE", JV.null), ("initialized", (JV.bool false)), ("list", JV.null)],
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 

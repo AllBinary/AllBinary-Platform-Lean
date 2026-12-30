@@ -80,6 +80,10 @@ def m_paintThreed_1 (this : JV) (jargs : Array JV) : JM JV := do
     pure JV.null
 
 
+def m_release_0 (this : JV) (jargs : Array JV) : JM JV := do
+    pure JV.null
+
+
 def m_getX2_0 (this : JV) (jargs : Array JV) : JM JV := do
     return (JR.asI (<- JR.add (<- JR.call this "getXP_0" #[]) (<- JR.call this "getWidth_0" #[])))
 
@@ -233,6 +237,7 @@ initialize JR.registerClass {
         ("paint_1", #["Graphics"], false, m_paint_1), 
         ("onChangeEvent_1", #["ViewPositionEvent"], false, m_onChangeEvent_1), 
         ("paintThreed_1", #["Graphics"], false, m_paintThreed_1), 
+        ("release_0", #[], false, m_release_0), 
         ("getX2_0", #[], false, m_getX2_0), 
         ("getY2_0", #[], false, m_getY2_0), 
         ("getZ2_0", #[], false, m_getZ2_0), 

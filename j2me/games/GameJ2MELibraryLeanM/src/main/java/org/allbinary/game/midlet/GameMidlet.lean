@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_GameMidlet
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "enumerationUtil" (<- JR.callStatic "EnumerationUtil" "getInstance_0" #[])
     JR.setField this "basicColorFactory" (<- JR.callStatic "BasicColorFactory" "getInstance_0" #[])
     JR.setField this "features" (<- JR.callStatic "Features" "getInstance_0" #[])
@@ -180,310 +181,315 @@ def m_startApp_0 (this : JV) (jargs : Array JV) : JM JV := do
 def m_commandAction_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_command : JV := (JR.arg jargs 0)
     let mut l_displayable : JV := (JR.arg jargs 1)
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
-        let mut l_displayableAsString : JV := (<- JR.getField this "NO_DISPLAYABLE")
-        if JR.truth (<- JR.ne l_displayable JV.null) then
-            l_displayableAsString := (<- JR.call l_displayable "toString_0" #[])
-            pure ()
-        let mut l_label : JV := (<- JR.getField this "NO_COMMAND")
-        if JR.truth (<- JR.ne l_command JV.null) then
-            l_label := (<- JR.call l_command "getLabel_0" #[])
-            pure ()
-        let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField this "COMMAND_NAME")]) "append_1" #[l_label]) "append_1" #[(<- JR.getField this "DISPLAYABLE")]) "append_1" #[l_displayableAsString]) "toString_0" #[]), this, (<- JR.getField this "COMMAND_ACTION")])
-        let mut l_gameCommandsFactory : JV := (<- JR.callStatic "GameCommandsFactory" "getInstance_0" #[])
-        let mut l_allbinaryGameCanvasRunnableInterface : JV := (<- JR.getField this "allbinaryGameCanvasRunnableInterface")
-        let mut l_gameCanvasRunnableInterface : JV := l_allbinaryGameCanvasRunnableInterface
-        if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "SHOW_GAME_CANVAS")) then
-            if JR.truth (<- JR.cand (<- JR.ne (<- JR.call (<- JR.callInherited this "GameMidlet" "getDisplay_0" #[]) "getCurrent_0" #[]) l_gameCanvasRunnableInterface) (do pure (<- JR.ne (<- JR.call l_allbinaryGameCanvasRunnableInterface "getType_0" #[]) (<- JR.call (<- JR.getStatic "NullGameCanvasRunnable" "NULL_GAME_CANVAS_RUNNABLE") "getType_0" #[])))) then
-                let _ := (<- JR.callInherited this "GameMidlet" "setDisplay_1" #[l_gameCanvasRunnableInterface])
+        try
+            let mut l_displayableAsString : JV := (<- JR.getField this "NO_DISPLAYABLE")
+            if JR.truth (<- JR.ne l_displayable JV.null) then
+                l_displayableAsString := (<- JR.call l_displayable "toString_0" #[])
                 pure ()
-            let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
-            pure ()
-        else
-            if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "CLOSE_AND_SHOW_GAME_CANVAS")) then
-                let mut l_menuListener : JV := l_displayable
-                let _ := (<- JR.call l_menuListener "close_0" #[])
-                let _ := (<- JR.callInherited this "GameMidlet" "setDisplay_1" #[l_gameCanvasRunnableInterface])
+            let mut l_label : JV := (<- JR.getField this "NO_COMMAND")
+            if JR.truth (<- JR.ne l_command JV.null) then
+                l_label := (<- JR.call l_command "getLabel_0" #[])
+                pure ()
+            let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField this "COMMAND_NAME")]) "append_1" #[l_label]) "append_1" #[(<- JR.getField this "DISPLAYABLE")]) "append_1" #[l_displayableAsString]) "toString_0" #[]), this, (<- JR.getField this "COMMAND_ACTION")])
+            let mut l_gameCommandsFactory : JV := (<- JR.callStatic "GameCommandsFactory" "getInstance_0" #[])
+            let mut l_allbinaryGameCanvasRunnableInterface : JV := (<- JR.getField this "allbinaryGameCanvasRunnableInterface")
+            let mut l_gameCanvasRunnableInterface : JV := l_allbinaryGameCanvasRunnableInterface
+            if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "SHOW_GAME_CANVAS")) then
+                if JR.truth (<- JR.cand (<- JR.ne (<- JR.call (<- JR.callInherited this "GameMidlet" "getDisplay_0" #[]) "getCurrent_0" #[]) l_gameCanvasRunnableInterface) (do pure (<- JR.ne (<- JR.call l_allbinaryGameCanvasRunnableInterface "getType_0" #[]) (<- JR.call (<- JR.getStatic "NullGameCanvasRunnable" "NULL_GAME_CANVAS_RUNNABLE") "getType_0" #[])))) then
+                    let _ := (<- JR.callInherited this "GameMidlet" "setDisplay_1" #[l_gameCanvasRunnableInterface])
+                    pure ()
                 let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
                 pure ()
             else
-                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "EXIT_COMMAND")) then
-                    if JR.truth (<- JR.eq (<- JR.call (<- JR.call (<- JR.callStatic "GameMidletEventHandler" "getInstance_0" #[]) "getEventListenerInterfaceListP_0" #[]) "size_0" #[]) (JV.int 0)) then
-                        let _ := (<- JR.callInherited this "GameMidlet" "exitProgress_1" #[(JV.bool true)])
-                        pure ()
-                    let _ := (<- JR.call (<- JR.callStatic "GameMidletEventHandler" "getInstance_0" #[]) "fireEvent_1" #[(<- JR.new "DemoGameMidletEvent" #[this, (<- JR.getField (<- JR.callStatic "DemoGameMidletStateFactory" "getInstance_0" #[]) "NONE")])])
+                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "CLOSE_AND_SHOW_GAME_CANVAS")) then
+                    let mut l_menuListener : JV := l_displayable
+                    let _ := (<- JR.call l_menuListener "close_0" #[])
+                    let _ := (<- JR.callInherited this "GameMidlet" "setDisplay_1" #[l_gameCanvasRunnableInterface])
+                    let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
                     pure ()
                 else
-                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "EXIT_WITHOUT_PROGRESS_COMMAND")) then
-                        let _ := (<- JR.callInherited this "GameMidlet" "exitProgress_1" #[(JV.bool false)])
+                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "EXIT_COMMAND")) then
+                        if JR.truth (<- JR.eq (<- JR.call (<- JR.call (<- JR.callStatic "GameMidletEventHandler" "getInstance_0" #[]) "getEventListenerInterfaceListP_0" #[]) "size_0" #[]) (JV.int 0)) then
+                            let _ := (<- JR.callInherited this "GameMidlet" "exitProgress_1" #[(JV.bool true)])
+                            pure ()
+                        let _ := (<- JR.call (<- JR.callStatic "GameMidletEventHandler" "getInstance_0" #[]) "fireEvent_1" #[(<- JR.new "DemoGameMidletEvent" #[this, (<- JR.getField (<- JR.callStatic "DemoGameMidletStateFactory" "getInstance_0" #[]) "NONE")])])
                         pure ()
                     else
-                        if JR.truth (<- JR.cor (<- JR.cor (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "START_COMMAND")) (do pure (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "RESTART_COMMAND")))) (do pure (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "CONTINUE_COMMAND")))) then
-                            if JR.truth (<- JR.cor (<- JR.ne (<- JR.call (<- JR.getField this "gameMidletStateFactory") "getCurrentGameState_0" #[]) (<- JR.getField (<- JR.getField this "gameStateFactory") "PLAYING_GAME_STATE")) (do pure (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "RESTART_COMMAND")))) then
-                                if JR.truth (<- JR.call (<- JR.getField this "gameStartTimeHelper") "isTimeTNT_0" #[]) then
-                                    if JR.truth (<- JR.cand (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "START_COMMAND")) (do pure (<- JR.call this "isDemoLoading_0" #[]))) then
-                                        let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "putF_3" #[(JV.str "Trying to Start Game Before Loading Complete"), this, (<- JR.getField (<- JR.getField this "midletStrings") "COMMAND_ACTION")])
-                                        pure ()
-                                    else
-                                        JR.setField this "startedBefore" (JV.bool true)
-                                        let _ := (<- JR.call this "createGame_0" #[])
-                                        let _ := (<- JR.call (<- JR.getField this "gameMidletStateFactory") "setCurrentGameState_1" #[(<- JR.getField (<- JR.getField this "gameStateFactory") "PLAYING_GAME_STATE")])
-                                        pure ()
-                                    pure ()
-                                else
-                                    let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "putF_3" #[(JV.str "Starting Game Too Often"), this, (<- JR.getField (<- JR.getField this "midletStrings") "COMMAND_ACTION")])
-                                    pure ()
-                                pure ()
-                            else
-                                let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "putF_3" #[(JV.str "Already in playing state"), this, (<- JR.getField this "COMMAND_ACTION")])
-                                pure ()
+                        if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "EXIT_WITHOUT_PROGRESS_COMMAND")) then
+                            let _ := (<- JR.callInherited this "GameMidlet" "exitProgress_1" #[(JV.bool false)])
                             pure ()
                         else
-                            if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "BUY_COMMAND")) then
-                                let mut l_inApplicationPurchaseFactory : JV := (<- JR.callStatic "InApplicationPurchaseFactory" "getInstance_0" #[])
-                                let mut l_list : JV := (<- JR.call (<- JR.callStatic "LockableFeatureFactory" "getInstance_0" #[]) "getList_0" #[])
-                                let mut l_lockableFeature : JV := (<- JR.call l_list "get_1" #[(JV.int 0)])
-                                if JR.truth (<- JR.cand (<- JR.gt (<- JR.call l_list "size_0" #[]) (JV.int 0)) (do pure (JR.not (<- JR.call l_inApplicationPurchaseFactory "isPurchased_1" #[l_lockableFeature])))) then
-                                    let _ := (<- JR.call l_inApplicationPurchaseFactory "purchase_1" #[l_lockableFeature])
+                            if JR.truth (<- JR.cor (<- JR.cor (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "START_COMMAND")) (do pure (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "RESTART_COMMAND")))) (do pure (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "CONTINUE_COMMAND")))) then
+                                if JR.truth (<- JR.cor (<- JR.ne (<- JR.call (<- JR.getField this "gameMidletStateFactory") "getCurrentGameState_0" #[]) (<- JR.getField (<- JR.getField this "gameStateFactory") "PLAYING_GAME_STATE")) (do pure (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "RESTART_COMMAND")))) then
+                                    if JR.truth (<- JR.call (<- JR.getField this "gameStartTimeHelper") "isTimeTNT_0" #[]) then
+                                        if JR.truth (<- JR.cand (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "START_COMMAND")) (do pure (<- JR.call this "isDemoLoading_0" #[]))) then
+                                            let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "putF_3" #[(JV.str "Trying to Start Game Before Loading Complete"), this, (<- JR.getField (<- JR.getField this "midletStrings") "COMMAND_ACTION")])
+                                            pure ()
+                                        else
+                                            JR.setField this "startedBefore" (JV.bool true)
+                                            let _ := (<- JR.call this "createGame_0" #[])
+                                            let _ := (<- JR.call (<- JR.getField this "gameMidletStateFactory") "setCurrentGameState_1" #[(<- JR.getField (<- JR.getField this "gameStateFactory") "PLAYING_GAME_STATE")])
+                                            pure ()
+                                        pure ()
+                                    else
+                                        let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "putF_3" #[(JV.str "Starting Game Too Often"), this, (<- JR.getField (<- JR.getField this "midletStrings") "COMMAND_ACTION")])
+                                        pure ()
                                     pure ()
                                 else
-                                    let _ := (<- JR.call (<- JR.callStatic "TextNotificationUtil" "getInstance_0" #[]) "fireSuccess_1" #[(JV.str "Already Purchased")])
+                                    let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "putF_3" #[(JV.str "Already in playing state"), this, (<- JR.getField this "COMMAND_ACTION")])
                                     pure ()
                                 pure ()
                             else
-                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "QUIT_COMMAND")) then
-                                    if JR.truth (<- JR.call (<- JR.getField this "gameStartTimeHelper") "isTimeTNT_0" #[]) then
-                                        if JR.truth (<- JR.instanceOf l_displayable "HighScoreTextBox") then
-                                            let mut l_menuListener : JV := l_displayable
-                                            let _ := (<- JR.call l_menuListener "close_0" #[])
-                                            pure ()
-                                        let _ := (<- JR.call this "stopGameCanvasRunnableInterface_0" #[])
-                                        let _ := (<- JR.call (<- JR.getField this "gameMidletStateFactory") "setCurrentGameState_1" #[(<- JR.getField (<- JR.getField this "gameStateFactory") "NO_GAME_STATE")])
-                                        let _ := (<- JR.call this "setDemo_0" #[])
+                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "BUY_COMMAND")) then
+                                    let mut l_inApplicationPurchaseFactory : JV := (<- JR.callStatic "InApplicationPurchaseFactory" "getInstance_0" #[])
+                                    let mut l_list : JV := (<- JR.call (<- JR.callStatic "LockableFeatureFactory" "getInstance_0" #[]) "getList_0" #[])
+                                    let mut l_lockableFeature : JV := (<- JR.call l_list "get_1" #[(JV.int 0)])
+                                    if JR.truth (<- JR.cand (<- JR.gt (<- JR.call l_list "size_0" #[]) (JV.int 0)) (do pure (JR.not (<- JR.call l_inApplicationPurchaseFactory "isPurchased_1" #[l_lockableFeature])))) then
+                                        let _ := (<- JR.call l_inApplicationPurchaseFactory "purchase_1" #[l_lockableFeature])
+                                        pure ()
+                                    else
+                                        let _ := (<- JR.call (<- JR.callStatic "TextNotificationUtil" "getInstance_0" #[]) "fireSuccess_1" #[(JV.str "Already Purchased")])
                                         pure ()
                                     pure ()
                                 else
-                                    if JR.truth (<- JR.eq l_command (<- JR.getField (<- JR.getField this "myCommandsFactory") "RESUME_COMMAND")) then
-                                        let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
+                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "QUIT_COMMAND")) then
+                                        if JR.truth (<- JR.call (<- JR.getField this "gameStartTimeHelper") "isTimeTNT_0" #[]) then
+                                            if JR.truth (<- JR.instanceOf l_displayable "HighScoreTextBox") then
+                                                let mut l_menuListener : JV := l_displayable
+                                                let _ := (<- JR.call l_menuListener "close_0" #[])
+                                                pure ()
+                                            let _ := (<- JR.call this "stopGameCanvasRunnableInterface_0" #[])
+                                            let _ := (<- JR.call (<- JR.getField this "gameMidletStateFactory") "setCurrentGameState_1" #[(<- JR.getField (<- JR.getField this "gameStateFactory") "NO_GAME_STATE")])
+                                            let _ := (<- JR.call this "setDemo_0" #[])
+                                            pure ()
                                         pure ()
                                     else
-                                        if JR.truth (<- JR.eq l_command (<- JR.getField (<- JR.getField this "myCommandsFactory") "PAUSE_COMMAND")) then
-                                            let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
+                                        if JR.truth (<- JR.eq l_command (<- JR.getField (<- JR.getField this "myCommandsFactory") "RESUME_COMMAND")) then
+                                            let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
                                             pure ()
                                         else
-                                            if JR.truth (<- JR.eq l_command (<- JR.getField (<- JR.getField this "myCommandsFactory") "SET_DISPLAYABLE")) then
+                                            if JR.truth (<- JR.eq l_command (<- JR.getField (<- JR.getField this "myCommandsFactory") "PAUSE_COMMAND")) then
                                                 let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
-                                                let _ := (<- JR.callInherited this "GameMidlet" "setDisplay_1" #[l_displayable])
                                                 pure ()
                                             else
-                                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE")) then
+                                                if JR.truth (<- JR.eq l_command (<- JR.getField (<- JR.getField this "myCommandsFactory") "SET_DISPLAYABLE")) then
                                                     let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
-                                                    let mut l_menuListener : JV := l_displayable
-                                                    let _ := (<- JR.call l_menuListener "open_0" #[])
                                                     let _ := (<- JR.callInherited this "GameMidlet" "setDisplay_1" #[l_displayable])
                                                     pure ()
                                                 else
-                                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "START_TRACE")) then
-                                                        let _ := (<- JR.call (<- JR.getField this "debugInterface") "start_0" #[])
-                                                        let mut l_gameCanvas : JV := l_allbinaryGameCanvasRunnableInterface
-                                                        let _ := (<- JR.call l_gameCanvas "addCommand_1" #[(<- JR.getField l_gameCommandsFactory "STOP_TRACE")])
-                                                        let _ := (<- JR.call l_gameCanvas "removeCommand_1" #[(<- JR.getField l_gameCommandsFactory "START_TRACE")])
+                                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE")) then
+                                                        let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
+                                                        let mut l_menuListener : JV := l_displayable
+                                                        let _ := (<- JR.call l_menuListener "open_0" #[])
+                                                        let _ := (<- JR.callInherited this "GameMidlet" "setDisplay_1" #[l_displayable])
                                                         pure ()
                                                     else
-                                                        if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "STOP_TRACE")) then
-                                                            let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
-                                                            let _ := (<- JR.call (<- JR.getField this "debugInterface") "stop_0" #[])
-                                                            let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
+                                                        if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "START_TRACE")) then
+                                                            let _ := (<- JR.call (<- JR.getField this "debugInterface") "start_0" #[])
                                                             let mut l_gameCanvas : JV := l_allbinaryGameCanvasRunnableInterface
-                                                            let _ := (<- JR.call l_gameCanvas "addCommand_1" #[(<- JR.getField l_gameCommandsFactory "START_TRACE")])
-                                                            let _ := (<- JR.call l_gameCanvas "removeCommand_1" #[(<- JR.getField l_gameCommandsFactory "STOP_TRACE")])
+                                                            let _ := (<- JR.call l_gameCanvas "addCommand_1" #[(<- JR.getField l_gameCommandsFactory "STOP_TRACE")])
+                                                            let _ := (<- JR.call l_gameCanvas "removeCommand_1" #[(<- JR.getField l_gameCommandsFactory "START_TRACE")])
                                                             pure ()
                                                         else
-                                                            if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DEFAULT_OPTIONS")) then
-                                                                let mut l_tempDisplayable : JV := l_displayable
-                                                                if JR.truth (<- JR.instanceOf l_tempDisplayable "GameOptionsForm") then
-                                                                    let _ := (<- JR.call (<- JR.callStatic "GameFeatureFormUtil" "getInstance_0" #[]) "setDefault_1" #[l_tempDisplayable])
-                                                                    pure ()
+                                                            if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "STOP_TRACE")) then
+                                                                let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
+                                                                let _ := (<- JR.call (<- JR.getField this "debugInterface") "stop_0" #[])
+                                                                let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
+                                                                let mut l_gameCanvas : JV := l_allbinaryGameCanvasRunnableInterface
+                                                                let _ := (<- JR.call l_gameCanvas "addCommand_1" #[(<- JR.getField l_gameCommandsFactory "START_TRACE")])
+                                                                let _ := (<- JR.call l_gameCanvas "removeCommand_1" #[(<- JR.getField l_gameCommandsFactory "STOP_TRACE")])
                                                                 pure ()
                                                             else
-                                                                if JR.truth (<- JR.eq l_command (<- JR.getStatic "GameInputMappingInstructionsCanvas" "DISPLAY")) then
+                                                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DEFAULT_OPTIONS")) then
                                                                     let mut l_tempDisplayable : JV := l_displayable
-                                                                    if JR.truth (<- JR.instanceOf l_tempDisplayable "GameInputMappingCanvas") then
-                                                                        let mut l_gameInputMappingCanvas : JV := l_tempDisplayable
-                                                                        let _ := (<- JR.call l_gameInputMappingCanvas "update_0" #[])
+                                                                    if JR.truth (<- JR.instanceOf l_tempDisplayable "GameOptionsForm") then
+                                                                        let _ := (<- JR.call (<- JR.callStatic "GameFeatureFormUtil" "getInstance_0" #[]) "setDefault_1" #[l_tempDisplayable])
                                                                         pure ()
-                                                                    let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getInputMappingInstructionsCanvas_0" #[])])
                                                                     pure ()
                                                                 else
-                                                                    if JR.truth (<- JR.call (<- JR.callStatic "HighScoreCommandsFactory" "getInstance_0" #[]) "isHighScoreCommand_1" #[l_command]) then
+                                                                    if JR.truth (<- JR.eq l_command (<- JR.getStatic "GameInputMappingInstructionsCanvas" "DISPLAY")) then
                                                                         let mut l_tempDisplayable : JV := l_displayable
-                                                                        if JR.truth (<- JR.instanceOf l_tempDisplayable "HighScoresCanvas") then
-                                                                            let mut l_highScoresCanvas : JV := l_tempDisplayable
-                                                                            let _ := (<- JR.call l_highScoresCanvas "updateCommand_1" #[l_command])
+                                                                        if JR.truth (<- JR.instanceOf l_tempDisplayable "GameInputMappingCanvas") then
+                                                                            let mut l_gameInputMappingCanvas : JV := l_tempDisplayable
+                                                                            let _ := (<- JR.call l_gameInputMappingCanvas "update_0" #[])
                                                                             pure ()
+                                                                        let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getInputMappingInstructionsCanvas_0" #[])])
                                                                         pure ()
                                                                     else
-                                                                        if JR.truth (<- JR.eq l_command (<- JR.getField (<- JR.callStatic "HighScoreCommands" "getInstance_0" #[]) "DISPLAY")) then
-                                                                            let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "createHighScoresCanvas_0" #[])])
+                                                                        if JR.truth (<- JR.call (<- JR.callStatic "HighScoreCommandsFactory" "getInstance_0" #[]) "isHighScoreCommand_1" #[l_command]) then
+                                                                            let mut l_tempDisplayable : JV := l_displayable
+                                                                            if JR.truth (<- JR.instanceOf l_tempDisplayable "HighScoresCanvas") then
+                                                                                let mut l_highScoresCanvas : JV := l_tempDisplayable
+                                                                                let _ := (<- JR.call l_highScoresCanvas "updateCommand_1" #[l_command])
+                                                                                pure ()
                                                                             pure ()
                                                                         else
-                                                                            if JR.truth (<- JR.eq l_command (<- JR.getStatic "GameInputMappingInstructionsCanvas" "CLOSE")) then
-                                                                                let mut l_menuListener : JV := l_displayable
-                                                                                let _ := (<- JR.call l_menuListener "close_0" #[])
-                                                                                let _ := (<- JR.call this "commandAction_2" #[(<- JR.getStatic "GameInputMappingCanvas" "DISPLAY"), (<- JR.getStatic "NullCanvas" "NULL_CANVAS")])
+                                                                            if JR.truth (<- JR.eq l_command (<- JR.getField (<- JR.callStatic "HighScoreCommands" "getInstance_0" #[]) "DISPLAY")) then
+                                                                                let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "createHighScoresCanvas_0" #[])])
                                                                                 pure ()
                                                                             else
-                                                                                if JR.truth (<- JR.eq l_command (<- JR.getStatic "GameInputMappingCanvas" "DISPLAY")) then
-                                                                                    if JR.truth (<- JR.callStatic "J2MEUtil" "isHTML_0" #[]) then
-                                                                                        let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
-                                                                                        pure ()
-                                                                                    let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getInputMappingCanvas_0" #[])])
+                                                                                if JR.truth (<- JR.eq l_command (<- JR.getStatic "GameInputMappingInstructionsCanvas" "CLOSE")) then
+                                                                                    let mut l_menuListener : JV := l_displayable
+                                                                                    let _ := (<- JR.call l_menuListener "close_0" #[])
+                                                                                    let _ := (<- JR.call this "commandAction_2" #[(<- JR.getStatic "GameInputMappingCanvas" "DISPLAY"), (<- JR.getStatic "NullCanvas" "NULL_CANVAS")])
                                                                                     pure ()
                                                                                 else
-                                                                                    if JR.truth (<- JR.eq l_command (<- JR.getStatic "GameInputMappingCanvas" "DEFAULT")) then
-                                                                                        let mut l_tempDisplayable : JV := l_displayable
-                                                                                        if JR.truth (<- JR.instanceOf l_tempDisplayable "GameInputMappingCanvas") then
-                                                                                            let mut l_gameInputMappingCanvas : JV := l_tempDisplayable
-                                                                                            let _ := (<- JR.call l_gameInputMappingCanvas "setDefault_0" #[])
+                                                                                    if JR.truth (<- JR.eq l_command (<- JR.getStatic "GameInputMappingCanvas" "DISPLAY")) then
+                                                                                        if JR.truth (<- JR.callStatic "J2MEUtil" "isHTML_0" #[]) then
+                                                                                            let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
                                                                                             pure ()
+                                                                                        let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getInputMappingCanvas_0" #[])])
                                                                                         pure ()
                                                                                     else
-                                                                                        if JR.truth (<- JR.eq l_command (<- JR.getStatic "InGameOptionsForm" "DISPLAY")) then
-                                                                                            let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
-                                                                                            let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
-                                                                                            let _ := (<- JR.call l_progressCanvas "addNormalPortion_2" #[(JV.int 50), (JV.str "In Game Options")])
-                                                                                            let mut l_layerManager : JV := (<- JR.call this "createGameLayerManager_0" #[])
-                                                                                            let mut l_inGameOptionsFormFactory : JV := (<- JR.callStatic "InGameOptionsFormFactory" "getInstance_0" #[])
-                                                                                            let _ := (<- JR.call l_inGameOptionsFormFactory "init_5" #[this, (<- JR.new "InGameFeatures" #[]), (JV.str "Options In Game"), (<- JR.call l_layerManager "getBackgroundBasicColor_0" #[]), (<- JR.call l_layerManager "getForegroundBasicColor_0" #[])])
-                                                                                            let mut l_inGameOptionsForm : JV := (<- JR.call l_inGameOptionsFormFactory "get_0" #[])
-                                                                                            let _ := (<- JR.call l_inGameOptionsForm "setItemStateListener_1" #[l_allbinaryGameCanvasRunnableInterface])
-                                                                                            let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), l_inGameOptionsForm])
+                                                                                        if JR.truth (<- JR.eq l_command (<- JR.getStatic "GameInputMappingCanvas" "DEFAULT")) then
+                                                                                            let mut l_tempDisplayable : JV := l_displayable
+                                                                                            if JR.truth (<- JR.instanceOf l_tempDisplayable "GameInputMappingCanvas") then
+                                                                                                let mut l_gameInputMappingCanvas : JV := l_tempDisplayable
+                                                                                                let _ := (<- JR.call l_gameInputMappingCanvas "setDefault_0" #[])
+                                                                                                pure ()
                                                                                             pure ()
                                                                                         else
-                                                                                            if JR.truth (<- JR.eq l_command (<- JR.getStatic "InGameOptionsForm" "DEFAULT")) then
-                                                                                                let mut l_inGameOptionsForm : JV := (<- JR.call (<- JR.callStatic "InGameOptionsFormFactory" "getInstance_0" #[]) "get_0" #[])
-                                                                                                let _ := (<- JR.call (<- JR.callStatic "GameFeatureFormUtil" "getInstance_0" #[]) "setDefault_1" #[l_inGameOptionsForm])
+                                                                                            if JR.truth (<- JR.eq l_command (<- JR.getStatic "InGameOptionsForm" "DISPLAY")) then
+                                                                                                let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
+                                                                                                let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
+                                                                                                let _ := (<- JR.call l_progressCanvas "addNormalPortion_2" #[(JV.int 50), (JV.str "In Game Options")])
+                                                                                                let mut l_layerManager : JV := (<- JR.call this "createGameLayerManager_0" #[])
+                                                                                                let mut l_inGameOptionsFormFactory : JV := (<- JR.callStatic "InGameOptionsFormFactory" "getInstance_0" #[])
+                                                                                                let _ := (<- JR.call l_inGameOptionsFormFactory "init_5" #[this, (<- JR.new "InGameFeatures" #[]), (JV.str "Options In Game"), (<- JR.call l_layerManager "getBackgroundBasicColor_0" #[]), (<- JR.call l_layerManager "getForegroundBasicColor_0" #[])])
+                                                                                                let mut l_inGameOptionsForm : JV := (<- JR.call l_inGameOptionsFormFactory "get_0" #[])
+                                                                                                let _ := (<- JR.call l_inGameOptionsForm "setItemStateListener_1" #[l_allbinaryGameCanvasRunnableInterface])
+                                                                                                let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), l_inGameOptionsForm])
                                                                                                 pure ()
                                                                                             else
-                                                                                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DISPLAY_OPTIONS")) then
-                                                                                                    let _ := (<- JR.callStatic "AllBinaryMediaManager" "setMuted_1" #[(JV.bool true)])
-                                                                                                    let _ := (<- JR.call this "stopAll_0" #[])
-                                                                                                    let mut l_mainFeatureFactory : JV := (<- JR.callStatic "MainFeatureFactory" "getInstance_0" #[])
-                                                                                                    JR.setField this "isFullScreen" (<- JR.call (<- JR.getField this "features") "isFeature_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
-                                                                                                    let _ := (<- JR.call (<- JR.callStatic "ResizableListenerHandler" "getInstance_0" #[]) "fireEvent_1" #[(JV.bool true)])
-                                                                                                    let _ := (<- JR.call this "setResized_1" #[(JV.bool false)])
-                                                                                                    let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getGameOptionsForm_0" #[])])
+                                                                                                if JR.truth (<- JR.eq l_command (<- JR.getStatic "InGameOptionsForm" "DEFAULT")) then
+                                                                                                    let mut l_inGameOptionsForm : JV := (<- JR.call (<- JR.callStatic "InGameOptionsFormFactory" "getInstance_0" #[]) "get_0" #[])
+                                                                                                    let _ := (<- JR.call (<- JR.callStatic "GameFeatureFormUtil" "getInstance_0" #[]) "setDefault_1" #[l_inGameOptionsForm])
                                                                                                     pure ()
                                                                                                 else
-                                                                                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "CLOSE_OPTIONS")) then
-                                                                                                        let _ := (<- JR.call (<- JR.callStatic "ResizableListenerHandler" "getInstance_0" #[]) "fireEvent_1" #[(JV.bool false)])
-                                                                                                        let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "CLOSE_AND_SHOW_GAME_CANVAS"), l_displayable])
-                                                                                                        let mut l_stringBuffer : JV := (<- JR.new "StringMaker" #[])
-                                                                                                        let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str "Close isFullScreen/change: ")])
-                                                                                                        let _ := (<- JR.call l_stringBuffer "appendboolean_1" #[(<- JR.getField this "isFullScreen")])
-                                                                                                        let _ := (<- JR.call l_stringBuffer "appendboolean_1" #[(<- JR.call (<- JR.getField this "fullScreenUtil") "isScreenChange_1" #[(<- JR.getField this "isFullScreen")])])
-                                                                                                        let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str " isResized: ")])
-                                                                                                        let _ := (<- JR.call l_stringBuffer "appendboolean_1" #[(<- JR.call this "isResized_0" #[])])
-                                                                                                        let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call l_stringBuffer "toString_0" #[]), this, (<- JR.getField this "COMMAND_ACTION")])
-                                                                                                        if JR.truth (<- JR.cor (<- JR.call this "isResized_0" #[]) (do pure (<- JR.call (<- JR.getField this "fullScreenUtil") "isScreenChange_1" #[(<- JR.getField this "isFullScreen")]))) then
-                                                                                                            let _ := (<- JR.call this "updateFullScreen_0" #[])
-                                                                                                            pure ()
-                                                                                                        let _ := (<- JR.callStatic "AllBinaryMediaManager" "setMuted_1" #[(JV.bool false)])
+                                                                                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DISPLAY_OPTIONS")) then
+                                                                                                        let _ := (<- JR.callStatic "AllBinaryMediaManager" "setMuted_1" #[(JV.bool true)])
+                                                                                                        let _ := (<- JR.call this "stopAll_0" #[])
+                                                                                                        let mut l_mainFeatureFactory : JV := (<- JR.callStatic "MainFeatureFactory" "getInstance_0" #[])
+                                                                                                        JR.setField this "isFullScreen" (<- JR.call (<- JR.getField this "features") "isFeature_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
+                                                                                                        let _ := (<- JR.call (<- JR.callStatic "ResizableListenerHandler" "getInstance_0" #[]) "fireEvent_1" #[(JV.bool true)])
+                                                                                                        let _ := (<- JR.call this "setResized_1" #[(JV.bool false)])
+                                                                                                        let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getGameOptionsForm_0" #[])])
                                                                                                         pure ()
                                                                                                     else
-                                                                                                        if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DISPLAY_LOAD_FORM")) then
-                                                                                                            let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
-                                                                                                            let mut l_keyValuePersistance : JV := (<- JR.callStatic "GamePersistanceSingleton" "getInstance_0" #[])
-                                                                                                            let _ := (<- JR.call l_keyValuePersistance "clear_0" #[])
-                                                                                                            let _ := (<- JR.call l_keyValuePersistance "loadAll_1" #[(<- JR.getInherited this "GameMidlet" "abeClientInformation")])
-                                                                                                            if JR.truth (<- JR.eq (<- JR.call this "getLoadGameForm_0" #[]) (<- JR.callStatic "CommandForm" "getNullCommandForm_0" #[])) then
-                                                                                                                let mut l_layerManager : JV := (<- JR.call this "createGameLayerManager_0" #[])
-                                                                                                                let _ := (<- JR.call this "setLoadGameForm_1" #[(<- JR.new "LoadGameForm" #[this, (JV.str "Load Game"), (<- JR.call l_layerManager "getBackgroundBasicColor_0" #[]), (<- JR.call l_layerManager "getForegroundBasicColor_0" #[])])])
+                                                                                                        if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "CLOSE_OPTIONS")) then
+                                                                                                            let _ := (<- JR.call (<- JR.callStatic "ResizableListenerHandler" "getInstance_0" #[]) "fireEvent_1" #[(JV.bool false)])
+                                                                                                            let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "CLOSE_AND_SHOW_GAME_CANVAS"), l_displayable])
+                                                                                                            let mut l_stringBuffer : JV := (<- JR.new "StringMaker" #[])
+                                                                                                            let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str "Close isFullScreen/change: ")])
+                                                                                                            let _ := (<- JR.call l_stringBuffer "appendboolean_1" #[(<- JR.getField this "isFullScreen")])
+                                                                                                            let _ := (<- JR.call l_stringBuffer "appendboolean_1" #[(<- JR.call (<- JR.getField this "fullScreenUtil") "isScreenChange_1" #[(<- JR.getField this "isFullScreen")])])
+                                                                                                            let _ := (<- JR.call l_stringBuffer "append_1" #[(JV.str " isResized: ")])
+                                                                                                            let _ := (<- JR.call l_stringBuffer "appendboolean_1" #[(<- JR.call this "isResized_0" #[])])
+                                                                                                            let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call l_stringBuffer "toString_0" #[]), this, (<- JR.getField this "COMMAND_ACTION")])
+                                                                                                            if JR.truth (<- JR.cor (<- JR.call this "isResized_0" #[]) (do pure (<- JR.call (<- JR.getField this "fullScreenUtil") "isScreenChange_1" #[(<- JR.getField this "isFullScreen")]))) then
+                                                                                                                let _ := (<- JR.call this "updateFullScreen_0" #[])
                                                                                                                 pure ()
-                                                                                                            else
-                                                                                                                let _ := (<- JR.call (<- JR.call this "getLoadGameForm_0" #[]) "update_0" #[])
-                                                                                                                pure ()
-                                                                                                            let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getLoadGameForm_0" #[])])
+                                                                                                            let _ := (<- JR.callStatic "AllBinaryMediaManager" "setMuted_1" #[(JV.bool false)])
                                                                                                             pure ()
                                                                                                         else
-                                                                                                            if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "LOAD_FILE")) then
-                                                                                                                let mut l_loadGameForm : JV := (<- JR.call this "getLoadGameForm_0" #[])
-                                                                                                                let mut l_index : JV := (JR.asI (<- JR.call l_loadGameForm "getSelectedId_0" #[]))
-                                                                                                                if JR.truth (<- JR.ne l_index (JV.int (-1))) then
-                                                                                                                    let mut l_keyValuePersistance : JV := (<- JR.callStatic "GamePersistanceSingleton" "getInstance_0" #[])
-                                                                                                                    let _ := (<- JR.callInherited this "GameMidlet" "setStartStateHashtable_1" #[(<- JR.call l_keyValuePersistance "get_1" #[l_index])])
-                                                                                                                    let mut l_menuListener : JV := (<- JR.call this "getLoadGameForm_0" #[])
-                                                                                                                    let _ := (<- JR.call l_menuListener "close_0" #[])
-                                                                                                                    let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call (<- JR.callStatic "BasicMotionGesturesHandler" "getInstance_0" #[]) "toString_0" #[]), this, (<- JR.getField this "COMMAND_ACTION")])
-                                                                                                                    let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "START_COMMAND"), (<- JR.getStatic "NullCanvas" "NULL_CANVAS")])
-                                                                                                                    let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call (<- JR.callStatic "BasicMotionGesturesHandler" "getInstance_0" #[]) "toString_0" #[]), this, (<- JR.getField this "COMMAND_ACTION")])
+                                                                                                            if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DISPLAY_LOAD_FORM")) then
+                                                                                                                let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
+                                                                                                                let mut l_keyValuePersistance : JV := (<- JR.callStatic "GamePersistanceSingleton" "getInstance_0" #[])
+                                                                                                                let _ := (<- JR.call l_keyValuePersistance "clear_0" #[])
+                                                                                                                let _ := (<- JR.call l_keyValuePersistance "loadAll_1" #[(<- JR.getInherited this "GameMidlet" "abeClientInformation")])
+                                                                                                                if JR.truth (<- JR.eq (<- JR.call this "getLoadGameForm_0" #[]) (<- JR.callStatic "CommandForm" "getNullCommandForm_0" #[])) then
+                                                                                                                    let mut l_layerManager : JV := (<- JR.call this "createGameLayerManager_0" #[])
+                                                                                                                    let _ := (<- JR.call this "setLoadGameForm_1" #[(<- JR.new "LoadGameForm" #[this, (JV.str "Load Game"), (<- JR.call l_layerManager "getBackgroundBasicColor_0" #[]), (<- JR.call l_layerManager "getForegroundBasicColor_0" #[])])])
                                                                                                                     pure ()
+                                                                                                                else
+                                                                                                                    let _ := (<- JR.call (<- JR.call this "getLoadGameForm_0" #[]) "update_0" #[])
+                                                                                                                    pure ()
+                                                                                                                let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getLoadGameForm_0" #[])])
                                                                                                                 pure ()
                                                                                                             else
-                                                                                                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DELETE_FILE")) then
+                                                                                                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "LOAD_FILE")) then
                                                                                                                     let mut l_loadGameForm : JV := (<- JR.call this "getLoadGameForm_0" #[])
-                                                                                                                    let mut l_index : JV := (JR.asI (<- JR.call l_loadGameForm "getSelectedText_0" #[]))
+                                                                                                                    let mut l_index : JV := (JR.asI (<- JR.call l_loadGameForm "getSelectedId_0" #[]))
                                                                                                                     if JR.truth (<- JR.ne l_index (JV.int (-1))) then
                                                                                                                         let mut l_keyValuePersistance : JV := (<- JR.callStatic "GamePersistanceSingleton" "getInstance_0" #[])
-                                                                                                                        let _ := (<- JR.call l_keyValuePersistance "delete_2" #[(<- JR.getInherited this "GameMidlet" "abeClientInformation"), l_index])
-                                                                                                                        let _ := (<- JR.call l_keyValuePersistance "clear_0" #[])
-                                                                                                                        let _ := (<- JR.call l_keyValuePersistance "loadAllSize_2" #[(<- JR.getInherited this "GameMidlet" "abeClientInformation"), (JV.int 1)])
-                                                                                                                        let _ := (<- JR.call (<- JR.call this "getLoadGameForm_0" #[]) "update_0" #[])
+                                                                                                                        let _ := (<- JR.callInherited this "GameMidlet" "setStartStateHashtable_1" #[(<- JR.call l_keyValuePersistance "get_1" #[l_index])])
+                                                                                                                        let mut l_menuListener : JV := (<- JR.call this "getLoadGameForm_0" #[])
+                                                                                                                        let _ := (<- JR.call l_menuListener "close_0" #[])
+                                                                                                                        let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call (<- JR.callStatic "BasicMotionGesturesHandler" "getInstance_0" #[]) "toString_0" #[]), this, (<- JR.getField this "COMMAND_ACTION")])
+                                                                                                                        let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "START_COMMAND"), (<- JR.getStatic "NullCanvas" "NULL_CANVAS")])
+                                                                                                                        let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call (<- JR.callStatic "BasicMotionGesturesHandler" "getInstance_0" #[]) "toString_0" #[]), this, (<- JR.getField this "COMMAND_ACTION")])
                                                                                                                         pure ()
                                                                                                                     pure ()
                                                                                                                 else
-                                                                                                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "SAVE")) then
-                                                                                                                        let mut l_keyValuePersistance : JV := (<- JR.callStatic "GamePersistanceSingleton" "getInstance_0" #[])
-                                                                                                                        let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
-                                                                                                                        let _ := (<- JR.call l_keyValuePersistance "save_2" #[(<- JR.getInherited this "GameMidlet" "abeClientInformation"), (<- JR.call this "getCurrentStateHashtable_0" #[])])
-                                                                                                                        let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
+                                                                                                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DELETE_FILE")) then
+                                                                                                                        let mut l_loadGameForm : JV := (<- JR.call this "getLoadGameForm_0" #[])
+                                                                                                                        let mut l_index : JV := (JR.asI (<- JR.call l_loadGameForm "getSelectedText_0" #[]))
+                                                                                                                        if JR.truth (<- JR.ne l_index (JV.int (-1))) then
+                                                                                                                            let mut l_keyValuePersistance : JV := (<- JR.callStatic "GamePersistanceSingleton" "getInstance_0" #[])
+                                                                                                                            let _ := (<- JR.call l_keyValuePersistance "delete_2" #[(<- JR.getInherited this "GameMidlet" "abeClientInformation"), l_index])
+                                                                                                                            let _ := (<- JR.call l_keyValuePersistance "clear_0" #[])
+                                                                                                                            let _ := (<- JR.call l_keyValuePersistance "loadAllSize_2" #[(<- JR.getInherited this "GameMidlet" "abeClientInformation"), (JV.int 1)])
+                                                                                                                            let _ := (<- JR.call (<- JR.call this "getLoadGameForm_0" #[]) "update_0" #[])
+                                                                                                                            pure ()
                                                                                                                         pure ()
                                                                                                                     else
-                                                                                                                        if JR.truth (<- JR.eq l_command (<- JR.getStatic "HighScoreUtil" "SUBMIT_TEXTBOX_COMMAND")) then
-                                                                                                                            let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "putF_3" #[(JV.str "Submitted Score"), this, (<- JR.getField this "COMMAND_ACTION")])
-                                                                                                                            if JR.truth (<- JR.instanceOf l_displayable "HighScoreTextBox") then
-                                                                                                                                let mut l_highScoreTextBox : JV := l_displayable
-                                                                                                                                JR.setField l_highScoreTextBox "submitted" (JV.bool true)
-                                                                                                                                pure ()
-                                                                                                                            let _ := (<- JR.call l_allbinaryGameCanvasRunnableInterface "setHighScoreSubmitted_1" #[(JV.bool true)])
-                                                                                                                            let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "CLOSE_AND_SHOW_GAME_CANVAS"), l_displayable])
+                                                                                                                        if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "SAVE")) then
+                                                                                                                            let mut l_keyValuePersistance : JV := (<- JR.callStatic "GamePersistanceSingleton" "getInstance_0" #[])
+                                                                                                                            let _ := (<- JR.call this "pauseAppBackground_1" #[(JV.bool false)])
+                                                                                                                            let _ := (<- JR.call l_keyValuePersistance "save_2" #[(<- JR.getInherited this "GameMidlet" "abeClientInformation"), (<- JR.call this "getCurrentStateHashtable_0" #[])])
+                                                                                                                            let _ := (<- JR.call this "unPauseAppBackground_1" #[(JV.bool false)])
                                                                                                                             pure ()
                                                                                                                         else
-                                                                                                                            if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DISPLAY_ABOUT")) then
-                                                                                                                                let _ := (<- JR.call (<- JR.getField this "aboutCommandProcessor") "process_3" #[this, (<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getAboutCanvas_0" #[])])
+                                                                                                                            if JR.truth (<- JR.eq l_command (<- JR.getStatic "HighScoreUtil" "SUBMIT_TEXTBOX_COMMAND")) then
+                                                                                                                                let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "putF_3" #[(JV.str "Submitted Score"), this, (<- JR.getField this "COMMAND_ACTION")])
+                                                                                                                                if JR.truth (<- JR.instanceOf l_displayable "HighScoreTextBox") then
+                                                                                                                                    let mut l_highScoreTextBox : JV := l_displayable
+                                                                                                                                    JR.setField l_highScoreTextBox "submitted" (JV.bool true)
+                                                                                                                                    pure ()
+                                                                                                                                let _ := (<- JR.call l_allbinaryGameCanvasRunnableInterface "setHighScoreSubmitted_1" #[(JV.bool true)])
+                                                                                                                                let _ := (<- JR.call this "commandAction_2" #[(<- JR.getField l_gameCommandsFactory "CLOSE_AND_SHOW_GAME_CANVAS"), l_displayable])
                                                                                                                                 pure ()
                                                                                                                             else
-                                                                                                                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "OPEN_WEB_URL")) then
-                                                                                                                                    let _ := (<- JR.call (<- JR.getField this "webCommandProcessor") "process_3" #[this, (<- JR.getField l_gameCommandsFactory "OPEN_WEB_URL"), (<- JR.getStatic "NullCanvas" "NULL_CANVAS")])
+                                                                                                                                if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "DISPLAY_ABOUT")) then
+                                                                                                                                    let _ := (<- JR.call (<- JR.getField this "aboutCommandProcessor") "process_3" #[this, (<- JR.getField l_gameCommandsFactory "SET_MENU_DISPLAYABLE"), (<- JR.call this "getAboutCanvas_0" #[])])
                                                                                                                                     pure ()
                                                                                                                                 else
-                                                                                                                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "TOGGLE_KEYBOARD")) then
-                                                                                                                                        let mut l_virtualKeyboardEventHandler : JV := (<- JR.callStatic "VirtualKeyboardEventHandler" "getInstance_0" #[])
-                                                                                                                                        let _ := (<- JR.call l_virtualKeyboardEventHandler "fireEvent_1" #[(<- JR.getField l_virtualKeyboardEventHandler "SHOW_EVENT")])
+                                                                                                                                    if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "OPEN_WEB_URL")) then
+                                                                                                                                        let _ := (<- JR.call (<- JR.getField this "webCommandProcessor") "process_3" #[this, (<- JR.getField l_gameCommandsFactory "OPEN_WEB_URL"), (<- JR.getStatic "NullCanvas" "NULL_CANVAS")])
                                                                                                                                         pure ()
                                                                                                                                     else
-                                                                                                                                        if JR.truth (<- JR.eq (<- JR.call (<- JR.getField this "tsUtil") "compareTo_2" #[(<- JR.call l_command "getLabel_0" #[]), (<- JR.call (<- JR.getField l_gameCommandsFactory "TOGGLE_FULLSCREEN") "getLabel_0" #[])]) (JV.int 0)) then
-                                                                                                                                            let mut l_mainFeatureFactory : JV := (<- JR.callStatic "MainFeatureFactory" "getInstance_0" #[])
-                                                                                                                                            let mut l_isFullScreen : JV := (<- JR.call (<- JR.getField this "features") "isFeature_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
-                                                                                                                                            if JR.truth l_isFullScreen then
-                                                                                                                                                let _ := (<- JR.call (<- JR.getField this "features") "removeDefault_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
-                                                                                                                                                pure ()
-                                                                                                                                            else
-                                                                                                                                                let _ := (<- JR.call (<- JR.getField this "features") "addDefault_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
-                                                                                                                                                pure ()
-                                                                                                                                            let _ := (<- JR.call this "updateFullScreen_0" #[])
+                                                                                                                                        if JR.truth (<- JR.eq l_command (<- JR.getField l_gameCommandsFactory "TOGGLE_KEYBOARD")) then
+                                                                                                                                            let mut l_virtualKeyboardEventHandler : JV := (<- JR.callStatic "VirtualKeyboardEventHandler" "getInstance_0" #[])
+                                                                                                                                            let _ := (<- JR.call l_virtualKeyboardEventHandler "fireEvent_1" #[(<- JR.getField l_virtualKeyboardEventHandler "SHOW_EVENT")])
                                                                                                                                             pure ()
-        pure ()
-    catch jex2 =>
-        if (<- JR.isInstanceOfAny jex2 #["Exception"]) then
-            let mut l_e : JV := jex2
-            let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "put_4" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField (<- JR.getInherited this "GameMidlet" "commonStrings") "EXCEPTION_LABEL")]) "append_1" #[(<- JR.call l_command "getLabel_0" #[])]) "toString_0" #[]), this, (<- JR.getField (<- JR.getField this "midletStrings") "COMMAND_ACTION"), l_e])
-            if JR.truth (<- JR.ne l_command (<- JR.getField (<- JR.callStatic "GameCommandsFactory" "getInstance_0" #[]) "EXIT_COMMAND")) then
-                let _ := (<- JR.callInherited this "GameMidlet" "exitProgress_1" #[(JV.bool false)])
-                pure ()
+                                                                                                                                        else
+                                                                                                                                            if JR.truth (<- JR.eq (<- JR.call (<- JR.getField this "tsUtil") "compareTo_2" #[(<- JR.call l_command "getLabel_0" #[]), (<- JR.call (<- JR.getField l_gameCommandsFactory "TOGGLE_FULLSCREEN") "getLabel_0" #[])]) (JV.int 0)) then
+                                                                                                                                                let mut l_mainFeatureFactory : JV := (<- JR.callStatic "MainFeatureFactory" "getInstance_0" #[])
+                                                                                                                                                let mut l_isFullScreen : JV := (<- JR.call (<- JR.getField this "features") "isFeature_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
+                                                                                                                                                if JR.truth l_isFullScreen then
+                                                                                                                                                    let _ := (<- JR.call (<- JR.getField this "features") "removeDefault_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
+                                                                                                                                                    pure ()
+                                                                                                                                                else
+                                                                                                                                                    let _ := (<- JR.call (<- JR.getField this "features") "addDefault_1" #[(<- JR.getField l_mainFeatureFactory "FULL_SCREEN")])
+                                                                                                                                                    pure ()
+                                                                                                                                                let _ := (<- JR.call this "updateFullScreen_0" #[])
+                                                                                                                                                pure ()
             pure ()
-        else
-            throw jex2
+        catch jex2 =>
+            if (<- JR.isInstanceOfAny jex2 #["Exception"]) then
+                let mut l_e : JV := jex2
+                let _ := (<- JR.call (<- JR.getInherited this "GameMidlet" "logUtil") "put_4" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField (<- JR.getInherited this "GameMidlet" "commonStrings") "EXCEPTION_LABEL")]) "append_1" #[(<- JR.call l_command "getLabel_0" #[])]) "toString_0" #[]), this, (<- JR.getField (<- JR.getField this "midletStrings") "COMMAND_ACTION"), l_e])
+                if JR.truth (<- JR.ne l_command (<- JR.getField (<- JR.callStatic "GameCommandsFactory" "getInstance_0" #[]) "EXIT_COMMAND")) then
+                    let _ := (<- JR.callInherited this "GameMidlet" "exitProgress_1" #[(JV.bool false)])
+                    pure ()
+                pure ()
+            else
+                throw jex2
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -653,7 +659,7 @@ initialize JR.registerClass {
     super := "ProgressMidlet",
     interfaces := #["CommandListener"],
     isInterface := false,
-    fields := #[("enumerationUtil", JV.null), ("basicColorFactory", JV.null), ("features", JV.null), ("midletStrings", JV.null), ("myCommandsFactory", JV.null), ("gameStrings", JV.null), ("gameAdStateFactory", JV.null), ("gameStateFactory", JV.null), ("tsUtil", JV.null), ("DISPLAYABLE", JV.null), ("COMMAND_NAME", JV.null), ("NO_COMMAND", JV.null), ("NO_DISPLAYABLE", JV.null), ("COMMAND_ACTION", JV.null), ("PAUSE_APP_BACKGROUND", JV.null), ("UN_PAUSE_APP_BACKGROUND", JV.null), ("aboutCommandProcessor", JV.null), ("webCommandProcessor", JV.null), ("gameMidletStateFactory", JV.null), ("gameStartTimeHelper", JV.null), ("fullScreenUtil", JV.null), ("debugInterface", JV.null), ("allbinaryGameCanvasRunnableInterface", JV.null), ("thread", JV.null), ("loadGameForm", JV.null), ("isFullScreen", (JV.bool false)), ("resized_GameMidlet", (JV.bool false)), ("startedBefore", (JV.bool false))],
+    fields := #[("lockObject", JV.null), ("enumerationUtil", JV.null), ("basicColorFactory", JV.null), ("features", JV.null), ("midletStrings", JV.null), ("myCommandsFactory", JV.null), ("gameStrings", JV.null), ("gameAdStateFactory", JV.null), ("gameStateFactory", JV.null), ("tsUtil", JV.null), ("DISPLAYABLE", JV.null), ("COMMAND_NAME", JV.null), ("NO_COMMAND", JV.null), ("NO_DISPLAYABLE", JV.null), ("COMMAND_ACTION", JV.null), ("PAUSE_APP_BACKGROUND", JV.null), ("UN_PAUSE_APP_BACKGROUND", JV.null), ("aboutCommandProcessor", JV.null), ("webCommandProcessor", JV.null), ("gameMidletStateFactory", JV.null), ("gameStartTimeHelper", JV.null), ("fullScreenUtil", JV.null), ("debugInterface", JV.null), ("allbinaryGameCanvasRunnableInterface", JV.null), ("thread", JV.null), ("loadGameForm", JV.null), ("isFullScreen", (JV.bool false)), ("resized_GameMidlet", (JV.bool false)), ("startedBefore", (JV.bool false))],
     statics := #[],
     methods := #[
         ("init_0", #[], false, m_init_0), 

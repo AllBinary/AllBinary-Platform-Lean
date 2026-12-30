@@ -83,7 +83,8 @@ def m_clearRunnable_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_update_0 (this : JV) (jargs : Array JV) : JM JV := do
-    if true then
+    let jmonitor <- JR.enterMonitor this
+    try
         let mut l_commonSeps : JV := (<- JR.callStatic "CommonSeps" "getInstance_0" #[])
         let mut l_features : JV := (<- JR.callStatic "Features" "getInstance_0" #[])
         let mut l_stringMaker : JV := (<- JR.new "StringMaker" #[])
@@ -107,6 +108,8 @@ def m_update_0 (this : JV) (jargs : Array JV) : JM JV := do
                     let _ := (<- JR.call this "setUsedRunnable_1" #[(<- JR.callStatic "NullWaitGameRunnable" "getInstance_0" #[])])
                     pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

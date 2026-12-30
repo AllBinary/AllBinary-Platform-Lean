@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_RecordStoreHighScores
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "logUtil" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
     JR.setField this "commonStrings" (<- JR.callStatic "CommonStrings" "getInstance_0" #[])
     JR.setField this "platformRecordIdUtil" (<- JR.callStatic "PlatformRecordIdUtil" "getInstance_0" #[])
@@ -18,6 +19,7 @@ def jfields (this : JV) : JM JV := do
     pure JV.null
 
 def jclinit : JM JV := do
+    JR.setStatic "RecordStoreHighScores" "CLASS_LOCK_OBJECT" (<- JR.new "SynchObject" #[])
     JR.setStatic "RecordStoreHighScores" "hashTable" (<- JR.call (<- JR.callStatic "StdUtil" "getInstance_0" #[]) "createHashtable_0" #[])
     pure JV.null
 
@@ -29,12 +31,17 @@ def m_getInstance_6 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_heading : JV := (JR.arg jargs 3)
     let mut l_columnTwoHeading : JV := (JR.arg jargs 4)
     let mut l_recordComparatorInterface : JV := (JR.arg jargs 5)
-    let mut l_highScoresCanBeNull : JV := (<- JR.call (<- JR.getStatic "RecordStoreHighScores" "hashTable") "get_1" #[l_highScoreName])
-    if JR.truth (<- JR.eq l_highScoresCanBeNull JV.null) then
-        let mut l_highScores : JV := (<- JR.new "RecordStoreHighScores" #[l_abeClientInformation, l_gameInfo, l_highScoreName, l_heading, l_columnTwoHeading, l_recordComparatorInterface])
-        let _ := (<- JR.call (<- JR.getStatic "RecordStoreHighScores" "hashTable") "put_2" #[(<- JR.call l_highScores "getName_0" #[]), l_highScores])
-        return l_highScores
-    return l_highScoresCanBeNull
+    let jmonitor <- JR.enterMonitor (<- JR.getStatic "RecordStoreHighScores" "CLASS_LOCK_OBJECT")
+    try
+        let mut l_highScoresCanBeNull : JV := (<- JR.call (<- JR.getStatic "RecordStoreHighScores" "hashTable") "get_1" #[l_highScoreName])
+        if JR.truth (<- JR.eq l_highScoresCanBeNull JV.null) then
+            let mut l_highScores : JV := (<- JR.new "RecordStoreHighScores" #[l_abeClientInformation, l_gameInfo, l_highScoreName, l_heading, l_columnTwoHeading, l_recordComparatorInterface])
+            let _ := (<- JR.call (<- JR.getStatic "RecordStoreHighScores" "hashTable") "put_2" #[(<- JR.call l_highScores "getName_0" #[]), l_highScores])
+            return l_highScores
+        return l_highScoresCanBeNull
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_getRecordId_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -44,48 +51,53 @@ def m_getRecordId_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_addHighScore_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_newHighScore : JV := (JR.arg jargs 0)
-    let mut l_recordStore : JV := (<- JR.getStatic "NullRecordStore" "NULL_RECORD_STORE")
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
-        let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(JV.str "Adding HighScore: ")]) "appendlong_1" #[(<- JR.call l_newHighScore "getScore_0" #[])]) "toString_0" #[]), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD")])
-        if JR.truth (<- JR.call this "isTooManyHighScores_0" #[]) then
-            let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Removing Lowest Score"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD")])
-            let _ := (<- JR.call this "removeLowestHighScore_0" #[])
-            pure ()
-        l_recordStore := (<- JR.callStatic "RecordStore" "openRecordStore_2" #[(<- JR.call this "getRecordId_1" #[(<- JR.getField this "abeClientInformation")]), (JV.bool true)])
-        let mut l_highScoreBytes : JV := (<- JR.call l_newHighScore "getAsBytes_0" #[])
-        let mut l_recordId : JV := (JR.asI (<- JR.call l_recordStore "addRecord_3" #[l_highScoreBytes, (JV.int 0), (<- JR.alen l_highScoreBytes)]))
-        let _ := (<- JR.call this "load_0" #[])
-        pure ()
-    catch jex0 =>
-        if (<- JR.isInstanceOfAny jex0 #["RecordStoreException"]) then
-            let mut l_e : JV := jex0
-            let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
-            pure ()
-        else if (<- JR.isInstanceOfAny jex0 #["IOException"]) then
-            let mut l_e : JV := jex0
-            let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
-            pure ()
-        else if (<- JR.isInstanceOfAny jex0 #["Exception"]) then
-            let mut l_e : JV := jex0
-            let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
-            pure ()
-        else
-            throw jex0
-    finally
+        let mut l_recordStore : JV := (<- JR.getStatic "NullRecordStore" "NULL_RECORD_STORE")
         try
-            if JR.truth (<- JR.ne l_recordStore JV.null) then
-                let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(JV.str "Closing RecordStore"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD")])
-                let _ := (<- JR.call l_recordStore "closeRecordStore_0" #[])
+            let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(JV.str "Adding HighScore: ")]) "appendlong_1" #[(<- JR.call l_newHighScore "getScore_0" #[])]) "toString_0" #[]), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD")])
+            if JR.truth (<- JR.call this "isTooManyHighScores_0" #[]) then
+                let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Removing Lowest Score"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD")])
+                let _ := (<- JR.call this "removeLowestHighScore_0" #[])
                 pure ()
+            l_recordStore := (<- JR.callStatic "RecordStore" "openRecordStore_2" #[(<- JR.call this "getRecordId_1" #[(<- JR.getField this "abeClientInformation")]), (JV.bool true)])
+            let mut l_highScoreBytes : JV := (<- JR.call l_newHighScore "getAsBytes_0" #[])
+            let mut l_recordId : JV := (JR.asI (<- JR.call l_recordStore "addRecord_3" #[l_highScoreBytes, (JV.int 0), (<- JR.alen l_highScoreBytes)]))
+            let _ := (<- JR.call this "load_0" #[])
             pure ()
-        catch jex1 =>
-            if (<- JR.isInstanceOfAny jex1 #["RecordStoreException"]) then
-                let mut l_e : JV := jex1
+        catch jex0 =>
+            if (<- JR.isInstanceOfAny jex0 #["RecordStoreException"]) then
+                let mut l_e : JV := jex0
+                let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
+                pure ()
+            else if (<- JR.isInstanceOfAny jex0 #["IOException"]) then
+                let mut l_e : JV := jex0
+                let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
+                pure ()
+            else if (<- JR.isInstanceOfAny jex0 #["Exception"]) then
+                let mut l_e : JV := jex0
                 let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
                 pure ()
             else
-                throw jex1
+                throw jex0
+        finally
+            try
+                if JR.truth (<- JR.ne l_recordStore JV.null) then
+                    let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(JV.str "Closing RecordStore"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD")])
+                    let _ := (<- JR.call l_recordStore "closeRecordStore_0" #[])
+                    pure ()
+                pure ()
+            catch jex1 =>
+                if (<- JR.isInstanceOfAny jex1 #["RecordStoreException"]) then
+                    let mut l_e : JV := jex1
+                    let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
+                    pure ()
+                else
+                    throw jex1
+            pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -242,34 +254,39 @@ def m_isTooManyHighScores_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_isBestScore_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_newHighScore : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
     try
-        if JR.truth (JR.not (<- JR.call this "isTooManyHighScores_0" #[])) then
-            let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Slot Available for a High Score"), this, (JV.str "isBestScore")])
-            return (JV.bool true)
-        else
-            let mut l_list : JV := (<- JR.callInherited this "RecordStoreHighScores" "getList_0" #[])
-            let mut l_size : JV := (JR.asI (<- JR.call l_list "size_0" #[]))
-            if true then
-                let mut l_index : JV := (JR.asI (JV.int 0))
-                repeat
-                    if !(JR.truth (<- JR.lt l_index l_size)) then break
-                    let mut l_highScore : JV := (<- JR.aget (<- JR.getField l_list "objectArray") l_index)
-                    if JR.truth (<- JR.eq (<- JR.call (<- JR.getField this "recordComparatorInterface") "compare_2" #[(<- JR.call l_newHighScore "getAsBytes_0" #[]), (<- JR.call l_highScore "getAsBytes_0" #[])]) (<- JR.getStatic "RecordComparator" "FOLLOWS")) then
-                        let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Obtained a High Score"), this, (JV.str "isBestScore")])
-                        return (JV.bool true)
-                    l_index := (JR.inc l_index)
+        try
+            if JR.truth (JR.not (<- JR.call this "isTooManyHighScores_0" #[])) then
+                let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Slot Available for a High Score"), this, (JV.str "isBestScore")])
+                return (JV.bool true)
+            else
+                let mut l_list : JV := (<- JR.callInherited this "RecordStoreHighScores" "getList_0" #[])
+                let mut l_size : JV := (JR.asI (<- JR.call l_list "size_0" #[]))
+                if true then
+                    let mut l_index : JV := (JR.asI (JV.int 0))
+                    repeat
+                        if !(JR.truth (<- JR.lt l_index l_size)) then break
+                        let mut l_highScore : JV := (<- JR.aget (<- JR.getField l_list "objectArray") l_index)
+                        if JR.truth (<- JR.eq (<- JR.call (<- JR.getField this "recordComparatorInterface") "compare_2" #[(<- JR.call l_newHighScore "getAsBytes_0" #[]), (<- JR.call l_highScore "getAsBytes_0" #[])]) (<- JR.getStatic "RecordComparator" "FOLLOWS")) then
+                            let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Obtained a High Score"), this, (JV.str "isBestScore")])
+                            return (JV.bool true)
+                        l_index := (JR.inc l_index)
+                        pure ()
                     pure ()
                 pure ()
-            pure ()
-        let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Not a High Score"), this, (JV.str "isBestScore")])
-        return (JV.bool false)
-    catch jex7 =>
-        if (<- JR.isInstanceOfAny jex7 #["Exception"]) then
-            let mut l_e : JV := jex7
-            let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
-            throw l_e
-        else
-            throw jex7
+            let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Not a High Score"), this, (JV.str "isBestScore")])
+            return (JV.bool false)
+        catch jex7 =>
+            if (<- JR.isInstanceOfAny jex7 #["Exception"]) then
+                let mut l_e : JV := jex7
+                let _ := (<- JR.call (<- JR.getField this "logUtil") "put_4" #[(<- JR.getField (<- JR.getField this "commonStrings") "EXCEPTION"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD"), l_e])
+                throw l_e
+            else
+                throw jex7
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -312,8 +329,8 @@ initialize JR.registerClass {
     super := "HighScores",
     interfaces := #[],
     isInterface := false,
-    fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("platformRecordIdUtil", JV.null), ("tsUtil", JV.null), ("RECORD_ID", JV.null), ("MAXHIGHSCORES", (JV.int 0)), ("gameInfo", JV.null), ("abeClientInformation", JV.null), ("recordComparatorInterface", JV.null)],
-    statics := #[("hashTable", JV.null)],
+    fields := #[("lockObject", JV.null), ("logUtil", JV.null), ("commonStrings", JV.null), ("platformRecordIdUtil", JV.null), ("tsUtil", JV.null), ("RECORD_ID", JV.null), ("MAXHIGHSCORES", (JV.int 0)), ("gameInfo", JV.null), ("abeClientInformation", JV.null), ("recordComparatorInterface", JV.null)],
+    statics := #[("CLASS_LOCK_OBJECT", JV.null), ("hashTable", JV.null)],
     methods := #[
         ("getInstance_6", #["AbeClientInformationInterface", "GameInfo", "String", "String", "String", "RecordComparator"], true, m_getInstance_6), 
         ("getRecordId_1", #["AbeClientInformationInterface"], false, m_getRecordId_1), 

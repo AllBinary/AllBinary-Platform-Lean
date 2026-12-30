@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_LicenseInitInfoUtil
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "INITFILENAME" (JV.str "licenseinitdata.dat")
     JR.setField this "ABOUT" (JV.str "about")
     JR.setField this "PRIVACY_POLICY" (JV.str "privacy_policy")
@@ -26,24 +27,44 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_setFilePath_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_filePath : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_write_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_initData : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_read_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.call this "readAgain_1" #[(JV.int 0)])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        return (<- JR.call this "readAgain_1" #[(JV.int 0)])
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_readAgain_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_initializeCounter : JV := (JR.asI (JR.arg jargs 0))
-    let mut l_licenseInitInfo : JV := (<- JR.new "LicenseInitInfo" #[])
-    let _ := (<- JR.call l_licenseInitInfo "clearServers_0" #[])
-    let _ := (<- JR.call l_licenseInitInfo "addServer_1" #[(<- JR.getField this "OFFICIAL_ALLBINARY_SERVICES_SERVER")])
-    return l_licenseInitInfo
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let mut l_licenseInitInfo : JV := (<- JR.new "LicenseInitInfo" #[])
+        let _ := (<- JR.call l_licenseInitInfo "clearServers_0" #[])
+        let _ := (<- JR.call l_licenseInitInfo "addServer_1" #[(<- JR.getField this "OFFICIAL_ALLBINARY_SERVICES_SERVER")])
+        return l_licenseInitInfo
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -57,7 +78,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("INITFILENAME", JV.null), ("ABOUT", JV.null), ("PRIVACY_POLICY", JV.null), ("OFFICIAL_ALLBINARY_SERVICES_SERVER", JV.null)],
+    fields := #[("lockObject", JV.null), ("INITFILENAME", JV.null), ("ABOUT", JV.null), ("PRIVACY_POLICY", JV.null), ("OFFICIAL_ALLBINARY_SERVICES_SERVER", JV.null)],
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 

@@ -25,22 +25,37 @@ def m_close_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_onPressGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callSuper "PlayerGameInput" this "onPressGameKeyEvent_1" #[l_gameKeyEvent])
-    let _ := (<- JR.callInherited this "HighScoresCanvasInputProcessor" "update_0" #[])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "HighScoresCanvasInputProcessor" "lockObject")
+    try
+        let _ := (<- JR.callSuper "PlayerGameInput" this "onPressGameKeyEvent_1" #[l_gameKeyEvent])
+        let _ := (<- JR.callInherited this "HighScoresCanvasInputProcessor" "update_0" #[])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onDownGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callSuper "PlayerGameInput" this "onDownGameKeyEvent_1" #[l_gameKeyEvent])
-    let _ := (<- JR.callInherited this "HighScoresCanvasInputProcessor" "update_0" #[])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "HighScoresCanvasInputProcessor" "lockObject")
+    try
+        let _ := (<- JR.callSuper "PlayerGameInput" this "onDownGameKeyEvent_1" #[l_gameKeyEvent])
+        let _ := (<- JR.callInherited this "HighScoresCanvasInputProcessor" "update_0" #[])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onUpGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callSuper "PlayerGameInput" this "onUpGameKeyEvent_1" #[l_gameKeyEvent])
-    let _ := (<- JR.callInherited this "HighScoresCanvasInputProcessor" "update_0" #[])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "HighScoresCanvasInputProcessor" "lockObject")
+    try
+        let _ := (<- JR.callSuper "PlayerGameInput" this "onUpGameKeyEvent_1" #[l_gameKeyEvent])
+        let _ := (<- JR.callInherited this "HighScoresCanvasInputProcessor" "update_0" #[])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

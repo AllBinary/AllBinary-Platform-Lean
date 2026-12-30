@@ -35,6 +35,9 @@ def m_setDisplay_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_title : JV := (<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING")
     if JR.truth (<- JR.ne l_newDisplay (<- JR.getStatic "NullCanvas" "NULL_CANVAS")) then
         l_title := (<- JR.call l_newDisplay "getTitle_0" #[])
+        if JR.truth (<- JR.eq l_title JV.null) then
+            l_title := (<- JR.getField (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "EMPTY_STRING")
+            pure ()
         let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField this "SETTING_")]) "append_1" #[l_title]) "append_1" #[(<- JR.getField this "_DISPLAY_")]) "append_1" #[(<- JR.call (<- JR.callStatic "StringUtil" "getInstance_0" #[]) "toString_1" #[l_newDisplay])]) "toString_0" #[]), this, (<- JR.getField this "SET_DISPLAY")])
         pure ()
     let mut l_display : JV := (<- JR.call this "getDisplay_0" #[])

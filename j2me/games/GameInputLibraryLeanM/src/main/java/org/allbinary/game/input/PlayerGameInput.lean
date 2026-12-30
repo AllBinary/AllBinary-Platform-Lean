@@ -18,38 +18,68 @@ def jclinit : JM JV := do
 
 def m_onPressGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callInherited this "PlayerGameInput" "add_1" #[l_gameKeyEvent])
-    let _ := (<- JR.callInherited this "PlayerGameInput" "addForRemoval_1" #[l_gameKeyEvent])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "PlayerGameInput" "lockObject")
+    try
+        let _ := (<- JR.callInherited this "PlayerGameInput" "add_1" #[l_gameKeyEvent])
+        let _ := (<- JR.callInherited this "PlayerGameInput" "addForRemoval_1" #[l_gameKeyEvent])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onDownGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callInherited this "PlayerGameInput" "add_1" #[l_gameKeyEvent])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "PlayerGameInput" "lockObject")
+    try
+        let _ := (<- JR.callInherited this "PlayerGameInput" "add_1" #[l_gameKeyEvent])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onDownKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callInherited this "PlayerGameInput" "add_1" #[l_gameKeyEvent])
-    let _ := (<- JR.callInherited this "PlayerGameInput" "addForRemoval_1" #[l_gameKeyEvent])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "PlayerGameInput" "lockObject")
+    try
+        let _ := (<- JR.callInherited this "PlayerGameInput" "add_1" #[l_gameKeyEvent])
+        let _ := (<- JR.callInherited this "PlayerGameInput" "addForRemoval_1" #[l_gameKeyEvent])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onDownKey_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField (<- JR.callStatic "CommonLabels" "getInstance_0" #[]) "START_LABEL")]) "append_1" #[(<- JR.call l_gameKeyEvent "toString_0" #[])]) "toString_0" #[]), this, (<- JR.getField (<- JR.getField this "gameInputStrings") "ON_DOWN_GAME_KEY")])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "PlayerGameInput" "lockObject")
+    try
+        let _ := (<- JR.callStatic "PreLogUtil" "put_3" #[(<- JR.call (<- JR.call (<- JR.call (<- JR.new "StringMaker" #[]) "append_1" #[(<- JR.getField (<- JR.callStatic "CommonLabels" "getInstance_0" #[]) "START_LABEL")]) "append_1" #[(<- JR.call l_gameKeyEvent "toString_0" #[])]) "toString_0" #[]), this, (<- JR.getField (<- JR.getField this "gameInputStrings") "ON_DOWN_GAME_KEY")])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onUpGameKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callInherited this "PlayerGameInput" "addForRemoval_1" #[l_gameKeyEvent])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "PlayerGameInput" "lockObject")
+    try
+        let _ := (<- JR.callInherited this "PlayerGameInput" "addForRemoval_1" #[l_gameKeyEvent])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_onUpKeyEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "PlayerGameInput" "lockObject")
+    try
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

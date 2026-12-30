@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_BasicEventHandler
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "Object" #[])
     JR.setField this "logUtil" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
     JR.setField this "commonStrings" (<- JR.callStatic "CommonStrings" "getInstance_0" #[])
     JR.setField this "eventStrings" (<- JR.callStatic "EventStrings" "getInstance_0" #[])
@@ -153,7 +154,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #["BasicEventHandlerInterface"],
     isInterface := false,
-    fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("eventStrings", JV.null), ("eventListenerInterfaceList", JV.null)],
+    fields := #[("lockObject", JV.null), ("logUtil", JV.null), ("commonStrings", JV.null), ("eventStrings", JV.null), ("eventListenerInterfaceList", JV.null)],
     statics := #[],
     methods := #[
         ("removeAllListeners_0", #[], false, m_removeAllListeners_0), 

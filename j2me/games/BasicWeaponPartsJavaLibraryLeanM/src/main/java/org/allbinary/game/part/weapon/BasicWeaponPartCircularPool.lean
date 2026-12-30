@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_BasicWeaponPartCircularPool
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "basicWeaponPart" (<- JR.getStatic "BasicWeaponPart" "NULL_BASIC_WEAPON_PART")
     pure JV.null
 
@@ -28,8 +29,13 @@ def m_getInstance_4 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_weaponProperties : JV := (JR.arg jargs 1)
     let mut l_scoreableInterface : JV := (JR.arg jargs 2)
     let mut l_relativeRelationship : JV := (JR.arg jargs 3)
-    let _ := (<- JR.call (<- JR.getField this "basicWeaponPart") "init_4" #[l_sourceLayerInterface, l_weaponProperties, l_scoreableInterface, l_relativeRelationship])
-    return (<- JR.getField this "basicWeaponPart")
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "basicWeaponPart") "init_4" #[l_sourceLayerInterface, l_weaponProperties, l_scoreableInterface, l_relativeRelationship])
+        return (<- JR.getField this "basicWeaponPart")
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -43,7 +49,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("basicWeaponPart", JV.null)],
+    fields := #[("lockObject", JV.null), ("basicWeaponPart", JV.null)],
     statics := #[("NULL_BASIC_WEAPON_PART_CIRCULAR_POOL", JV.null)],
     methods := #[
         ("init_1", #["BasicWeaponPartFactoryInterface"], false, m_init_1), 

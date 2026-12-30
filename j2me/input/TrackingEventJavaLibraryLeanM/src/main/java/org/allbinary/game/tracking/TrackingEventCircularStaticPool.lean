@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_TrackingEventCircularStaticPool
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "EVENT_POOL" (<- JR.new "AllBinaryEventCircularPool" #[(JV.int 20)])
     pure JV.null
 
@@ -28,9 +29,14 @@ def m_init_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_getNextInstance_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layerInterface : JV := (JR.arg jargs 0)
-    let mut l_trackingEvent : JV := (<- JR.call (<- JR.getField this "EVENT_POOL") "getNextInstance_0" #[])
-    let _ := (<- JR.call l_trackingEvent "setLayerInterfaceForCircularStaticPool_1" #[l_layerInterface])
-    return l_trackingEvent
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let mut l_trackingEvent : JV := (<- JR.call (<- JR.getField this "EVENT_POOL") "getNextInstance_0" #[])
+        let _ := (<- JR.call l_trackingEvent "setLayerInterfaceForCircularStaticPool_1" #[l_layerInterface])
+        return l_trackingEvent
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -44,7 +50,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("EVENT_POOL", JV.null)],
+    fields := #[("lockObject", JV.null), ("EVENT_POOL", JV.null)],
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 

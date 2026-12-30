@@ -51,22 +51,32 @@ def m_postDemoSetup_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_setDemo_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.getInherited this "DemoGameMidlet" "logUtil") "putF_3" #[(<- JR.getField (<- JR.getInherited this "DemoGameMidlet" "commonStrings") "START"), this, (JV.str "setDemo")])
-    let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
-    let _ := (<- JR.call l_progressCanvas "start_0" #[])
-    let _ := (<- JR.call (<- JR.callStatic "PrimaryThreadPool" "getInstance_0" #[]) "runTask_1" #[(<- JR.new "DemoRunnable" #[this])])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "DemoGameMidlet" "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getInherited this "DemoGameMidlet" "logUtil") "putF_3" #[(<- JR.getField (<- JR.getInherited this "DemoGameMidlet" "commonStrings") "START"), this, (JV.str "setDemo")])
+        let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
+        let _ := (<- JR.call l_progressCanvas "start_0" #[])
+        let _ := (<- JR.call (<- JR.callStatic "PrimaryThreadPool" "getInstance_0" #[]) "runTask_1" #[(<- JR.new "DemoRunnable" #[this])])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_createGame_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let mut l_CREATE_GAME : JV := (JV.str "createGame")
-    let _ := (<- JR.call (<- JR.getInherited this "DemoGameMidlet" "logUtil") "putF_3" #[(<- JR.getField (<- JR.getInherited this "DemoGameMidlet" "commonStrings") "START"), this, l_CREATE_GAME])
-    let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
-    let _ := (<- JR.call l_progressCanvas "start_0" #[])
-    let mut l_hashtable : JV := (<- JR.callInherited this "DemoGameMidlet" "getStartStateHashtable_0" #[])
-    let _ := (<- JR.callInherited this "DemoGameMidlet" "setStartStateHashtable_1" #[(<- JR.getField (<- JR.callStatic "StdUtil" "getInstance_0" #[]) "NULL_TABLE")])
-    let _ := (<- JR.call (<- JR.callStatic "PrimaryThreadPool" "getInstance_0" #[]) "runTask_1" #[(<- JR.new "CreateGameRunnable" #[this, l_hashtable])])
-    let _ := (<- JR.call (<- JR.getInherited this "DemoGameMidlet" "logUtil") "putF_3" #[(<- JR.getField (<- JR.getInherited this "DemoGameMidlet" "commonStrings") "END"), this, l_CREATE_GAME])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "DemoGameMidlet" "lockObject")
+    try
+        let mut l_CREATE_GAME : JV := (JV.str "createGame")
+        let _ := (<- JR.call (<- JR.getInherited this "DemoGameMidlet" "logUtil") "putF_3" #[(<- JR.getField (<- JR.getInherited this "DemoGameMidlet" "commonStrings") "START"), this, l_CREATE_GAME])
+        let mut l_progressCanvas : JV := (<- JR.callStatic "ProgressCanvasFactory" "getInstance_0" #[])
+        let _ := (<- JR.call l_progressCanvas "start_0" #[])
+        let mut l_hashtable : JV := (<- JR.callInherited this "DemoGameMidlet" "getStartStateHashtable_0" #[])
+        let _ := (<- JR.callInherited this "DemoGameMidlet" "setStartStateHashtable_1" #[(<- JR.getField (<- JR.callStatic "StdUtil" "getInstance_0" #[]) "NULL_TABLE")])
+        let _ := (<- JR.call (<- JR.callStatic "PrimaryThreadPool" "getInstance_0" #[]) "runTask_1" #[(<- JR.new "CreateGameRunnable" #[this, l_hashtable])])
+        let _ := (<- JR.call (<- JR.getInherited this "DemoGameMidlet" "logUtil") "putF_3" #[(<- JR.getField (<- JR.getInherited this "DemoGameMidlet" "commonStrings") "END"), this, l_CREATE_GAME])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

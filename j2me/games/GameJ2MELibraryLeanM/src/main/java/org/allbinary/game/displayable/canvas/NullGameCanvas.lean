@@ -46,7 +46,12 @@ def m_createCanvas_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_isGameOver_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (JV.bool false)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "NullGameCanvas" "lockObject")
+    try
+        return (JV.bool false)
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_setRunning_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -56,16 +61,31 @@ def m_setRunning_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_isRunning_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.getField this "runningNull")
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "NullGameCanvas" "lockObject")
+    try
+        return (<- JR.getField this "runningNull")
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_pause_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.callInherited this "NullGameCanvas" "setPaused_1" #[(JV.bool true)])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "NullGameCanvas" "lockObject")
+    try
+        let _ := (<- JR.callInherited this "NullGameCanvas" "setPaused_1" #[(JV.bool true)])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_unPause_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.callInherited this "NullGameCanvas" "setPaused_1" #[(JV.bool false)])
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "NullGameCanvas" "lockObject")
+    try
+        let _ := (<- JR.callInherited this "NullGameCanvas" "setPaused_1" #[(JV.bool false)])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

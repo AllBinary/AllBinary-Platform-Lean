@@ -43,6 +43,7 @@ def m_process_1 (this : JV) (jargs : Array JV) : JM JV := do
                 let _ := (<- JR.call l_allBinaryLayerManager "remove_1" #[l_layerInterface])
                 l_destroyedEvent := (<- JR.call l_destroyEventCircularStaticPool "getInstanceForLayer_1" #[l_layerInterface])
                 let _ := (<- JR.call l_destroyedEventHandler "fireEvent_1" #[l_destroyedEvent])
+                let _ := (<- JR.call l_layerInterface "release_0" #[])
                 pure ()
             else
                 let mut l_commonStrings : JV := (<- JR.callStatic "CommonStrings" "getInstance_0" #[])

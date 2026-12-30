@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_ABRunnable
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "running" (JV.bool false)
     pure JV.null
 
@@ -22,12 +23,22 @@ def m_setThread_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_isRunning_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (<- JR.getField this "running")
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        return (<- JR.getField this "running")
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_setRunning_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_running : JV := (JR.arg jargs 0)
-    JR.setField this "running" l_running
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        JR.setField this "running" l_running
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -50,7 +61,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #["RunnableInterface"],
     isInterface := false,
-    fields := #[("running", (JV.bool false))],
+    fields := #[("lockObject", JV.null), ("running", (JV.bool false))],
     statics := #[],
     methods := #[
         ("setThread_1", #["Thread"], false, m_setThread_1), 

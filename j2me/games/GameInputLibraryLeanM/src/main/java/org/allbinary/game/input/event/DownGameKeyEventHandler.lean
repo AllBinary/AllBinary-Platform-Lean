@@ -62,15 +62,20 @@ def m_removeListenerSingleThreaded_1 (this : JV) (jargs : Array JV) : JM JV := d
 
 def m_removeListener_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_eventListenerInterface : JV := (JR.arg jargs 0)
-    let _ := (<- JR.callSuper "DownGameKeyEventHandlerBase" this "removeListener_1" #[l_eventListenerInterface])
-    if true then
-        let mut l_index : JV := (JR.asI (<- JR.sub (<- JR.alen (<- JR.getStatic "DownGameKeyEventHandler" "instanceArray")) (JV.int 1)))
-        repeat
-            if !(JR.truth (<- JR.ge l_index (JV.int 0))) then break
-            let _ := (<- JR.call (<- JR.aget (<- JR.getStatic "DownGameKeyEventHandler" "instanceArray") l_index) "removeListener_1" #[l_eventListenerInterface])
-            l_index := (JR.dec l_index)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "DownGameKeyEventHandler" "lockObject")
+    try
+        let _ := (<- JR.callSuper "DownGameKeyEventHandlerBase" this "removeListener_1" #[l_eventListenerInterface])
+        if true then
+            let mut l_index : JV := (JR.asI (<- JR.sub (<- JR.alen (<- JR.getStatic "DownGameKeyEventHandler" "instanceArray")) (JV.int 1)))
+            repeat
+                if !(JR.truth (<- JR.ge l_index (JV.int 0))) then break
+                let _ := (<- JR.call (<- JR.aget (<- JR.getStatic "DownGameKeyEventHandler" "instanceArray") l_index) "removeListener_1" #[l_eventListenerInterface])
+                l_index := (JR.dec l_index)
+                pure ()
             pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 

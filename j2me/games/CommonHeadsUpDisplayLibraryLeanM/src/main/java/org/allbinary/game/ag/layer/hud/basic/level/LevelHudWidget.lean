@@ -26,8 +26,8 @@ def m_createHud_3 (this : JV) (jargs : Array JV) : JM JV := do
 def m_updateMeasurement_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_graphics : JV := (JR.arg jargs 0)
     let mut l_font : JV := (<- JR.call l_graphics "getFont_0" #[])
-    JR.setInherited this "LevelHudWidget" "updateMaxWidth" (<- JR.mul (<- JR.call l_font "getSize_0" #[]) (JV.int 4))
     JR.setField this "offset" (JR.asI (<- JR.add (<- JR.call l_font "charsWidth_3" #[(<- JR.getField this "levelString"), (JV.int 0), (<- JR.alen (<- JR.getField this "levelString"))]) (<- JR.call l_font "getSize_0" #[])))
+    JR.setInherited this "LevelHudWidget" "updateMaxWidth" (<- JR.callStatic "Math" "max_2" #[(<- JR.mul (<- JR.call l_font "getSize_0" #[]) (JV.int 4)), (<- JR.add (<- JR.getField this "offset") (<- JR.callStatic "MyFontProcessor" "defaultStringWidth_2" #[l_font, (JV.int 2)]))])
     let _ := (<- JR.callSuper "BasicHud" this "updateMeasurement_1" #[l_graphics])
     pure JV.null
 

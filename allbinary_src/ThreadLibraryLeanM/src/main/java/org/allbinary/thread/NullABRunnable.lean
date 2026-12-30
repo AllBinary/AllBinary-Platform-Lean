@@ -21,7 +21,12 @@ def m_getInstance_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 
 def m_isRunning_0 (this : JV) (jargs : Array JV) : JM JV := do
-    return (JV.bool false)
+    let jmonitor <- JR.enterMonitor (<- JR.getInherited this "NullABRunnable" "lockObject")
+    try
+        return (JV.bool false)
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def jinit_0 (this : JV) (jargs : Array JV) : JM JV := do

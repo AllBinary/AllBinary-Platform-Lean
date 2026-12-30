@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_GameInput
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "SynchObject" #[])
     JR.setField this "logUtil" (<- JR.callStatic "LogUtil" "getInstance_0" #[])
     JR.setField this "commonStrings" (<- JR.callStatic "CommonStrings" "getInstance_0" #[])
     pure JV.null
@@ -19,77 +20,107 @@ def jclinit : JM JV := do
 
 def m_add_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    if JR.truth (<- JR.cand (<- JR.getField this "isRemoveDuplicateKeyPresses") (do pure (<- JR.call (<- JR.getField this "gameKeyEventList") "contains_1" #[l_gameKeyEvent]))) then
-        return JV.null
-    if JR.truth (<- JR.ne l_gameKeyEvent JV.null) then
-        let _ := (<- JR.call (<- JR.getField this "gameKeyEventList") "add_1" #[l_gameKeyEvent])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        if JR.truth (<- JR.cand (<- JR.getField this "isRemoveDuplicateKeyPresses") (do pure (<- JR.call (<- JR.getField this "gameKeyEventList") "contains_1" #[l_gameKeyEvent]))) then
+            return JV.null
+        if JR.truth (<- JR.ne l_gameKeyEvent JV.null) then
+            let _ := (<- JR.call (<- JR.getField this "gameKeyEventList") "add_1" #[l_gameKeyEvent])
+            pure ()
+        else
+            let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Danger Passed Null GameKeyEvent"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD")])
+            pure ()
         pure ()
-    else
-        let _ := (<- JR.call (<- JR.getField this "logUtil") "putF_3" #[(JV.str "Danger Passed Null GameKeyEvent"), this, (<- JR.getField (<- JR.getField this "commonStrings") "ADD")])
-        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_addForRemoval_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    let _ := (<- JR.call (<- JR.getField this "removalGameKeyEventList") "add_1" #[l_gameKeyEvent])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "removalGameKeyEventList") "add_1" #[l_gameKeyEvent])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_isForRemoval_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_gameKeyEvent : JV := (JR.arg jargs 0)
-    return (<- JR.call (<- JR.getField this "removalGameKeyEventList") "contains_1" #[l_gameKeyEvent])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        return (<- JR.call (<- JR.getField this "removalGameKeyEventList") "contains_1" #[l_gameKeyEvent])
+    finally
+        JR.leaveMonitor jmonitor
+    pure JV.null
 
 
 def m_clear_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let _ := (<- JR.call (<- JR.getField this "gameKeyEventList") "clear_0" #[])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let _ := (<- JR.call (<- JR.getField this "gameKeyEventList") "clear_0" #[])
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_removeNonAIInputGameKeyEvents_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let mut l_list : JV := (<- JR.getField this "gameKeyEventList")
-    let mut l_gameKeyEvent : JV := JV.null
-    if true then
-        let mut l_index : JV := (JR.asI (<- JR.call l_list "size_0" #[]))
-        repeat
-            let jtemp3 : JV := (JR.dec l_index)
-            l_index := jtemp3
-            
-            if !(JR.truth (<- JR.ge jtemp3 (JV.int 0))) then break
-            l_gameKeyEvent := (<- JR.aget (<- JR.getField l_list "objectArray") l_index)
-            if JR.truth (<- JR.ne (<- JR.call l_gameKeyEvent "getSourceId_0" #[]) (JV.int 1)) then
-                let _ := (<- JR.call l_list "removeAt_1" #[l_index])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let mut l_list : JV := (<- JR.getField this "gameKeyEventList")
+        let mut l_gameKeyEvent : JV := JV.null
+        if true then
+            let mut l_index : JV := (JR.asI (<- JR.call l_list "size_0" #[]))
+            repeat
+                let jtemp3 : JV := (JR.dec l_index)
+                l_index := jtemp3
+                
+                if !(JR.truth (<- JR.ge jtemp3 (JV.int 0))) then break
+                l_gameKeyEvent := (<- JR.aget (<- JR.getField l_list "objectArray") l_index)
+                if JR.truth (<- JR.ne (<- JR.call l_gameKeyEvent "getSourceId_0" #[]) (JV.int 1)) then
+                    let _ := (<- JR.call l_list "removeAt_1" #[l_index])
+                    pure ()
                 pure ()
             pure ()
         pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
 def m_update_0 (this : JV) (jargs : Array JV) : JM JV := do
-    let mut l_removeList : JV := (<- JR.getField this "removalGameKeyEventList")
-    let mut l_list : JV := (<- JR.getField this "gameKeyEventList")
-    let mut l_size : JV := (JR.asI (<- JR.call l_removeList "size_0" #[]))
-    if true then
-        let mut l_index : JV := (JR.asI (JV.int 0))
-        repeat
-            if !(JR.truth (<- JR.lt l_index l_size)) then break
-            let mut l_anyType : JV := (<- JR.aget (<- JR.getField l_removeList "objectArray") l_index)
-            if true then
-                let mut l_index2 : JV := (JR.asI (<- JR.call l_list "size_0" #[]))
-                repeat
-                    let jtemp4 : JV := (JR.dec l_index2)
-                    l_index2 := jtemp4
-                    
-                    if !(JR.truth (<- JR.ge jtemp4 (JV.int 0))) then break
-                    if JR.truth (<- JR.eq (<- JR.aget (<- JR.getField l_list "objectArray") l_index2) l_anyType) then
-                        let _ := (<- JR.call l_list "removeAt_1" #[l_index2])
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        let mut l_removeList : JV := (<- JR.getField this "removalGameKeyEventList")
+        let mut l_list : JV := (<- JR.getField this "gameKeyEventList")
+        let mut l_size : JV := (JR.asI (<- JR.call l_removeList "size_0" #[]))
+        if true then
+            let mut l_index : JV := (JR.asI (JV.int 0))
+            repeat
+                if !(JR.truth (<- JR.lt l_index l_size)) then break
+                let mut l_anyType : JV := (<- JR.aget (<- JR.getField l_removeList "objectArray") l_index)
+                if true then
+                    let mut l_index2 : JV := (JR.asI (<- JR.call l_list "size_0" #[]))
+                    repeat
+                        let jtemp4 : JV := (JR.dec l_index2)
+                        l_index2 := jtemp4
+                        
+                        if !(JR.truth (<- JR.ge jtemp4 (JV.int 0))) then break
+                        if JR.truth (<- JR.eq (<- JR.aget (<- JR.getField l_list "objectArray") l_index2) l_anyType) then
+                            let _ := (<- JR.call l_list "removeAt_1" #[l_index2])
+                            pure ()
                         pure ()
                     pure ()
+                l_index := (JR.inc l_index)
                 pure ()
-            l_index := (JR.inc l_index)
             pure ()
+        let _ := (<- JR.call l_removeList "clear_0" #[])
         pure ()
-    let _ := (<- JR.call l_removeList "clear_0" #[])
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -117,7 +148,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[("logUtil", JV.null), ("commonStrings", JV.null), ("gameKeyEventList", JV.null), ("removalGameKeyEventList", JV.null), ("isRemoveDuplicateKeyPresses", (JV.bool false))],
+    fields := #[("lockObject", JV.null), ("logUtil", JV.null), ("commonStrings", JV.null), ("gameKeyEventList", JV.null), ("removalGameKeyEventList", JV.null), ("isRemoveDuplicateKeyPresses", (JV.bool false))],
     statics := #[],
     methods := #[
         ("add_1", #["GameKeyEvent"], false, m_add_1), 

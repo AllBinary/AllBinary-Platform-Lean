@@ -9,6 +9,7 @@ set_option maxRecDepth 20000
 namespace jclass_ResizableListenerHandler
 
 def jfields (this : JV) : JM JV := do
+    JR.setField this "lockObject" (<- JR.new "Object" #[])
     pure JV.null
 
 def jclinit : JM JV := do
@@ -32,6 +33,11 @@ def m_fire_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_fireEvent_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_value : JV := (JR.arg jargs 0)
+    let jmonitor <- JR.enterMonitor (<- JR.getField this "lockObject")
+    try
+        pure ()
+    finally
+        JR.leaveMonitor jmonitor
     pure JV.null
 
 
@@ -46,7 +52,7 @@ initialize JR.registerClass {
     super := "Object",
     interfaces := #[],
     isInterface := false,
-    fields := #[],
+    fields := #[("lockObject", JV.null)],
     statics := #[("instance", JV.null)],
     methods := #[
         ("getInstance_0", #[], true, m_getInstance_0), 

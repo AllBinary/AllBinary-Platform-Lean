@@ -25,7 +25,7 @@ def m_updateMeasurement_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_isOpenGL : JV := (<- JR.call l_features "isDefault_1" #[(<- JR.getField (<- JR.callStatic "OpenGLFeatureFactory" "getInstance_0" #[]) "OPENGL")])
     let _ := (<- JR.call (<- JR.getField this "drawStringUtil") "updateMeasurement_2" #[l_graphics, (<- JR.getField this "label")])
     let mut l_BORDER : JV := (JR.asI (JV.int 0))
-    if JR.truth (<- JR.cor (<- JR.callStatic "J2MEUtil" "isHTML_0" #[]) (do pure l_isOpenGL)) then
+    if JR.truth (<- JR.cor (<- JR.cor (<- JR.callStatic "J2MEUtil" "isHTML_0" #[]) (do pure l_isOpenGL)) (do pure (<- JR.call (<- JR.callStatic "MyFontProcessor" "getInstance_0" #[]) "isFontLoaded_0" #[]))) then
         l_BORDER := (JR.asI (<- JR.div (<- JR.callStatic "MyFontProcessor" "defaultCharWidth_1" #[l_font]) (JV.int 2)))
         pure ()
     else
@@ -47,6 +47,10 @@ def m_updateMeasurement_1 (this : JV) (jargs : Array JV) : JM JV := do
             pure ()
         pure ()
     JR.setField this "offset" (JR.asI (<- JR.add ((<- JR.shr (<- JR.getField this "heightOffset") (JV.int 1))) ((<- JR.cond (<- JR.call (<- JR.callStatic "SWTJOGLProcessor" "getInstance_0" #[]) "isJOGL_0" #[]) (do pure (JV.int 4)) (do pure (JV.int 0))))))
+    if JR.truth (JR.not (<- JR.callStatic "TextAnimation" "isFontTextureOffset_0" #[])) then
+        JR.setField this "BORDER" (JR.asI (<- JR.shr (<- JR.call (<- JR.getField this "rectangle") "getWidth_0" #[]) (JV.int 1)))
+        JR.setField this "offset" (JR.asI (<- JR.shr ((<- JR.sub (<- JR.call (<- JR.getField this "rectangle") "getHeight_0" #[]) ((<- JR.mul (<- JR.call l_font "getHeight_0" #[]) (<- JR.call (<- JR.getField this "label") "length_0" #[]))))) (JV.int 1)))
+        pure ()
     JR.setField this "myFontProcessor" (<- JR.callStatic "MyFontProcessor" "getInstance_0" #[])
     pure JV.null
 
